@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gedichte · Poems by Paula Lederer, an illustrated book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=UnifrakturMaguntia&family=Special+Elite&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5efe1;--paper2:#ece3cf;--ink:#2b241e;--mut:#6b5f52;--acc:#7d2f22;--gold:#a3823a;--line:#d6c9ae;--deep:#12305a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.6 "EB Garamond",Georgia,serif;
+  background-image:radial-gradient(ellipse at top,rgba(255,255,255,.55),transparent 60%),radial-gradient(ellipse at bottom,rgba(160,130,80,.10),transparent 70%)}
+a{color:var(--acc)}
+.site{background:var(--deep);color:#fff;padding:12px max(4vw,16px);font:600 15px "Source Sans 3",system-ui,sans-serif;display:flex;gap:18px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:20}
+.site a{color:#fff;text-decoration:none}.site a:hover{text-decoration:underline}
+.site .sp{flex:1}
+.site button,.site .btn{font:600 14px "Source Sans 3",sans-serif;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none}
+.site button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.lang{display:flex;gap:6px;align-items:center}
+.lang span{font-weight:400;opacity:.8}
+
+/* cover */
+.cover{position:relative;min-height:92vh;display:grid;place-items:center;text-align:center;overflow:hidden;color:#fbf6ea;padding:60px 20px}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.45) contrast(.95) brightness(.62)}
+.cover .in{position:relative;max-width:820px;border:1px solid rgba(251,246,234,.55);outline:1px solid rgba(251,246,234,.3);outline-offset:8px;padding:44px clamp(18px,5vw,60px);background:rgba(30,22,16,.35);backdrop-filter:blur(1.5px)}
+.cover .k{font:400 15px "Special Elite",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.cover h1{font:400 clamp(64px,12vw,132px)/1 "UnifrakturMaguntia",serif;margin:18px 0 4px}
+.cover .h1en{font:italic 400 clamp(24px,3.4vw,34px) "EB Garamond",serif;margin:0 0 22px}
+.cover .by{font:500 clamp(26px,3.6vw,38px) "EB Garamond",serif;margin:0}
+.cover .pn{font-style:italic;margin:6px 0 0;opacity:.92}
+.cover .orn{color:#e6cf93;font-size:26px;margin:14px 0}
+.cover .cap{position:absolute;right:12px;bottom:10px;font:13px "Source Sans 3",sans-serif;opacity:.75}
+
+.wrap{max-width:1060px;margin:0 auto;padding:0 max(4vw,18px)}
+.leaf{max-width:760px;margin:0 auto;padding:70px 0 30px}
+.leaf h2{font:400 44px/1.1 "UnifrakturMaguntia",serif;color:var(--acc);text-align:center;margin:0 0 6px}
+.leaf .h2en{text-align:center;font-style:italic;color:var(--mut);margin:0 0 30px;font-size:21px}
+.leaf p{margin:0 0 16px}
+.dropcap::first-letter{font:400 68px/0.8 "UnifrakturMaguntia",serif;float:left;margin:8px 10px 0 0;color:var(--acc)}
+.portrait{float:right;width:min(42%,300px);margin:6px 0 16px 26px;text-align:center}
+.portrait img{width:100%;border:8px solid #fff;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(60,40,20,.25);transform:rotate(1.2deg)}
+.portrait figcaption,.inset figcaption{font:14px/1.4 "Source Sans 3",sans-serif;color:var(--mut);margin-top:10px}
+.fleuron{text-align:center;color:var(--gold);font-size:24px;letter-spacing:.6em;margin:34px 0}
+.fleuron::before{content:"❦ ✦ ❦"}
+.how{background:rgba(255,255,255,.45);border:1px solid var(--line);border-radius:4px;padding:16px 22px;font-size:17px;clear:both}
+
+/* contents */
+.toc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:#fbf7ec;border:1px solid var(--line);padding:8px 8px 12px;height:100%;transition:transform .15s,box-shadow .15s}
+.toc a:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(60,40,20,.18)}
+.toc img{width:100%;height:120px;object-fit:cover;display:block;filter:sepia(.15)}
+.toc .n{font:13px "Special Elite",monospace;color:var(--gold);display:block;margin-top:8px}
+.toc b{display:block;font:500 19px/1.2 "EB Garamond",serif;color:var(--acc)}
+.toc i{font-size:16px;color:var(--mut)}
+
+/* poem */
+.poem{max-width:1060px;margin:0 auto;padding:80px 0 30px;border-top:1px solid var(--line);position:relative}
+.plate{margin:0 auto 26px;text-align:center}
+.plate img{max-width:100%;max-height:68vh;display:inline-block;border:10px solid #fffdf7;box-shadow:0 1px 0 var(--line),0 14px 30px rgba(60,40,20,.22)}
+.plate figcaption{font:14px "Source Sans 3",sans-serif;color:var(--mut);margin-top:12px}
+.ptitle{text-align:center;margin:0 0 18px}
+.ptitle .no{display:inline-block;font:14px "Special Elite",monospace;color:var(--gold);border:1px solid var(--gold);border-radius:50%;width:38px;height:38px;line-height:36px}
+.ptitle h2{font:400 clamp(38px,6vw,56px)/1.05 "UnifrakturMaguntia",serif;color:var(--acc);margin:10px 0 4px}
+.ptitle .sub{font:italic 400 24px "EB Garamond",serif;color:var(--mut);margin:0}
+.pnote{max-width:680px;margin:0 auto 24px;text-align:center;font-size:17px;font-style:italic;color:var(--mut)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 52px;position:relative}
+.cols::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;border-left:1px solid var(--line)}
+.cols .lbl,.epi .lbl{display:block;font:13px "Special Elite",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.cols p{margin:0 0 1.05em}
+.cols h4{font:italic 500 21px "EB Garamond",serif;color:var(--acc);margin:22px 0 10px}
+.de{color:#3b2f25}
+.de p{font-style:normal}
+.en p{color:var(--ink)}
+.ded{font-style:italic;color:var(--mut)}
+.ed{font:13px "Source Sans 3",sans-serif;color:var(--mut)}
+.epi{max-width:760px;margin:26px auto 0;padding:16px 24px;background:rgba(255,255,255,.45);border-left:3px solid var(--gold)}
+.epi .cols{gap:0 36px}.epi .cols::before{display:none}
+.epi p{margin:0;font-style:italic;font-size:17px}
+.inset{max-width:520px;margin:30px auto 0;text-align:center}
+.inset img{width:100%;border:8px solid #fffdf7;box-shadow:0 10px 22px rgba(60,40,20,.2)}
+.ts{max-width:760px;margin:28px auto 0;font:15px "Source Sans 3",sans-serif;color:var(--mut)}
+.ts summary{cursor:pointer;color:var(--acc)}
+.tsrow{display:flex;gap:12px;overflow-x:auto;padding:12px 0}
+.tsrow img{height:300px;border:1px solid var(--line);background:#fff}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:34px auto 0;max-width:760px;font:15px "Source Sans 3",sans-serif}
+.pn a{text-decoration:none}.pn a:hover{text-decoration:underline}
+.pn .mid{color:var(--mut)}
+
+body.only-en .cols>.de,body.only-de .cols>.en{display:none}
+body.only-en .cols,body.only-de .cols{grid-template-columns:1fr;max-width:640px;margin:0 auto}
+body.only-en .cols::before,body.only-de .cols::before{display:none}
+body.only-en .epi .de,body.only-de .epi .en{display:none}
+
+.credits{font-size:16px}.credits li{margin-bottom:8px}
+.endnote{font:15px "Source Sans 3",sans-serif;color:var(--mut);text-align:center;padding:40px 0 70px}
+
+@media (max-width:720px){
+  body{font-size:18px}
+  .cols{grid-template-columns:1fr}.cols::before{display:none}
+  .cols .en{border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+  .epi .cols .en{border:0;padding:0;margin-top:8px}
+  .portrait{float:none;width:70%;margin:0 auto 20px}
+  .site .sp{display:none}
+  .site{position:static;font-size:14px;gap:10px 14px}
+}
+
+/* print and PDF */
+@page{size:A4;margin:16mm 16mm 18mm}
+@page:first{margin:0}
+@media print{
+  body{background:#fff;font-size:11.2pt;line-height:1.42}
+  .site,.ts,.pn,.noprint{display:none!important}
+  .cover{min-height:auto;height:297mm;width:210mm;break-after:page;padding:0}
+  .cover img{filter:sepia(.45) brightness(.6)}
+  .cover .in{backdrop-filter:none;background:rgba(30,22,16,.45)}
+  .leaf{padding:0;max-width:none;break-before:page}
+  .leaf h2{font-size:30pt}
+  .portrait{width:58mm}
+  .toc{grid-template-columns:repeat(4,1fr);gap:8px}
+  .toc a{padding:5px 5px 7px;break-inside:avoid}.toc img{height:22mm}
+  .toc b{font-size:12pt}.toc i{font-size:10pt}.toc .n{font-size:8pt;margin-top:4px}
+  .poem{break-before:page;border:0;padding:0;max-width:none}
+  .plate{margin-bottom:5mm}
+  .plate img{max-height:82mm;border-width:5px;box-shadow:none;outline:1px solid var(--line)}
+  .plate figcaption{font-size:8.5pt;margin-top:4px}
+  .ptitle{margin-bottom:4mm}.ptitle h2{font-size:28pt;margin:4px 0 2px}.ptitle .sub{font-size:14pt}
+  .ptitle .no{width:28px;height:28px;line-height:26px;font-size:9pt}
+  .pnote{font-size:10pt;margin-bottom:4mm}
+  .cols{gap:0 10mm}.cols p{margin-bottom:.8em;orphans:3;widows:3}
+  .cols .lbl{font-size:8pt;margin-bottom:6px}
+  .epi{break-inside:avoid;margin-top:5mm}.epi p{font-size:10pt}
+  .inset{max-width:90mm;break-inside:avoid}.inset img{box-shadow:none}
+  .credits{font-size:9.5pt}
+  .endnote{display:none}
+  body.only-en .cols>.de,body.only-de .cols>.en{display:block}
+  body.only-en .cols,body.only-de .cols{grid-template-columns:1fr 1fr;max-width:none}
+}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Site">
+  <a href="../../home/">Family history home</a>
+  <a href="../">Paula Lederer's writings</a>
+  <span class="sp"></span>
+  <span class="lang" role="group" aria-label="Show which language"><span>Show:</span>
+    <button type="button" data-l="" aria-pressed="true">Both</button>
+    <button type="button" data-l="only-en" aria-pressed="false">English</button>
+    <button type="button" data-l="only-de" aria-pressed="false">Deutsch</button>
+  </span>
+  <button type="button" onclick="window.print()">Print</button>
+  <a class="btn" href="paula-lederer-poems.pdf" download>Download PDF</a>
+</nav>
+
+<section class="cover">
+  <img src="img/warnsdorf.jpg" alt="A view over the town of Warnsdorf in Bohemia, from a postcard of 1913">
+  <div class="in">
+    <div class="k">Warnsdorf · Böhmen · about 1900–1920</div>
+    <h1 lang="de">Gedichte</h1>
+    <p class="h1en">Poems</p>
+    <div class="orn">❦</div>
+    <p class="by">Paula Lederer</p>
+    <p class="pn">who typed her work as “Paul Klein” and “Paul Lederer”</p>
+    <div class="orn">❦</div>
+    <div class="k">31 poems in German and English</div>
+  </div>
+  <span class="cap">Warnsdorf, postcard, 1913</span>
+</section>
+
+<div class="wrap">
+<section class="leaf" id="about">
+  <h2 lang="de">Vorwort</h2>
+  <p class="h2en">About this book</p>
+  <figure class="portrait"><img src="../img/paula-and-husband.jpg" alt="An older couple photographed together"><figcaption>A photograph from her son Emil's papers. The archive labels it “Paula Lederer &amp; her husband Otto”. Her husband was Wilhelm, so the label is doubtful.</figcaption></figure>
+  <p class="dropcap">Paula (Pauline) Lederer was born Pauline Klein in Jičín, Bohemia, in about 1864. In 1888 she married Wilhelm Lederer, and they raised a large family in Warnsdorf (now Varnsdorf), a textile town on the Saxon border. Her son Ernst was the father of Eve, Jay's grandmother, so Paula is Jay's great-great-grandmother. She died in about 1935. Eve remembered a grandmother who “wrote books”.</p>
+  <p>Paula wrote these poems in German and typed them into a small cloth-bound notebook. Most of them are about nature and the seasons, love and longing, and time passing. The darker poems in the middle of the book come from the First World War, when the sons of Warnsdorf went to the front. “When the Swallows Came Back” is dated 1915. “Peace” was written when she heard that Otto Smrczek, a schoolfriend of her sons, had been killed in 1916.</p>
+  <p>Her papers came down through her youngest son Emil, who emigrated to Canada in 1938. They are now in the Leo Baeck Institute in New York.</p>
+  <div class="how"><b>How to read this book.</b> Each poem has its own page, with a picture from Bohemia and Central Europe of her time. Paula's German is on the left and the English is on the right. The English follows her line by line and keeps the meaning, not the rhyme. The German was copied from her typescript for this book, keeping her spelling. <span class="ed">[?]</span> marks a word that is hard to read. Use the buttons at the top to show one language only. Under each poem you can open a picture of her own typed page.</div>
+</section>
+
+<section class="leaf" id="contents" style="max-width:1060px">
+  <h2 lang="de">Inhalt</h2>
+  <p class="h2en">Contents</p>
+  <ol class="toc">
+<li><a href="#blick"><img src="img/blick.jpg" alt="" loading="lazy"><span class="n">1</span><b lang="de">Blick aus dem Fenster</b><i>A View from the Window</i></a></li>
+<li><a href="#verschwundenes"><img src="img/verschwundenes.jpg" alt="" loading="lazy"><span class="n">2</span><b lang="de">Verschwundenes</b><i>Things Vanished</i></a></li>
+<li><a href="#bunte"><img src="img/bunte.jpg" alt="" loading="lazy"><span class="n">3</span><b lang="de">Bunte Reihenfolge</b><i>A Colourful Sequence</i></a></li>
+<li><a href="#vollmondzauber"><img src="img/mucha-set.jpg" alt="" loading="lazy"><span class="n">4</span><b lang="de">Vollmondzauber</b><i>Full-Moon Magic</i></a></li>
+<li><a href="#gross-marie"><img src="img/gross_marie.jpg" alt="" loading="lazy"><span class="n">5</span><b lang="de">Gross-Marie</b><i>Big Marie</i></a></li>
+<li><a href="#schwalben"><img src="img/schwalben.jpg" alt="" loading="lazy"><span class="n">6</span><b lang="de">Als die Schwalben wiederkamen. 1915</b><i>When the Swallows Came Back</i></a></li>
+<li><a href="#bluemchen"><img src="img/bluemchen.jpg" alt="" loading="lazy"><span class="n">7</span><b lang="de">Blümchen am Wegesrand</b><i>Little Flowers by the Wayside</i></a></li>
+<li><a href="#flieder"><img src="img/flieder.jpg" alt="" loading="lazy"><span class="n">8</span><b lang="de">Flieder</b><i>Lilac</i></a></li>
+<li><a href="#juni"><img src="img/juni.jpg" alt="" loading="lazy"><span class="n">9</span><b lang="de">Juni-Tage</b><i>June Days</i></a></li>
+<li><a href="#esche"><img src="img/esche.jpg" alt="" loading="lazy"><span class="n">10</span><b lang="de">An die Esche vor meinem Fenster</b><i>To the Ash Tree outside My Window</i></a></li>
+<li><a href="#herbst"><img src="img/herbst.jpg" alt="" loading="lazy"><span class="n">11</span><b lang="de">Herbststimmung</b><i>Autumn Mood</i></a></li>
+<li><a href="#stimmung"><img src="img/stimmung.jpg" alt="" loading="lazy"><span class="n">12</span><b lang="de">Stimmung</b><i>Mood</i></a></li>
+<li><a href="#fruehlingsblume"><img src="img/fruehlingsblume.jpg" alt="" loading="lazy"><span class="n">13</span><b lang="de">An die erste Frühlingsblume</b><i>To the First Spring Flower</i></a></li>
+<li><a href="#frieden"><img src="img/frieden.jpg" alt="" loading="lazy"><span class="n">14</span><b lang="de">Frieden</b><i>Peace</i></a></li>
+<li><a href="#zeit"><img src="img/zeit.jpg" alt="" loading="lazy"><span class="n">15</span><b lang="de">Die Zeit</b><i>Time</i></a></li>
+<li><a href="#sehnsucht"><img src="img/sehnsucht.jpg" alt="" loading="lazy"><span class="n">16</span><b lang="de">Die Sehnsucht</b><i>Longing</i></a></li>
+<li><a href="#grossmutter"><img src="img/grossmutter.jpg" alt="" loading="lazy"><span class="n">17</span><b lang="de">Grossmutter geht in Beeren</b><i>Grandmother Goes Berry-Picking</i></a></li>
+<li><a href="#morgenroete"><img src="img/morgenroete.jpg" alt="" loading="lazy"><span class="n">18</span><b lang="de">Morgenröte im Vorfrühling</b><i>Dawn in Early Spring</i></a></li>
+<li><a href="#waldweg"><img src="img/waldweg.jpg" alt="" loading="lazy"><span class="n">19</span><b lang="de">Der Waldweg</b><i>The Forest Path</i></a></li>
+<li><a href="#zeitliches"><img src="img/zeitliches.jpg" alt="" loading="lazy"><span class="n">20</span><b lang="de">Zeitliches</b><i>Things of Time</i></a></li>
+<li><a href="#wiederspiegelung"><img src="img/wiederspiegelung.jpg" alt="" loading="lazy"><span class="n">21</span><b lang="de">Wiederspiegelung</b><i>Reflection</i></a></li>
+<li><a href="#schlaflieder"><img src="img/schlaflieder.jpg" alt="" loading="lazy"><span class="n">22</span><b lang="de">Schlaflieder</b><i>Lullabies</i></a></li>
+<li><a href="#rosen"><img src="img/rosen.jpg" alt="" loading="lazy"><span class="n">23</span><b lang="de">Rosen</b><i>Roses</i></a></li>
+<li><a href="#dreizeilen"><img src="img/dreizeilen.jpg" alt="" loading="lazy"><span class="n">24</span><b lang="de">Dreizeilen</b><i>Three-Liners</i></a></li>
+<li><a href="#wermut"><img src="img/wermut.jpg" alt="" loading="lazy"><span class="n">25</span><b lang="de">Wermut</b><i>Wormwood</i></a></li>
+<li><a href="#andacht1"><img src="img/andacht1.jpg" alt="" loading="lazy"><span class="n">26</span><b lang="de">Andacht I</b><i>Devotion I</i></a></li>
+<li><a href="#andacht2"><img src="img/andacht2.jpg" alt="" loading="lazy"><span class="n">27</span><b lang="de">Andacht II</b><i>Devotion II</i></a></li>
+<li><a href="#andacht3"><img src="img/andacht3.jpg" alt="" loading="lazy"><span class="n">28</span><b lang="de">Andacht III</b><i>Devotion III</i></a></li>
+<li><a href="#betrachtung"><img src="img/betrachtung.jpg" alt="" loading="lazy"><span class="n">29</span><b lang="de">Betrachtung</b><i>Reflection</i></a></li>
+<li><a href="#stimmungswuensche"><img src="img/stimmungswuensche.jpg" alt="" loading="lazy"><span class="n">30</span><b lang="de">Stimmungswünsche</b><i>Wishes of a Mood</i></a></li>
+<li><a href="#lyrisches"><img src="img/lyrisches.jpg" alt="" loading="lazy"><span class="n">31</span><b lang="de">Lyrisches</b><i>Lyrical</i></a></li>
+  </ol>
+</section>
+</div>
+
+<div class="wrap">
+
+<article class="poem" id="blick">
+  <figure class="plate"><img src="img/blick.jpg" alt="Jakub Schikaneder, Evening Street, 1906" loading="lazy"><figcaption>Jakub Schikaneder, <i>Evening Street</i>, 1906</figcaption></figure>
+  <header class="ptitle"><span class="no">1</span><h2 lang="de">Blick aus dem Fenster</h2><p class="sub">A View from the Window</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>In der Höh ein grauer Himmel,<br>Auf der Strass' ein bunt Getümmel,<br>Gegenüber grosse Bauten,<br>Bergen Menschen, die stillen, lauten,<br>Bergen Freude und auch Leiden,<br>Geheimnisse sind's, die enteilen.<br>Rätsel, Alltag ohne Pausen,<br>Nichts will rasten, nichts will hausen.<br>Heute nachts die Winde wehten,<br>Spielten auf den hohen Drähten.<br>Morgens spät erst kam das Licht,<br>Bracht den Tag, der Zeit Gewicht.<br>Das Gestern und das Morgen gleicht<br>Dem schnell alternden Bruder Heut.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Above, a grey sky;<br>in the street a colourful throng;<br>opposite, big buildings<br>that hold people, the quiet and the loud,<br>hold joy and sorrow too;<br>they are secrets that hurry away.<br>Riddles, everyday life without a pause;<br>nothing will rest, nothing will settle.<br>Last night the winds blew<br>and played on the high wires.<br>Only late in the morning came the light,<br>bringing the day, the weight of time.<br>Yesterday and tomorrow resemble<br>their fast-ageing brother, Today.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 3)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=3" title="Open scan 3 of the archive PDF"><img src="typescript/scan-03.jpg" alt="Paula's typescript, scan 3" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#contents">← Contents</a><a href="#contents" class="mid">Contents</a><a href="#verschwundenes">Things Vanished →</a></nav>
+</article>
+
+<article class="poem" id="verschwundenes">
+  <figure class="plate"><img src="img/verschwundenes.jpg" alt="Jakub Schikaneder, Snow (Twilight in Winter)" loading="lazy"><figcaption>Jakub Schikaneder, <i>Snow (Twilight in Winter)</i></figcaption></figure>
+  <header class="ptitle"><span class="no">2</span><h2 lang="de">Verschwundenes</h2><p class="sub">Things Vanished</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Der Tauwind wehet feucht und lind,<br>Um des Hauses winkligen Giebel,<br>Eiszapfen gleich zu weinen anfing,<br>Es weinet das Mädel im Stübel.<br>Die Beiden, sie trugen den Winter lang<br>Den starren Frost im Herzen.<br>Da küsst sie die Sonne lieb auf die Wang,<br>Nun fingen sie an zu schmelzen.<br>Eiszapfen gleich zur Sonne entfloh,<br>die hat ihn mitgenommen.<br>Des Herzens Lieb, die brannt lichterloh,<br>Für die war die Zeit gekommen.<br>Jung Mädchen kennt das jauchzende Weh,<br>Die zitternde Lust, das Sehnen.<br>Welch wonniges Glück in seiner Näh,<br>Welch grosses Gefühl bis zu Tränen.<br>Doch dann die Sonne weiterging,<br>Sie nahm mit all die Farben.<br>Der Zweifel ins junge Herze ging,<br>Die Lieb und die Lust erstarben.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>The thaw wind blows damp and mild<br>round the house's crooked gable;<br>the icicle began to weep,<br>and the girl weeps in her little room.<br>The two of them carried all winter long<br>the rigid frost in their hearts.<br>Then the sun kissed them sweetly on the cheek,<br>and now they began to melt.<br>The icicle fled straight to the sun,<br>which took it away with her.<br>The heart's love blazed up bright;<br>its time had come.<br>A young girl knows the exultant ache,<br>the trembling delight, the longing.<br>What blissful happiness near him,<br>what great feeling, to the point of tears.<br>But then the sun moved on,<br>and took all the colours with her.<br>Doubt entered the young heart;<br>love and delight froze and died.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 4)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=4" title="Open scan 4 of the archive PDF"><img src="typescript/scan-04.jpg" alt="Paula's typescript, scan 4" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#blick">← A View from the Window</a><a href="#contents" class="mid">Contents</a><a href="#bunte">A Colourful Sequence →</a></nav>
+</article>
+
+<article class="poem" id="bunte">
+  <figure class="plate"><img src="img/bunte.jpg" alt="Blackbird, from Naumann&#x27;s Birds of Central Europe, 1905" loading="lazy"><figcaption>Blackbird, from Naumann's <i>Birds of Central Europe</i>, 1905</figcaption></figure>
+  <header class="ptitle"><span class="no">3</span><h2 lang="de">Bunte Reihenfolge</h2><p class="sub">A Colourful Sequence</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Es geht ein leichter Wind durch's Feld,<br>Will weder jagen, noch haschen.<br>Es geht ein Gedanke durch die Welt,<br>Wer wird ihn künden, erfassen.<br>Es träumt von Lieb die junge Maid,<br>Sie möcht für's Leben sie halten;<br>Und doch muss erst die Wirklichkeit<br>Zur Liebe sie gestalten.<br>Es singet die Amsel im Geäst,<br>Es gilt der Zeit, der schönen.<br>Wir wurden selbst des Sommer's Gäst,<br>Auch unsere Lieder, die tönen.<br>Kommt am Morgen der Sonnenstrahl,<br>Um freundlich Dich zu grüssen,<br>Nicht anschaun kannst Du ihn einmal,<br>Du musst die Augen schliessen.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>A light wind passes through the field,<br>wanting neither to chase nor to catch.<br>A thought passes through the world:<br>who will proclaim it, grasp it?<br>The young maid dreams of love;<br>she would like to hold it for life;<br>and yet reality must first<br>shape it into love.<br>The blackbird sings in the branches;<br>it is for the season, the lovely one.<br>We ourselves became summer's guests,<br>and so did our songs that ring out.<br>When the sunbeam comes in the morning<br>to greet you kindly,<br>you cannot even look at it;<br>you have to close your eyes.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 5)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=5" title="Open scan 5 of the archive PDF"><img src="typescript/scan-05.jpg" alt="Paula's typescript, scan 5" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#verschwundenes">← Things Vanished</a><a href="#contents" class="mid">Contents</a><a href="#vollmondzauber">Full-Moon Magic →</a></nav>
+</article>
+
+<article class="poem" id="vollmondzauber">
+  <figure class="plate"><img src="img/mucha-set.jpg" alt="Alphonse Mucha, The Moon and the Stars, 1902" loading="lazy"><figcaption>Alphonse Mucha, <i>The Moon and the Stars</i>, 1902</figcaption></figure>
+  <header class="ptitle"><span class="no">4</span><h2 lang="de">Vollmondzauber</h2><p class="sub">Full-Moon Magic</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Auf den Wipfeln unsrer Bäume,<br>Ruhet still ein Vollmondschein,<br>Zauberhafte Macht der Träume,<br>Du hältst wach und schläferst ein.<br>Wach wird flugs das ferne Sehnen,<br>Nach der einstigen Zauberwelt,<br>Die mit Sagen, Märchen schönen,<br>Unsern Sinn gefangen hält.<br>Dort ein leises Käferschwirren,<br>Da der Blätter leises Beben.<br>Da und dorten Schatten zittern,<br>Gestalten der Nacht – sie leben.<br>Da unten plauderte einst die Quelle,<br>Die ist nun trocken, ist versiegt,<br>Seit Nixchen, das feine, das helle,<br>Den Wassermann hat gekriegt.<br>Nun wohnt sie im breitem Strome,<br>Ist gefangen, ist nicht mehr frei.<br>Sie sitzt im kristallenem Dome,<br>Ihr Mann der treibt noch allerlei.</p>
+<p>Der ist immer lustig, gesellig,<br>Zu Kapriolen stets bereit,<br>Findet er Nixchen, die gefällig,<br>Sofort er sie wieder freit.<br>Tausende Weiber soll er haben.<br>Ob das das Nixchen jetzt nicht reut?<br>Sonst kamen Mädchen, kamen Knaben,<br>Steine sie suchten, ihr zum Geschmeid.<br>Papierschiffchen sollte sie weiter tragen,<br>Die hat sie alle in Fetzen zerrissen.<br>Braucht nur ihre Launen zu fragen,<br>Kein Vergnügen mochte sie missen.<br>Die Sonne küsste ihre Schultern, Wangen,<br>Kränze, die wand sie tagelang,<br>Der Wind zauste ihre Haare, die langen,<br>Dem Vollmond sie ihre Lieder sang. –<br>Dort in den Büschen, den dunklen,<br>Dort liebet sich Elfin und Elf.<br>Wie sie kichern, wie sie munkeln,<br>Versteckt unter dem Blumenkelch.<br>Wie sie kosen, lachen, scherzen,<br>Derweil sie sich alles gestehn.<br>Sie trägt nur Uebermut im Herzen.</p>
+<p>Er hat heute einen Faun gesehn.<br>Der hat mit Poltern und Schreien, gar tollen<br>Am Morgen einige Hirten geschreckt,<br>Die geängstigt vom Lärm der Trollen,<br>Vergebens suchten, was dahinter steckt,<br>Ob das Vieh sei toll geworden,<br>Ob ein Wolf im Anzug war,<br>Der da schreckte so die Horden,<br>Die da ahnten gleich Gefahr.<br>Dann wollte Pan die Sonnenfunken,<br>Die er fand, behalten ganz allein,<br>Doch die Sonne macht ihn trunken,<br>Da liess er sie los, da liess er sie sein.<br>Johanniskäferchen kamen dann schnelle,<br>Die wickelten sich in die Lichter,<br>Die flogen auf und sofort zur Stelle,<br>Leuchteten auch diese Wichter.<br>Ein Vogel piepte in seinem Neste.<br>Der war nicht wach, der träumte eben,<br>Er ginge nochmals zum Liebesfeste,<br>Das der Frühling hat gegeben.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>On the treetops of our trees<br>a full moon's light rests quietly.<br>Magical power of dreams,<br>you keep us awake and lull us to sleep.<br>Quickly the distant longing wakes<br>for the magic world of long ago,<br>which with its lovely legends and fairy tales<br>holds our minds captive.<br>There, a soft whirring of beetles,<br>here, the soft trembling of leaves.<br>Here and there shadows quiver,<br>shapes of the night: they are alive.<br>Down there the spring once chattered;<br>now it is dry, run out,<br>since the little water-sprite, the fine, the bright one,<br>got the Water-Man.<br>Now she lives in the broad river,<br>is captive, is no longer free.<br>She sits in a crystal cathedral;<br>her husband still gets up to all sorts.</p>
+<p>He is always merry, sociable,<br>always ready for capers.<br>If he finds sprites who please him,<br>he sets them free again at once.<br>He is said to have a thousand wives.<br>Does the little sprite not regret it now?<br>Once girls came, and boys,<br>looking for stones for jewellery.<br>She was supposed to carry paper boats along;<br>she tore them all to shreds.<br>She only had to ask her moods;<br>she wanted to miss no pleasure.<br>The sun kissed her shoulders, her cheeks,<br>the wreaths she wove all day long.<br>The wind ruffled her long hair;<br>she sang her songs to the full moon.<br>There in the little trees, the dark ones,<br>elf-woman and elf make love.<br>How they giggle, how they whisper,<br>hidden under the flower's cup.<br>How they cuddle, laugh and joke,<br>while they confess everything to each other.<br>She carries only high spirits in her heart.</p>
+<p>Today he saw a faun.<br>With crashing and shouting, quite wild,<br>he frightened some shepherds in the morning,<br>who were terrified by the noise of the trolls.<br>In vain they looked for what was behind it:<br>whether the cattle had gone mad,<br>whether a wolf was on its way.<br>That one so frightened the herds,<br>which sensed danger at once.<br>Then Pan wanted to keep the sun-sparks<br>he had found all to himself,<br>but the sun made him drunk;<br>then he let them go, he let them be.<br>Then glow-worms came quickly,<br>wrapped themselves in the lights,<br>flew up and took their place at once;<br>these little wights shone too.<br>A bird cheeped in its nest;<br>it was not awake, it was dreaming<br>it was going once more to the love-feast<br>that spring had given.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 6)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=6" title="Open scan 6 of the archive PDF"><img src="typescript/scan-06.jpg" alt="Paula's typescript, scan 6" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=7" title="Open scan 7 of the archive PDF"><img src="typescript/scan-07.jpg" alt="Paula's typescript, scan 7" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=8" title="Open scan 8 of the archive PDF"><img src="typescript/scan-08.jpg" alt="Paula's typescript, scan 8" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#bunte">← A Colourful Sequence</a><a href="#contents" class="mid">Contents</a><a href="#gross-marie">Big Marie →</a></nav>
+</article>
+
+<article class="poem" id="gross-marie">
+  <figure class="plate"><img src="img/gross_marie.jpg" alt="Alphonse Mucha, The Moon, 1902" loading="lazy"><figcaption>Alphonse Mucha, <i>The Moon</i>, 1902</figcaption></figure>
+  <header class="ptitle"><span class="no">5</span><h2 lang="de">Gross-Marie</h2><p class="sub">Big Marie</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Grossmarie ging ganz allein,<br>In die dunkle, finstre Nacht.<br>Der Mond wollte ihr Führer sein,<br>Sie schüttelt den Kopf, sie lacht.<br>"Verstecke Dich stracks hinter die Wolkenwand,<br>Du vorwitziger Geselle.<br>Heut führet mich des Liebsten Hand,<br>Die Nacht wird von selbst mir helle.<br>Wir schweigen, wir küssen, kosen,<br>Wir fühlen, wir ahnen uns fürwahr,<br>Ohn' Deinen Blick, den losen.<br>Es raunt die Nacht uns Vieles zu,<br>Was wir allein nur verstehen.<br>Laut pochen die Herzen, ohne Ruh,<br>Viel rascher, als sonst sie gehen".<br>Der Mond, der hatte schon so oft,<br>Der Herzen Rausch geschaut.<br>Er wusste wie Liebe lockt und hofft,<br>Wenn der Bräutigam harret der Braut.<br>Er versteckte sich hinter die Wolken grau,<br>Da war nicht viel zu machen.<br>Seit je nimmt auf, eine jede Frau,<br>Ihr Geschenk mit Jubel und Lachen.</p>
+<p>Gross Marie nicht wieder ging,<br>In die finstre, schwarze Nacht.<br>Ihr Blick oft fragend am Himmel hing,<br>Das Auge das trotzige wacht.<br>"Oh denke nicht Mond, Du böser Gesell,<br>Dass mir je Uebles ist geschehn.<br>Warum schaust du her, gar so hell,<br>Als gäbe es was zu gestehn.<br>Du tust, als wüsstest Du es sogar,<br>Dass auch Lieb und Glaube vergehn.<br>Doch bleibst du unbewegt, ja klar,<br>Das kann ich nimmer verstehn.<br>Dein Antlitz glänzet, wie seit je,<br>es lächelt mir grinsend zu.<br>Du bleibst stets gleich in deiner Höh,<br>Dir trau ich nichts Gutes zu.<br>Sonst hättest Du dich nicht abgewandt,<br>Als mir Leid nur ist geschehn,<br>Du hättest trotz der Wolkenwand,<br>Nach dem dummen Mädel gesehn."</p>
+<p>Der Mond überlegen lächelt, lacht,<br>Aus uralter Gewohnheit er schweigt.<br>Er hütet seit je, die Geheimnisse der Nacht,<br>Er weiss, wie bunt man es unten treibt,<br>Wie sie vergehn, die Stunden all,<br>Die Freud und Weh je gebracht.<br>Dass der ewige Wechsel im Weltenall,<br>Einzig die Dauer der Zeit ausmacht.<br>Er lehrt es nicht, er weiss es nur;<br>Er giesset sein mildes, mildes Licht,<br>Verklärend auf gute, auf böse Spur.<br>Sein duldsames Lächeln spricht:<br>"Dulde und gedulde dich, denn seit je,<br>Hat Lust sich im Schmerz verloren,<br>Das unstete Herz erfährt Freud, auch Weh,<br>Die Liebe, so wird sie neugeboren."</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Big Marie went quite alone<br>into the dark, black night.<br>The moon wanted to be her guide;<br>she shakes her head, she laughs.<br>"Hide yourself straight away behind the cloud-wall,<br>you nosy fellow.<br>Today my sweetheart's hand leads me;<br>the night will grow bright for me of itself.<br>We are silent, we kiss, we caress,<br>we feel, we sense each other truly,<br>without your look, the sly one.<br>The night whispers much to us<br>that only we understand.<br>Our hearts beat loud, without rest,<br>much faster than they usually go."<br>The moon, who had so often<br>watched the intoxication of hearts,<br>knew how love lures and hopes<br>when the bridegroom waits for the bride.<br>He hid behind the grey clouds;<br>there was not much to be done.</p>
+<p>Since time began every woman has received<br>her gift with rejoicing and laughter.<br>***<br>Big Marie did not go again<br>into the dark, black night.<br>Her gaze often hung questioning on the sky,<br>her eye kept defiant watch.<br>"Oh, don't think, Moon, you wicked fellow,<br>that anything bad has ever happened to me.<br>Why do you look down so brightly<br>as if there were something to confess?<br>You act as though you even knew<br>that love and faith pass away.<br>Yet you stay unmoved, yes, clear;<br>that I can never understand.<br>Your face shines as it always has;<br>it smiles at me with a grin.<br>You always stay the same up there;<br>I trust you with nothing good.<br>Otherwise you would not have turned away<br>when sorrow came to me;<br>you would have looked, despite the wall of cloud,<br>at the silly girl."</p>
+<p>The moon smiles knowingly, laughs,<br>and out of age-old habit keeps silent.<br>Since time began he has guarded the secrets of the night.<br>He knows how wildly things go on down here,<br>how all the hours pass<br>that ever brought joy and woe.<br>That eternal change in the universe,<br>that alone makes up the duration of time.<br>He does not teach it, he only knows it;<br>he pours out his mild, mild light,<br>transfiguring the good track and the bad.<br>His patient smile says:<br>"Bear it and be patient, for since time began<br>delight has been lost in pain.<br>The restless heart learns joy, and woe too:<br>love, and so it is born anew."</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 9)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=9" title="Open scan 9 of the archive PDF"><img src="typescript/scan-09.jpg" alt="Paula's typescript, scan 9" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=10" title="Open scan 10 of the archive PDF"><img src="typescript/scan-10.jpg" alt="Paula's typescript, scan 10" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=11" title="Open scan 11 of the archive PDF"><img src="typescript/scan-11.jpg" alt="Paula's typescript, scan 11" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#vollmondzauber">← Full-Moon Magic</a><a href="#contents" class="mid">Contents</a><a href="#schwalben">When the Swallows Came Back →</a></nav>
+</article>
+
+<article class="poem" id="schwalben">
+  <figure class="plate"><img src="img/schwalben.jpg" alt="Barn swallows, from Naumann&#x27;s Birds of Central Europe, 1897" loading="lazy"><figcaption>Barn swallows, from Naumann's <i>Birds of Central Europe</i>, 1897</figcaption></figure>
+  <header class="ptitle"><span class="no">6</span><h2 lang="de">Als die Schwalben wiederkamen. 1915</h2><p class="sub">When the Swallows Came Back</p></header>
+  <p class="pnote">Dated 1915. Kimpolung is Câmpulung Moldovenesc in Bukovina, then in Austria-Hungary and today in Romania. Russian and Austrian armies fought over it in 1914–1916.</p>
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Zwei Schwalben flogen im schnellen Flug,<br>Es trieb sie vorwärts des Frühlings Zug.<br>Es ging in die Heimat, dort waren sie jung.<br>So kamen sie wieder nach Kimpolung.<br>Aengstlich flattern sie suchend hin und her,<br>Ihr Nest, ihr trautes, sie finden's nicht mehr.<br>Die Häuser zerstöret, die Mauern dahin,<br>Die Gärten verödet, nichts mochte dort blühn.<br>Sie flogen verschüchtert hinauf, herab,<br>Da fanden sie Gräber, alles ein Grab.<br>Da sahen sie Spuren von Tod und Gewalt,<br>Von Zerstörung, von Krieg in böser Gestalt.<br>Zerstampfte Fluren, Blut dort als Dung,<br>Es tranken's die Felder von Kimpolung.<br>Da flohen sie weiter, gen Norden hin,<br>Um weg von der Stätte des Grauens zu ziehn.<br>Sie wollten in die Stadt, dort hauste der Mord,<br>Sie suchten das Dorf, verkohlt war der Ort.<br>Da blitzten die Waffen, da traf hart der Stahl,<br>Dort lagen viel Krieger, mit blutgem Mal.<br>Wohl jauchzten die Kämpfer, als ging es zum Fest,<br>Von Jugend und Mut blieb ein trauriger Rest.<br>Es kamen zu Hauf die schwarzen Raben,<br>Die sassen bei Leichen, die noch unbegraben.<br>Denen nahte das Schwälbchen sich verzagt,<br>Es fragte, wie Kindlichkeit nur fragt.<br>Was wohl die Menschen so verändert habe?<br>Da krächzte gar seltsam der älteste Rabe.:<br>"So sieht er aus, der menschliche Streit,<br>Da Vielen es gilt, sind Viele bereit.<br>Ich trage für sie mein schwärzestes Kleid.<br>Im Innern tun sie mir auch recht leid.<br>Doch folge ich auch meinem innersten Trieb,<br>Ich helfe Tote begraben, die ich auch lieb.<br>Aus blutiger Saat, aus grausem Krieg,<br>Gibt es nimmermehr einen wirklichen Sieg.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Two swallows flew in swift flight;<br>spring's migration drove them on.<br>They were going home, to where they were young;<br>so they came back to Kimpolung.<br>Anxiously they flutter to and fro;<br>their nest, their dear one, they can't find any more.<br>The houses destroyed, the walls gone,<br>the gardens laid waste, nothing would bloom there.<br>They flew up and down, frightened;<br>there they found graves, everything one grave.<br>There they saw traces of death and violence,<br>of destruction, of war in its evil shape.<br>Trampled fields, blood there as dung;<br>the fields of Kimpolung drank it.<br>Then they fled on, towards the north,<br>to get away from the place of horror.<br>They meant to go to the town, but murder raged there;<br>they looked for the village: the place was charred.<br>Weapons flashed there, steel struck hard.<br>There lay many warriors, with bloody marks.<br>The fighters surely cheered, as if going to a feast;<br>of youth and courage a sad remnant stayed behind.<br>Black ravens came there in a flock<br>and sat by corpses still unburied.<br>The little swallow approached them timidly<br>and asked, as only childlikeness asks,<br>what could have changed people so?<br>Then the oldest raven croaked strangely:<br>"That's what human strife looks like;<br>where it is for many, many are ready.<br>I wear my blackest dress for them;<br>at heart I am truly sorry for them.<br>But I follow my innermost urge too:<br>I help bury the dead, whom I also love.<br>From a bloody sowing, from gruesome war,<br>there is never again a real victory."</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 12)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=12" title="Open scan 12 of the archive PDF"><img src="typescript/scan-12.jpg" alt="Paula's typescript, scan 12" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=13" title="Open scan 13 of the archive PDF"><img src="typescript/scan-13.jpg" alt="Paula's typescript, scan 13" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#gross-marie">← Big Marie</a><a href="#contents" class="mid">Contents</a><a href="#bluemchen">Little Flowers by the Wayside →</a></nav>
+</article>
+
+<article class="poem" id="bluemchen">
+  <figure class="plate"><img src="img/bluemchen.jpg" alt="Field bindweed, from Thomé&#x27;s Flora, 1885" loading="lazy"><figcaption>Field bindweed, from Thomé's <i>Flora</i>, 1885</figcaption></figure>
+  <header class="ptitle"><span class="no">7</span><h2 lang="de">Blümchen am Wegesrand</h2><p class="sub">Little Flowers by the Wayside</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Ihr zarten Blümchen am Wegesrand,<br>Wer zauberte euch her?<br>Ihr schmieget, schmeichelnd ein blühend Band,<br>Um graues Gestein, so schwer.<br>Inmitten von Geröll, von Staub,<br>Von Farblosigkeit so leer,<br>Sprosst eures Lenzes frisches Laub,<br>Streut ihr neu Schönheit her.<br>Ich wollt ich wär ein Maler gross,<br>Und redete in Farben,<br>Dann würde ich sie malen blos,<br>Die dies Plätzchen sich erwarben.<br>Ich malte auch die Steine dort,<br>Die wie aus alten Mauern,<br>Aus nahem, häuserreichen Ort,<br>Fürder achtlos liegend, dauern.<br>Da hat der eine, ein Lager tief,<br>Sich eingebohrt, in der Erden,<br>Der wollte schlafen, ja er schlief,<br>Da weckt ih euer Werden.<br>Da schlang um sein sprödes Sein,<br>Sich schmeichelnd die ros'ge Winde,<br>Feldnelke rot, blau Wicke fein,<br>Mit Glücksklee zum Gewinde.<br>Ich malte auch frisch mit jener Kunst,<br>Die sich in die Wirklichkeit schicket.<br>Ich zeigte, wie schön eure Gunst,<br>Die Verwitterten lebend schmücket.<br>Oh kämen nicht die Tritte schwer,<br>Die euch vor der Zeit schon knicken.<br>Mög eure Holdseligkeit ohn' Wehr,<br>Furchtlos den Alltag beglücken.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>You delicate little flowers by the wayside,<br>who conjured you here?<br>You nestle, coaxing, a blossoming ribbon,<br>around grey stone, so heavy.<br>In the middle of rubble, of dust,<br>of a colourlessness so empty,<br>your spring's fresh leaves sprout;<br>you scatter new beauty about.<br>I wish I were a great painter<br>and spoke in colours;<br>then I would paint only the ones<br>who won themselves this little spot.<br>I would paint the stones there too,<br>which, as if from old walls<br>of a nearby place rich in houses,<br>lie on carelessly and endure.<br>One of them has bored itself<br>a deep bed in the earth;<br>it wanted to sleep, yes, it slept:<br>then your growing woke it.<br>Then the rosy bindweed wound itself<br>coaxingly round its brittle being,<br>field pinks red, vetch blue and fine,<br>with lucky clover for a garland.<br>I would also paint, fresh, with that art<br>that fits itself into reality;<br>I would show how lovely your favour is<br>that adorns the weathered with life.<br>Oh, if only heavy steps did not come<br>and snap you before your time.<br>May your heath-blessedness, without woe,<br>fearlessly bring joy to the everyday.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 14)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=14" title="Open scan 14 of the archive PDF"><img src="typescript/scan-14.jpg" alt="Paula's typescript, scan 14" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=15" title="Open scan 15 of the archive PDF"><img src="typescript/scan-15.jpg" alt="Paula's typescript, scan 15" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#schwalben">← When the Swallows Came Back</a><a href="#contents" class="mid">Contents</a><a href="#flieder">Lilac →</a></nav>
+</article>
+
+<article class="poem" id="flieder">
+  <figure class="plate"><img src="img/flieder.jpg" alt="Lilac, from Sturm&#x27;s Flora of Germany" loading="lazy"><figcaption>Lilac, from Sturm's <i>Flora of Germany</i></figcaption></figure>
+  <header class="ptitle"><span class="no">8</span><h2 lang="de">Flieder</h2><p class="sub">Lilac</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Aus dem Garten strömen Düfte,<br>Lockend schmeichelnd zu mir her.<br>Durch die Zäune, durch die Lüfte,<br>Des Wohlgeruchs ein ganzes Meer.<br>Wie konnt solch ein Wunder werden,<br>Gar so hold, wie's heute ward?<br>Kommt der Mai auch stets auf Erden,<br>Neu erlebt, wird neu die Art.<br>Eine Reihe blühn'der Bäume,<br>Rote blaue Blütenstauden,<br>Dicht gedrängt zu vollen Trauben,<br>Duftige süsse Sonnenträume.<br>Glitzernd, reinlich, strahlend heiter,<br>Liegt das gold'ne Licht am Scheitel,<br>Scheint zu weilen, geht nicht weiter,<br>Küsst euch trunken, küsst euch eitel.<br>Doch ihr wiegt euch lustig lachend,<br>Kennt ihr eure eig'ne Schöne?<br>Wusstet ihr zum Sein erwachend,<br>Welche Kraft euch ziert und kröne?<br>Ob du Zeit du nie erfasstest [Zeile am Seitenende abgeschnitten]</p>
+<p>Wer kann deine Fülle zählen?<br>Bunter Flieder auf grünen Aste,<br>Dich will sie zum Kinder wählen.<br>Doch ungerecht wird bald mein Preisen,<br>Hat mein Blick sich umgetan,<br>Jedes Pflänzchen, auf seine Weisen,<br>Blüht so hold, wie's blühen kann.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Scents stream from the garden,<br>luring, coaxing, towards me.<br>Through the fences, through the air,<br>a whole sea of sweet smell.<br>How could such a wonder come about,<br>so lovely as it has become today?<br>May comes on earth every year,<br>yet each time it is lived anew, its manner new.<br>A row of trees in bloom,<br>red and blue bushes of blossom,<br>pressed close in full clusters,<br>fragrant, sweet sun-dreams.<br>Glittering, clean, radiantly cheerful,<br>the golden light lies on your crowns;<br>it seems to linger, goes no further,<br>kisses you drunk, kisses you vain.<br>But you sway merrily, laughing.<br>Do you know your own beauty?<br>Did you know, waking into being,<br>what power adorns and crowns you?<br>Or did you never grasp it in time? <span class="ed">[last line partly cut off]</span></p>
+<p>Who can count your abundance?<br>Bright lilac on green branches,<br>you are the one I will choose for my children.<br>But my praise will soon be unjust,<br>now that my eye has looked around:<br>every little flower, in its own way,<br>blooms as sweetly as it can.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 16)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=16" title="Open scan 16 of the archive PDF"><img src="typescript/scan-16.jpg" alt="Paula's typescript, scan 16" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=17" title="Open scan 17 of the archive PDF"><img src="typescript/scan-17.jpg" alt="Paula's typescript, scan 17" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#bluemchen">← Little Flowers by the Wayside</a><a href="#contents" class="mid">Contents</a><a href="#juni">June Days →</a></nav>
+</article>
+
+<article class="poem" id="juni">
+  <figure class="plate"><img src="img/juni.jpg" alt="Antonín Slavíček, Sun in the Forest, 1898" loading="lazy"><figcaption>Antonín Slavíček, <i>Sun in the Forest</i>, 1898</figcaption></figure>
+  <header class="ptitle"><span class="no">9</span><h2 lang="de">Juni-Tage</h2><p class="sub">June Days</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Von Sonnengold gesättigte Luft,<br>Unbewegte, ruhende Stille,<br>Glänzende, goldene Strahlenflut,<br>Du des Werden's gesteigerter Wille!<br>Ich schliesse müde meiner Augen Lider<br>Und bleibe gar still von Wärme umstellt.<br>Wie schmeichelnd umfängst du mich wieder,<br>Du treibende, schaffende, gütige Welt.<br>Es ist, als herrschte das Licht allein,<br>Tief Dunkelheit ward zur alten Mär.<br>Denn stellt die Nacht sich täglich ein,<br>Es ist als ob sie dennoch leuchtend wär.<br>Es schüttelten die Bäume längst ab die Blüten<br>Sie warfen sie wie eitel Flitter ab.<br>Das schnelle Werden muss die Dauer verbieten<br>Vieles löst das Reifen noch ab.<br>Wer kann den Augenblick erfassen,<br>Der heute war, der morgen neu wird.<br>Du armes Wort, Dir sei's erlassen,<br>Denn kündest du's, dann wird's ja nur im Bild.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Air saturated with sun-gold,<br>unmoving, resting stillness,<br>shining, golden flood of rays,<br>you, heightened will of becoming!<br>Tired, I close my eyelids<br>and stay quite still, surrounded by warmth.<br>How coaxingly you embrace me again,<br>you driving, creating, kindly world.<br>It is as if light alone ruled;<br>deep darkness became an old tale.<br>For though night comes every day,<br>it is as if it were still shining.<br>The trees shook off their blossoms long ago;<br>they threw them off like vain petals.<br>Quick becoming must forbid duration;<br>ripening still takes a great deal away.<br>Who can grasp the moment,<br>which was today and tomorrow becomes new?<br>You poor word, you are excused:<br>when you tell of it, it becomes only a picture.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 18)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=18" title="Open scan 18 of the archive PDF"><img src="typescript/scan-18.jpg" alt="Paula's typescript, scan 18" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#flieder">← Lilac</a><a href="#contents" class="mid">Contents</a><a href="#esche">To the Ash Tree outside My Window →</a></nav>
+</article>
+
+<article class="poem" id="esche">
+  <figure class="plate"><img src="img/esche.jpg" alt="Ash tree, from Thomé&#x27;s Flora, 1885" loading="lazy"><figcaption>Ash tree, from Thomé's <i>Flora</i>, 1885</figcaption></figure>
+  <header class="ptitle"><span class="no">10</span><h2 lang="de">An die Esche vor meinem Fenster</h2><p class="sub">To the Ash Tree outside My Window</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Deiner welken Blätter leises Fallen,<br>Erzählt dieselbe Geschichte uns allen,<br>Dass wiederum die Zeit dir raubt,<br>Was sie dir gab, als sie dich belaubt.<br>Soviel mal ich dich sah neu erstehn,<br>Soviel mal habe ich dich sterben gesehn.<br>Leben und Tod, immer ein Bild,<br>Doch, dass stets in dir das Leben quillt,<br>Das die Zeit immer neu wecken kann,<br>Das nehm ich als Gleichnis an. –<br>Dann kommt das Leid, die Trauer schwer,<br>Verlöschet all Licht der Freude hehr.<br>Wenn jeder Tag sich gegen mich verschwor,<br>Seine Freundlichkeit, sich in Hass verlor.<br>Und ich lebte noch und meines Herzens Schlag,<br>Denkt immer dein, du besserer Tag.<br>Und soll sich nimmer froh erweitern,<br>An des Erlebens bösem Spiele scheitern.<br>Dann warte ich gleich dir den Winter lang,<br>In Kälte, in Frost, in Stürmen bang,<br>Bis die Stunde mag wieder kommen,<br>Die bringt neu Licht, das war verglommen.<br>Dann blüht, dann treibet neu Hoffen wieder,<br>Doch reifer, ernster werden meine Lieder,<br>Die der Schmerzen Feuer dann besingen<br>Da sie durch sie so lange gingen.<br>Die nimmer sich zu jubeln trauen,<br>Weil sie im Vorhinein ihr Vergehen schauen.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>The soft falling of your withered leaves<br>tells all of us the same story:<br>that time robs you again<br>of what it gave you when it put you in leaf.<br>As many times as I have seen you rise anew,<br>so many times have I seen you die.<br>Life and death, always one picture;<br>yet that life always wells up in you,<br>that time can always wake anew,<br>this I take as a parable.<br>Then grief came, heavy sorrow;<br>all the light of noble joy went out.<br>When every day conspired against me,<br>its friendliness was lost in hatred,<br>and I still lived, and my heart's beat<br>still thought of you, you better day,<br>and would never again widen in gladness,<br>but would founder on life's cruel game:<br>then I wait, like you, all winter long,<br>in cold, in frost, in storms, afraid,<br>until the hour may come again<br>that brings new light where it had died away.<br>Then hope blooms again, sprouts again,<br>but my songs become riper, graver,<br>songs that then sing the fire of pain,<br>since they went through it so long,<br>songs that never dare to rejoice,<br>because they see beforehand their passing away.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 19)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=19" title="Open scan 19 of the archive PDF"><img src="typescript/scan-19.jpg" alt="Paula's typescript, scan 19" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=20" title="Open scan 20 of the archive PDF"><img src="typescript/scan-20.jpg" alt="Paula's typescript, scan 20" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#juni">← June Days</a><a href="#contents" class="mid">Contents</a><a href="#herbst">Autumn Mood →</a></nav>
+</article>
+
+<article class="poem" id="herbst">
+  <figure class="plate"><img src="img/herbst.jpg" alt="Antonín Slavíček, Autumn" loading="lazy"><figcaption>Antonín Slavíček, <i>Autumn</i></figcaption></figure>
+  <header class="ptitle"><span class="no">11</span><h2 lang="de">Herbststimmung</h2><p class="sub">Autumn Mood</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Der Sturm hat arg gefeget,<br>Nachher ward es gar still.<br>Doch das leis' Vergehen,<br>Gar nicht enden will.<br>Gelbe Bäume sie geben,<br>Den Tage ihren Schein.<br>Graue Nebel sich heben,<br>Sie hüllen die Auen ein.<br>Hinter ihrem Dunkel,<br>Liegt die sterbende Welt.<br>Ein vorwitzig Gemunkel,<br>Sie schon für vergangen hält.<br>Im Herzen da sich reget,<br>Ein ahnungsvolles Verstehn.<br>Schwermut es beweget,<br>Zeit ward's zum Schlafengehn.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>The storm swept fiercely;<br>afterwards it grew quite still.<br>Yet the quiet passing away<br>will not end at all.<br>Yellow trees give<br>the days their glow.<br>Grey mists rise<br>and wrap the meadows.<br>Behind their darkness<br>lies the dying world.<br>A cheeky whisper<br>already counts it as past.<br>In the heart there stirs<br>a foreboding understanding.<br>Melancholy moves it;<br>it is time to go to sleep.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 21)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=21" title="Open scan 21 of the archive PDF"><img src="typescript/scan-21.jpg" alt="Paula's typescript, scan 21" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#esche">← To the Ash Tree outside My Window</a><a href="#contents" class="mid">Contents</a><a href="#stimmung">Mood →</a></nav>
+</article>
+
+<article class="poem" id="stimmung">
+  <figure class="plate"><img src="img/stimmung.jpg" alt="Antonín Slavíček, Prague, a Rainy Day" loading="lazy"><figcaption>Antonín Slavíček, <i>Prague, a Rainy Day</i></figcaption></figure>
+  <header class="ptitle"><span class="no">12</span><h2 lang="de">Stimmung</h2><p class="sub">Mood</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Der Bäume Zweige kahl und leer,<br>Schüttelt rüttelt, peitschend hin und her,<br>Stürmisch ein von Ost Gesandter.<br>Ein Wind, ein Stürmer, ein Bekannter.<br>Der schiebt die Wolken, treibt den Regen,<br>Tanzt über Lachen, im Felde, in Wegen,<br>Hat ein lustig lärmend Wollen,<br>Mischt das Licht im Weitertollen.<br>Hell ist's nicht, auch ist's nicht dunkel,<br>Denn der Sonne strahlend Goldgefunkel,<br>Mengt sich nicht in's kecke Spiel,<br>Hält vom Ganzen gar nicht viel.<br>Doch ist's ein Tag, des bangen Sehnens.<br>Altes Leid erwacht, wird zu Tränen.<br>Erinnerung darf es nochmals sagen,<br>Was, wie und wieviel ich getragen.<br>Der Geist wandert zurück mit trüben Blicken,<br>Um alter Vergangenheit, neu Fühlen nachzuschicken.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>The trees' branches bare and empty;<br>shaking, rattling, lashing to and fro,<br>stormily, an envoy from the east,<br>a wind, a stormer, an acquaintance.<br>It pushes the clouds, drives the rain,<br>dances over puddles, in fields, on roads;<br>it has a merry, noisy will<br>and mixes up the light as it romps on.<br>It isn't bright, and it isn't dark,<br>for the sun's radiant gold-sparkle<br>doesn't join in the cheeky game<br>and thinks little of the whole thing.<br>Yet it is a day of anxious longing.<br>Old grief wakes and turns to tears.<br>Memory may say it once more:<br>what, how, and how much I have borne.<br>The spirit wanders back with gloomy looks<br>to send new feeling after an old past.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 22)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=22" title="Open scan 22 of the archive PDF"><img src="typescript/scan-22.jpg" alt="Paula's typescript, scan 22" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#herbst">← Autumn Mood</a><a href="#contents" class="mid">Contents</a><a href="#fruehlingsblume">To the First Spring Flower →</a></nav>
+</article>
+
+<article class="poem" id="fruehlingsblume">
+  <figure class="plate"><img src="img/fruehlingsblume.jpg" alt="Snowdrop, from Thomé&#x27;s Flora, 1885" loading="lazy"><figcaption>Snowdrop, from Thomé's <i>Flora</i>, 1885</figcaption></figure>
+  <header class="ptitle"><span class="no">13</span><h2 lang="de">An die erste Frühlingsblume</h2><p class="sub">To the First Spring Flower</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Dich lockte der frühe Sonnenschein,<br>Da kamst du gleich zur Stell.<br>Weit öffnest du das Herze dein,<br>Das traf der Nachtfrost schnell.<br>Du fragtest nicht, weshalb, warum,<br>Du welktest vor dem Tag.<br>Nun liegst du kraftlos, sterbend, stumm,<br>Kein Lieb dich halten mag.<br>Ich reisse deine Wurzeln aus<br>Und gebe sie dem Wind,<br>Der trägt dich fort mit seinem Braus,<br>In die weite Welt geschwind.<br>Ist deine Spur auch dann verweht,<br>Nicht stirbst du meinem Sinn.<br>Der Sonnen-glaube nie vergeht,<br>Er führt auch mich – Wer weiss wohin.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>The early sunshine lured you;<br>you came at once, on the spot.<br>You opened your heart wide,<br>and the night frost struck it quickly.<br>You didn't ask why, wherefore;<br>you withered before the day.<br>Now you lie powerless, dying, mute;<br>no love can hold you.<br>I tear out your roots<br>and give them to the wind;<br>it carries you off in its rush<br>swiftly into the wide world.<br>Even when your trace has blown away,<br>you do not die in my mind.<br>Faith in the sun never passes;<br>it leads me too — who knows where.</p></section>
+  </div>
+  <aside class="epi"><span class="lbl">A saying, typed below the poem</span><div class="cols"><p class="de" lang="de">Der Dumme hat Glück, / Weil der Kluge es zerpflückt.</p><p class="en">The fool has the luck, / because the clever one picked it to pieces.</p></div></aside>
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 23)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=23" title="Open scan 23 of the archive PDF"><img src="typescript/scan-23.jpg" alt="Paula's typescript, scan 23" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#stimmung">← Mood</a><a href="#contents" class="mid">Contents</a><a href="#frieden">Peace →</a></nav>
+</article>
+
+<article class="poem" id="frieden">
+  <figure class="plate"><img src="img/frieden.jpg" alt="Albin Egger-Lienz, To the Nameless Ones, 1914, painted 1916" loading="lazy"><figcaption>Albin Egger-Lienz, <i>To the Nameless Ones, 1914</i>, painted 1916</figcaption></figure>
+  <header class="ptitle"><span class="no">14</span><h2 lang="de">Frieden</h2><p class="sub">Peace</p></header>
+  <p class="pnote">Paula's own heading reads: “When I heard the news of the death of Otto Smrczek.” Otto Smrczek, born in Warnsdorf in 1895, went to the Warnsdorf Realschule with Paula's sons. He was a reserve cadet in Landwehr Infantry Regiment No. 9 and was killed in late July 1916, so the poem was written in 1916 or later.</p>
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p class="ded">Als ich die Todesnachricht von Otto Smrczek hörte.</p>
+<p>Und käme der Friede heute noch,<br>Er wäre zu spät gekommen.<br>Sprecht nicht von Erlösung, vom Feind, vom Joch<br>Zählt die Lichter, die jäh verglommen.<br>Die da fielen, gingen nicht allein,<br>Ihnen folgte der Herzen Glauben,<br>Ihr Lebensmut, ihr Fühlen rein,<br>Wir liessen sie uns rauben.<br>Herrschsucht war's, die es begann,<br>Der Selbstsucht stets gierige Hand,<br>Was die und die, so arg ersann,<br>Mit Gut und Blut, zahlt's Volk und Land.<br>Und käme der Friede heute noch,<br>Er wäre zu spät gekommen.<br>Jahre verrannen, Woch um Woch,<br>Unser Hochgefühl ist verkommen.<br>Unzählige Tote, die ungezählt,<br>Zu den Trümmern einer Welt gehören.<br>Unzählige Seelen, vom Gram gequält,<br>Die verzweifelt ohn Macht sich wehren.</p>
+<p>Und käme für uns auch der grosse Sieg,<br>Ich glaubte nicht seiner Kunde,<br>Was brächte er uns nach solchem Krieg,<br>Da Vernichtung hielt so die Runde.<br>Das ist die harte Gegenwart,<br>Die was war, was ward, was wird, verschlungen.<br>"Für die Zukunft unserer eigenen Art"<br>So hat einst euer Lied geklungen.<br>Und glaubtet ihr, so gut gesinnt,<br>Solch einer Sache zu dienen.<br>Die Zeit, die seit je weiterrinnt,<br>Die trägt ganz andere Mienen.<br>Die geht vorbei, doch lässet sie,<br>Ihre Bilder als künftige Zeichen.<br>Zum Mord, zur Treulosigkeit würde sie.<br>Und ihr Ergebnis? – Trümmer – Leichen.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>And if peace came today,<br>it would have come too late.<br>Don't speak of deliverance, of the enemy, of the yoke;<br>count the lights that have gone out.<br>Those who fell there did not go alone;<br>their hearts' faith followed them,<br>their courage for life, their pure feeling;<br>we let them be robbed of it.<br>It was lust for power that began it,<br>the ever-greedy hand of selfishness,<br>which this one and that one devised so wickedly<br>and people and country paid for with goods and blood.<br>And if peace came today,<br>it would have come too late.<br>Years have passed, week upon week;<br>our high spirits have perished.<br>Countless dead, uncounted,<br>belong to the ruins of a world.<br>Countless souls, tormented by grief,<br><span class="ed">[handwritten:]</span> in despair, cannot defend themselves.</p>
+<p>And even if the great victory came for us,<br>I would not believe its tidings.<br>What would it bring us after such a war,<br>when annihilation kept such watch?<br>That is the hard present,<br>which swallowed what was and what came into being.<br>"For the future of our own kind":<br>so your song once rang out,<br>and you believed, so well-meaning,<br>that you served such a cause.<br>Time, which has always run on,<br>wears quite different looks.<br>It passes, but it leaves<br>its pictures as signs for the future.<br>It became murder, faithlessness.<br>And its result? Rubble. Corpses.</p></section>
+  </div>
+  
+  <figure class="inset"><img src="img/realschule.jpg" alt="Postcard of a large school building in Warnsdorf, 1910" loading="lazy"><figcaption>The Staats-Realschule in Warnsdorf, where Otto Smrczek and Paula's sons were pupils. Postcard, 1910.</figcaption></figure>
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 24)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=24" title="Open scan 24 of the archive PDF"><img src="typescript/scan-24.jpg" alt="Paula's typescript, scan 24" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=25" title="Open scan 25 of the archive PDF"><img src="typescript/scan-25.jpg" alt="Paula's typescript, scan 25" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#fruehlingsblume">← To the First Spring Flower</a><a href="#contents" class="mid">Contents</a><a href="#zeit">Time →</a></nav>
+</article>
+
+<article class="poem" id="zeit">
+  <figure class="plate"><img src="img/zeit.jpg" alt="Antonín Slavíček, A Mountain Road" loading="lazy"><figcaption>Antonín Slavíček, <i>A Mountain Road</i></figcaption></figure>
+  <header class="ptitle"><span class="no">15</span><h2 lang="de">Die Zeit</h2><p class="sub">Time</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Ewig jung und ewig alt,<br>Ohn Pause ihr Gehen und Kommen.<br>Wird zur Vollendung ihr Gehalt,<br>Trägt sie schon Zeichen des Verkommens.<br>Lebensfülle zum Tode gereift,<br>Gross, gemein in Lieb und Hass!<br>Die Hand, die nach der Dauer greift,<br>Ist erschlafft, hat nichts gefasst.<br>Alles gebend, raubt sie nur.<br>Bringt Rosen, deren Kranz rasch welkt.<br>Fragst du nach ihrem Sinn und Spur,<br>Hat sie längst schon vorbeigelenkt.<br>Nur das Werden hat noch Werte,<br>Trägt zur Schau dem göttlich' Sinn.<br>Gewordenes ein Tag nur ehrte,<br>War er auch lang, ging er doch hin.<br>Heute kommt ein anderer an,<br>Morgen ist's Herr Unbekannt,<br>Hat keinen Namen noch, heisst "Mann"<br>Das Gestern blieb zum Unterpfand,<br>Des Jagens, des Gehens, des Kommen.<br>Gehst du heut den Berg hinan,<br>Hast Höh und Gipfel du erklommen.<br>Wohin noch steigen, willst du dann?<br>Du musst wieder nieder kommen.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Eternally young and eternally old,<br>its going and coming without pause.<br>When its content reaches completion,<br>it already bears the marks of decay.<br>Fullness of life ripened for death,<br>great, common in love and hate!<br>The hand that reaches for permanence<br>has gone slack, has grasped nothing.<br>Giving everything, it only robs.<br>It brings roses whose wreath soon wilts.<br>If you ask about its meaning and its track,<br>it has long since steered past.<br>Only becoming still has value;<br>it carries the divine meaning into view.<br>What has become, it honours for a day only;<br>however long he was, he still went.<br>Today another arrives;<br>tomorrow it's Mister Unknown;<br>he has no name yet, he's called "Man".<br>Yesterday remained as a pledge<br>of the hunting, the going, the coming.<br>If today you go up the mountain,<br>if you have climbed the height and the summit,<br>where will you climb then?<br>You have to come down again.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 26)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=26" title="Open scan 26 of the archive PDF"><img src="typescript/scan-26.jpg" alt="Paula's typescript, scan 26" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=27" title="Open scan 27 of the archive PDF"><img src="typescript/scan-27.jpg" alt="Paula's typescript, scan 27" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#frieden">← Peace</a><a href="#contents" class="mid">Contents</a><a href="#sehnsucht">Longing →</a></nav>
+</article>
+
+<article class="poem" id="sehnsucht">
+  <figure class="plate"><img src="img/sehnsucht.jpg" alt="Caspar David Friedrich, Bohemian Landscape, 1808" loading="lazy"><figcaption>Caspar David Friedrich, <i>Bohemian Landscape</i>, 1808</figcaption></figure>
+  <header class="ptitle"><span class="no">16</span><h2 lang="de">Die Sehnsucht</h2><p class="sub">Longing</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Gehe ich die gewohnte Strasse,<br>Sehe ich mich gar nicht um.<br>Jedes Steinchen dieser Gasse,<br>Kenne ich längst ringsherum.<br>Kommt der Wind auch gegangen,<br>Will zerzausen mein glattes Haar,<br>Pfeift mir um die Ohren, Wangen,<br>Auch der ist, der er immer war.<br>Die Häuser, diese Menschennester,<br>Machen immer ein blöd Gesicht.<br>Scheint die Sonne in die Fenster,<br>Dann lachen sie, sonst wirklich nicht.<br>Um die Dächer gute Rinnen,<br>Da gibts keine Traufengefahr.<br>Hoch auf den Drähten, Schwalben sinnen,<br>Ob solch Jetzt auch immer so war.<br>Der gelbe Spitz an der Ecke,<br>Hat kläffend sich mit Miez gerauft.<br>Und jene angespannte Schecke,<br>Ist mager, ward billig gekauft.<br>Eitel Alltag, eintönig grau,<br>Zum Sonntag kannst du nimmer werden,<br>Trotzdem jede einzelne Frau,<br>An dir putzt mit emsigen Geberden.<br>Oft kommt die Sehnsucht ungerufen,<br>Geht in's Weite mit meinem Sinn.<br>Bauet luftige hohe Stufen,<br>Bis zu den blauen Bergen hin.<br>Dort möcht ich sein, dort möcht ich wohnen,<br>Dort wo das Tal dem Aug verschwindet,<br>Dort muss das Unbekannte tronen,<br>Das Grosse, das man sonst nicht find't.<br>Dort gibt es Freude, dort gibt es Weihe,<br>Die Schönheit hat dort einen Palast gebaut,<br>Mit farbigen Blüten, Reihe an Reihe,<br>Drüber ein Himmel, in den man schaut.<br>Die vielen Bäume, die oben leben,<br>Sind anders, als die, die unten man kennt<br>Die dürfen sich über alle erheben,<br>Die grünen, die wachsen ohn Anfang ohn End.<br>Die Tiere gar, die sind dort gar prächtig,<br>Ihre Eigenschaften, jede Fabel aufzählt.<br>Die sind verschieden, riesig wild, klein, schmächtig,<br>In den Tag sie leben, ungequält.<br>Die Bienen, die jagen auch dort geschäftig,<br>Die Tänzerin Libelle ist auch dabei.<br>Und wird dort der Wind ein Sturm gar mächtig,<br>Bricht er die stärksten Aeste entzwei.<br>Kleine, grosse, giftige Spinnen,<br>Sie spinnen von Ast zu Ast ihr Netz,<br>Um beutegierig zu erzwingen,<br>Dass ein armes Käferlein, sich drein setzt.<br>Den Tau, des Morgens perlende Tränen,<br>Die trinkt der erste goldene Strahl,<br>Den erwartet hat die Nacht und ihr Sehnen,<br>Der da kommt, weil er kommen muss einmal.<br>Dort müsste sich mein Sein verklären,<br>Dort wächst das Glück, riesengross.<br>So ganz der freien Welt gehören,<br>Das wär ein Schicksal, sonntäglich blos.</p>
+<p>Doch plötzlich kommt ein bös Bedenken,<br>Das hat ein Recht, es spricht es aus.<br>Wenn man mir wollt, die Welt der Wünsche schenken,<br>Es würde zuletzt die leid'ge Gewohnheit drau[f drücken].<br>Wenn mir je der hohe Wurf dann glückte,<br>Ich dürft den Tag mir frei gestalten, ja.<br>Ich hätte blaue Berge, den Wald, den Himmel, Düfte,<br>Was könnte ich noch wünschen da?<br>Vielleicht wäre mir der gute Himmel,<br>Noch zu fern, ich wollt ihn näher, nah.<br>Vielleicht fehlte mir das bunt Getümmel,<br>Der Menschen, die doch selten da.<br>Ich wette, dass manches mich auch störte,<br>Was ich nicht kenne, doch wäre es da.<br>Ich sänge Lieder, die niemand hörte. –<br>Und säh ich auch, was niemand sah,<br>Wenn ich's den anderen nicht erzählte,<br>So wär es mir, als ob's nie geschah.<br>Doch kann ich's mir nicht abgewöhnen,<br>Zu folgen dem Winke der Phantasie.<br>Wenn mächtig wird das neue Sehnen,<br>Zum Ziel gelang ich leider nie.</p>
+<p>Doch schön ist es, schnell zu durchqueren,<br>Im Geiste die selbst entworfene Welt.<br>Ich reise, ich eile, wer kann es mir wehren,<br>Ich halte hoch oben, wo niemand sonst hält.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>When I walk the familiar street,<br>I don't look around at all.<br>Every little stone of this lane<br>I've long known all around.<br>Even if the wind has come along<br>and wants to tousle my smooth hair,<br>whistles round my ears and cheeks,<br>it too is what it always was.<br>The houses, these human nests,<br>always make a stupid face.<br>When the sun shines into the windows,<br>then they laugh, otherwise not really.<br>Round the roofs, good gutters,<br>so there is no danger of drips.<br>High on the wires, swallows muse<br>whether such a Now was always so.<br>The yellow spitz at the corner<br>has been squabbling, yapping, with the cat.<br>And that piebald horse in harness<br>is thin; it was bought cheap.<br>Vain everyday, monotonously grey,<br>you can never become Sunday,<br>even though every single woman<br>dresses you up with busy gestures.<br>Often longing comes unbidden,<br>goes off into the distance with my mind,<br>builds airy high steps<br>up to the blue mountains.<br>There I would like to be, there I would like to live,<br>where the valley vanishes from the eye.<br>There the Unknown must be enthroned,<br>the Great that one does not otherwise find.<br>There, there is joy, there is consecration;<br>Beauty has built a palace there<br>with coloured blossoms, row on row,<br>and above, a sky one gazes into.<br>The many trees that live up there<br>are different from those one knows below.<br>They may raise themselves above all others,<br>the green ones that grow without beginning or end.<br>Even the animals are splendid there;<br>every fable lists their qualities.<br>They are various, huge, wild, small, scrawny;<br>they live into the day, untormented.<br>The bees are busy there too,<br>the dancer Dragonfly is there as well.<br>And if the wind there becomes a mighty storm,<br>it breaks the strongest branches in two.<br>Little, big, poisonous spiders<br>spin their webs from branch to branch,<br>greedy for prey, to force<br>some poor little beetle to sit in them.<br>The dew, the morning's pearling tears,<br>is drunk by the first golden ray,<br>which night has awaited with her yearning,<br>and which comes because he must come once.<br>There my being would be transfigured;<br>there happiness grows giant-sized.<br>To belong so wholly to the free world<br>would be a fate fit only for Sundays.</p>
+<p>But suddenly a wicked doubt comes;<br>it has a right, and it speaks out:<br>if someone wanted to give me the world of wishes,<br>in the end the wretched habit would press on it.<br>If my high throw ever succeeded,<br>I could shape the day freely, yes;<br>I would have blue mountains, the forest, the sky, scents.<br>What could I still wish for then?<br>Perhaps the good sky would still be<br>too far for me; I'd want it nearer, near.<br>Perhaps I would miss the bright throng,<br>the little people, who are rare enough there.<br>I bet much would disturb me there too<br>that I don't know, but which would be there.<br>I'd sing songs that nobody heard,<br>and I'd see things nobody saw;<br>if I didn't tell the others,<br>it would feel to me as if it hadn't happened.<br>Yet I can't break myself of it,<br>following the beckoning of fancy.<br>When the new longing grows mighty,<br>sadly I never reach the goal.</p>
+<p>But it is lovely to cross quickly,<br>in the mind, the world one has designed oneself.<br>I travel, I hurry; who can stop me?<br>I stop high up, where no one else stops.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 27)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=27" title="Open scan 27 of the archive PDF"><img src="typescript/scan-27.jpg" alt="Paula's typescript, scan 27" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=28" title="Open scan 28 of the archive PDF"><img src="typescript/scan-28.jpg" alt="Paula's typescript, scan 28" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=29" title="Open scan 29 of the archive PDF"><img src="typescript/scan-29.jpg" alt="Paula's typescript, scan 29" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#zeit">← Time</a><a href="#contents" class="mid">Contents</a><a href="#grossmutter">Grandmother Goes Berry-Picking →</a></nav>
+</article>
+
+<article class="poem" id="grossmutter">
+  <figure class="plate"><img src="img/grossmutter.jpg" alt="Bilberries, from Sturm&#x27;s Flora of Germany" loading="lazy"><figcaption>Bilberries, from Sturm's <i>Flora of Germany</i></figcaption></figure>
+  <header class="ptitle"><span class="no">17</span><h2 lang="de">Grossmutter geht in Beeren</h2><p class="sub">Grandmother Goes Berry-Picking</p></header>
+  <p class="pnote">A war poem: the children's father, the grandmother's son, has been away at the war a long time with no news.</p>
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Grossmutter ging heute früh in die Beeren,<br>Sie nahm die drei Kleinen auch mit.<br>Toni der grösste soll um sie sich scheren,<br>Sie behüten auf jeden Schritt.<br>Er führt sie auch sorgsam bei den Händen,<br>Er band dem Bärbel geschickt das Tuch.<br>Lieber hülfe er der Alten, der behenden,<br>Oder läse er fleissig in seinem Buch.<br>Das hat er schon mehrmals gelesen,<br>Doch immer noch wirket es neu,<br>Das liegt so in seinem Wesen,<br>Was ihm gefällt, dem bleibt er treu.</p>
+<p>Wohl ist's auch erlaubt zu spielen.<br>Im Walde; da hält man eine Jagd,<br>Zu jagen im Schatten, dem kühlen,<br>Stark hat ihn der Gedanke gepackt.<br>"Du Hans, jetzt bist du ein Hase,<br>Das Bärbel, das laufet auch mit,<br>Wenn in die Hand, mein Horn ich blase,<br>Dann geht's an, dann beschleunigt den Schritt.<br>Doch müsst ihr dabei des Weges achten,<br>Es gibt Wurzelwerk überall.<br>Das letzte mal als wir Jägers machten,<br>Da fielst du scharf hin, hast noch ein Mal.<br>Eins, zwei, drei, zuletzt kommt's zum Schuss.<br>Ich treffe ganz sicher, ich kann gut zielen.<br>Hans fürcht dich nicht, sei kein Hasenfuss!<br>Anstatt den Hasen nur zu spielen,<br>Wirst du selbst einer in deinem Herz.<br>Versteckst du dich dort hinter dem Baum,<br>machst du zum Ernst des Spieles Scherz.<br>Rennen sollst du im weiten Raum,<br>Die Bäume sind ja hoch gewachsen,<br>Kein junger Anbau, den man schonen muss.<br>Sieh, das Bärbel, das macht keine Faxen,<br>Das hol ich schwer ein zu meinem Verdruss.<br>Es ist doch ne Plage mit so einem Wild,<br>Das lachet gar hell, wenn ich es hasche<br>Und packe ich es, dann erst es gilt."<br>So spielen die drei fröhlichen Kleinen,<br>Sie jauchzen. – Die Alte sich tiefe bückt,<br>Sie ahnen ja nicht, sie ja nicht meinen,<br>Dass schwer es ihr wird, wenn sie so pflückt.<br>Beerlein zu Beerlein, zum Masse voll.<br>Zu Hause – Der Krieg – vom Sohne so lange,<br>Vom Vater der Kinder, nichts mehr erscholl.<br>Die Mutter sie grämt sich, ihr selbst ist es bange.<br>Verdienen? Das will sie, ist froh, dass sie's kann.<br>Morgen, da geht sie wieder in Beeren,<br>Ach käme doch einmal 'ne Nachricht an.<br>Sie hoffet nicht viel, des Lebens Lehren,<br>Haben sie verzweifelt, dann ergeben gemacht.<br>Sie erwartet nichts Gutes, trotz allem Wehren,<br>Den welche Freuden ihr je wurden gebracht,<br>Sie wurden genommen, sie musste sie entbehren.<br>Doch dass diese lieben drei Kleinen,<br>Die heute hell jauchzen voll Lebenslust,<br>Auch lernen sollten einst das Weinen,<br>Das Denken, trägt neu Leid in ihre Brust.<br>Und nochmals versucht sie zu beten:<br>"Herrgott, diesen bittren Kelch ihnen spare,<br>Ich habe es getragen, ich liess mich treten,<br>Hiefür vor Bösem, mir diese bewahre."<br>Dann pflücket sie weiter ihre Beeren,<br>Ein grosser Trost liegt im Gebete drin.<br>Sie kann's noch das Darben, das Entbehren,<br>Tut sie's für andere, ist es Gewinn.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Grandmother went berry-picking early today;<br>she took the three little ones with her too.<br>Toni, the eldest, is to look after them;<br>they guard her at every step.<br>He leads them carefully by the hand too;<br>he tied Bärbel's headscarf deftly.<br>He would rather help the old woman, the nimble one,<br>or read diligently in his book.<br>He has read it several times already,<br>but it still works on him anew;<br>that's just in his nature:<br>what he likes, he stays faithful to.</p>
+<p>It's allowed to play, of course.<br>In the forest you hold a hunt,<br>to hunt in the shade, the cool;<br>the idea has gripped him hard.<br>"You, Hans, now you're a hare;<br>Bärbel runs along too.<br>When I blow my horn into my hand,<br>off you go, then quicken your step.<br>But you must watch the path;<br>there are roots everywhere.<br>Last time when we played hunters,<br>you fell hard; you've still got a scar.<br>One, two, three, the shot comes last.<br>I hit for sure; I can aim well.<br>Hans, don't be afraid, don't be a scaredy-hare!<br>Instead of just playing the hare,<br>you'll soon be one in your heart.<br>If you hide over there behind the tree,<br>you'll turn the game's joke into earnest.<br>You should call it in the wide space;<br>the trees have grown tall, after all,<br>no young plantation that must be spared."</p>
+<p>"Look, Bärbel doesn't fool about;<br>I can hardly catch up with her, to my annoyance.<br>What a nuisance such game is:<br>it laughs out loud when I chase it,<br>and only when I grab it does it count."<br>So the three cheerful little ones play;<br>they shout for joy. The old woman bends down low;<br>they have no idea, they don't think<br>how hard it is for her when she picks like this,<br>berry by berry, until the measure is full.<br>At home — the war — from her son, for so long,<br>from the children's father, nothing more has been heard.<br>The mother grieves; does she herself<br>earn a living? She wants to; she is glad she can, anxious as she is.<br>Tomorrow she'll go berry-picking again.<br>Oh, if only some news would come.<br>She doesn't hope for much; life's lessons<br>have made her despairing, then resigned.<br>She expects nothing good, for all her resisting;<br>for whatever joys were ever brought to her<br>were taken away; she had to do without them.<br>But that these three dear little ones,</p>
+<p>who today shout brightly, full of the joy of life,<br>should one day learn to weep too,<br>that thinking carries new sorrow into their breasts...<br>And once more she tries to pray:<br>"Lord God, spare them this bitter cup.<br>I have borne it; I let myself be trampled.<br>Keep this from evil for me in return."<br>Then she picks on at her berries;<br>there is great comfort in the prayer.<br>She can still bear the want, the doing without;<br>if she does it for others, it is a gain.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 31)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=31" title="Open scan 31 of the archive PDF"><img src="typescript/scan-31.jpg" alt="Paula's typescript, scan 31" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=32" title="Open scan 32 of the archive PDF"><img src="typescript/scan-32.jpg" alt="Paula's typescript, scan 32" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=33" title="Open scan 33 of the archive PDF"><img src="typescript/scan-33.jpg" alt="Paula's typescript, scan 33" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#sehnsucht">← Longing</a><a href="#contents" class="mid">Contents</a><a href="#morgenroete">Dawn in Early Spring →</a></nav>
+</article>
+
+<article class="poem" id="morgenroete">
+  <figure class="plate"><img src="img/morgenroete.jpg" alt="Coltsfoot, the first flower of spring, from Thomé&#x27;s Flora, 1885" loading="lazy"><figcaption>Coltsfoot, the first flower of spring, from Thomé's <i>Flora</i>, 1885</figcaption></figure>
+  <header class="ptitle"><span class="no">18</span><h2 lang="de">Morgenröte im Vorfrühling</h2><p class="sub">Dawn in Early Spring</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Hinter dem östlichen Wolkensaume,<br>Glüht auf der Sonne feurig Gold.<br>Vorbei ist der mächtig' dunkle Traum.<br>Es tagt, weil es Tag werden sollt.<br>"Morgenrot dem Tage droht."<br>Der Spruch ist wahr, doch mein Schaun,<br>Sieht im Leuchten, was es bot,<br>Verheissung nur mit neuem Trau'n.<br>Ich lächle grüssend dem goldenen Schein,<br>Der sich in den Fenstern spielend bricht.<br>Mein ist der Augenblick allein,<br>Der Wind, die Wolken zählen nicht.<br>Blumen die sich erst entfalten,<br>Beglückt deines Kusses zeit'ges Glühn.<br>Mag der Tag auch den Glanz nicht halten,<br>Sie bergen in ihren Herzen ihn.<br>Die Bäume, die voll Sehnen warten,<br>Dass dein Ruf sie neu erweckt,<br>Sie öffnen ihre Knospenspalten,<br>Dem Morgen, der sie nur geneckt.<br>So bist du, Sonne heute aufgegangen,<br>Du schautest nur aus dem Wolkentor.<br>Rasch ist deine Spur dann vergangen,<br>Ach komme doch morgen ganz hervor.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Behind the eastern hem of cloud<br>the sun's gold glows fiery.<br>The mighty dark dream is over.<br>Day breaks because it is meant to be day.<br>"Red sky in the morning threatens the day":<br>the saying is true, but my gazing<br><span class="ed">[handwritten:]</span> sees in the glow what it offers<br><span class="ed">[typed:]</span> only promise, with new trust.<br>I smile, greeting the golden gleam<br>that breaks playfully in the windows.<br>The moment alone is mine;<br>the wind does not count the clouds.<br>Flowers that are only just unfolding<br>are made happy by the early glow of your kiss.<br>Even if the day cannot keep the brightness,<br>they keep it in their hearts.<br>The trees, which wait full of longing<br>for your call to wake them anew,<br>open their bud-cracks<br>to the morning, which only teased them.<br>So you rose today, sun;<br>you only looked out from the gate of clouds.<br>Quickly your track was gone then;<br>oh, do come out properly tomorrow.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 34)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=34" title="Open scan 34 of the archive PDF"><img src="typescript/scan-34.jpg" alt="Paula's typescript, scan 34" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=35" title="Open scan 35 of the archive PDF"><img src="typescript/scan-35.jpg" alt="Paula's typescript, scan 35" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#grossmutter">← Grandmother Goes Berry-Picking</a><a href="#contents" class="mid">Contents</a><a href="#waldweg">The Forest Path →</a></nav>
+</article>
+
+<article class="poem" id="waldweg">
+  <figure class="plate"><img src="img/waldweg.jpg" alt="Julius Mařák, Beech Forest" loading="lazy"><figcaption>Julius Mařák, <i>Beech Forest</i></figcaption></figure>
+  <header class="ptitle"><span class="no">19</span><h2 lang="de">Der Waldweg</h2><p class="sub">The Forest Path</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Vor meinem innern Auge steht,<br>Der Weg, den wir jüngst gegangen.<br>Sommer war's, blühend Duft durchweht,<br>Stille Waldeinsamkeit, hat uns umfangen.<br>Rechts und links dasselbe Bild,<br>Der Tannen tief dunkle Schatten.<br>Von Moss, Beeren, Kräuter umhüllt,<br>Lagen des Bodens weiche Matten.<br>Die Sonne, sie glitzerte durch's Geäst,<br>Mit strahlendem Goldgefunkel,<br>Sie gab dem treibenden Leben ihr Fest,<br>Ihr hellstes Licht, dem grünen Dunkel.<br>Wie lugte das Auge in dieser Welt,<br>Voll Erscheinungen, voller Gaben,<br>Das was es sieht ihm auch wohl gefällt.<br>Das wird ihm selten, hier ist's zu haben.<br>Auch lauscht das Ohr, recht angestrengt,<br>Nach des Forstes eignen Weisen.<br>Das alles sich hier zum Einklang drängt,<br>Das will Empfindung wissen, beweisen.<br>Die Fülle des Gewordenen, ohn jedes Mass,<br>Wird zur Grösse in jedweder Hülle.<br>Ist vollkommen, wächst ohn Unterlass.<br>Ist Offenbarung, ein höchster Wille.<br>Das Schönste? Ich such es immer noch,<br>Ich kann es gar nicht ergründen.<br>Der Vergleich möcht es kennen doch,<br>Und kann Schöneres nimmer finden.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Before my inner eye stands<br>the path we walked lately.<br>It was summer, blossoming scent drifted through;<br>still forest loneliness surrounded us.<br>Right and left the same picture:<br>the firs' deep, dark shadows.<br>Wrapped in moss, berries, herbs,<br>the ground's soft mats lay.<br>The sun glittered through the branches<br>with radiant gold-sparkle;<br>it gave the teeming life its feast,<br>its brightest light, to the green darkness.<br>How the eye peered into this world,<br>full of sights, full of gifts;<br>what it sees pleases it well;<br>it seldom gets that; here it is to be had.<br>The ear listens too, quite strained,<br>to the forest's own tunes.<br>That everything here presses towards harmony,<br>feeling wants to know, to prove.<br>The fullness of what has become, without any measure,<br>grows to greatness in every shell.<br>It is complete, grows without ceasing;<br>it is revelation, a highest will.<br>The most beautiful? I am still looking for it;<br>I cannot fathom it at all.<br>Comparison would like to know it<br>and can never find anything more beautiful.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 36)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=36" title="Open scan 36 of the archive PDF"><img src="typescript/scan-36.jpg" alt="Paula's typescript, scan 36" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=37" title="Open scan 37 of the archive PDF"><img src="typescript/scan-37.jpg" alt="Paula's typescript, scan 37" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#morgenroete">← Dawn in Early Spring</a><a href="#contents" class="mid">Contents</a><a href="#zeitliches">Things of Time →</a></nav>
+</article>
+
+<article class="poem" id="zeitliches">
+  <figure class="plate"><img src="img/zeitliches.jpg" alt="Jakub Schikaneder, All Souls&#x27; Day, 1888" loading="lazy"><figcaption>Jakub Schikaneder, <i>All Souls' Day</i>, 1888</figcaption></figure>
+  <header class="ptitle"><span class="no">20</span><h2 lang="de">Zeitliches</h2><p class="sub">Things of Time</p></header>
+  <p class="pnote">A First World War poem.</p>
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Es fielen die Blätter vom Baume lind,<br>Sie starben in einer Nacht.<br>Es nahm sie der kecke Frühlingswind,<br>Noch ehe sie völlig erwacht.<br>Es klagten die Rosen im holden Mai,<br>Die Sonne gab schon ihr Best',<br>Dass an sie späte käme die Reih,<br>Ihre Zeit, sie wäre ein Rest.<br>Es pfeift die Amsel am hohen First,<br>Des Daches auf nahem Haus.<br>Oh neues Lied, wie alt du rasch wirst,<br>Wie jählings klingest du aus.<br>Es zogen drei Knaben in blut'ge Schlacht,<br>Das Herz voll Mut, kühn war ihr Sinn,<br>Vom wilden Hasse, neu entfacht.<br>Der junge Tod, der nahm sie hin.<br>Es liegen drei Gräber im fernen Land,<br>Das Gedenken nur suchet sie treu.<br>Im Schmerze allein es sie wiederfand,<br>Dann wird altes Leid wieder neu.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>The leaves fell from the linden tree;<br>they died in one night.<br>The bold spring wind took them<br>before they had fully woken.<br>The roses lamented in lovely May:<br>the sun gave its best<br>so that their turn would come late,<br>their time would be a remnant.<br>The blackbird whistles on the high ridge<br>of the roof of the house nearby.<br>Oh new song, how old you quickly grow,<br>how suddenly you fall silent.<br>Three boys went into bloody battle,<br>their hearts full of courage, their minds bold,<br>fanned anew by wild hatred.<br>Young death took them away.<br>Three graves lie in a distant land;<br>only remembrance seeks them faithfully.<br>Only in pain did it find them again;<br>then old grief becomes new again.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 37)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=37" title="Open scan 37 of the archive PDF"><img src="typescript/scan-37.jpg" alt="Paula's typescript, scan 37" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=38" title="Open scan 38 of the archive PDF"><img src="typescript/scan-38.jpg" alt="Paula's typescript, scan 38" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#waldweg">← The Forest Path</a><a href="#contents" class="mid">Contents</a><a href="#wiederspiegelung">Reflection →</a></nav>
+</article>
+
+<article class="poem" id="wiederspiegelung">
+  <figure class="plate"><img src="img/wiederspiegelung.jpg" alt="Jakub Schikaneder, Sunset on the Vltava" loading="lazy"><figcaption>Jakub Schikaneder, <i>Sunset on the Vltava</i></figcaption></figure>
+  <header class="ptitle"><span class="no">21</span><h2 lang="de">Wiederspiegelung</h2><p class="sub">Reflection</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Sahst du die Lichtsäule, die in's Wasser fiel,<br>Sich zitternd bis zum Grunde neigen?<br>Dem Fenster entstieg das leuchtende Spiel,<br>Es tanzt mit Frau Welle den Reigen.<br>Sie trägt zitternd den hellen Schein,<br>In ihren Armen den nassen,<br>Wie wirbelt, wie locket, das gleisende Sein,<br>Als wollt es die Fläche ganz fassen.<br>Das Wasser, es glüht ringsum die Nacht,<br>Nach Auen, nach Fluren langet.<br>Das Dunkel verbreitet nun seine Macht,<br>Um den Turm, um Berge es hanget.<br>Den Tag es decket ihn zu ganz sacht,<br>Jed Form, jed Farbe verschwindet.<br>Um Bäume noch nicht laubbedacht,<br>Sich finster Geheimnis jetzt windet.<br>Leis wird Frau Welle vom Winde bewegt,<br>Sie locket mit süssem Wort.<br>Ihr Herz der Augenblick bewegt,<br>Wie still ist die Stunde, der Ort.<br>"Und berg ich dich auch im Wasser tief,<br>Du schönes, du strahlendes Licht<br>Und wenn ich dich auch noch so lieb,<br>Ich fürchte, du bleibst mir nicht.<br>Du sollst mit mir tanzen, die Stunden all,<br>Bis wir beid' müd befangen,<br>Bis rückkehrt der holde Sonnenstrahl,<br>Der jüngst von mir ist gegangen.<br>Euch liebe ich wie den Vollmondschein,<br>Weil ihr mit mir euch einet,<br>Weil ihr durchschimmert mein durchsichtig Sein<br>Jed' Tropfen euch wiederscheinet.<br>Sie lachet gar laut vor eitel Lust,<br>Ein Plätschern wird's gar heiter. –<br>Doch drüben im Hause ganz unbewusst,<br>Verlöscht das Licht. Es brennt nicht weiter.<br>Dunkel wird's am ganzen Fluss,<br>Die Welle gar zornig sich bäumet.<br>"Oh elendes Flimmern, ich nannt dich Genuss,<br>Doch trügst du immer", ruft sie und schäumet.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Did you see the pillar of light that fell into the water,<br>bowing trembling down to the bottom?<br>The shining play climbed out of the window;<br>it dances a round with Lady Wave.<br>Trembling, she carries the bright gleam<br>in her wet arms.<br>How it whirls, how it lures, the glistening being,<br>as if it would grasp the whole surface.<br>The water... night glows all around,<br>reaches out over meadows, over fields.<br>Darkness now spreads its power;<br>it hangs about the tower, about the mountains.<br>Day covers it quite gently;<br>every shape, every colour vanishes.<br>Around trees not yet roofed with leaves<br>dark mystery now winds itself.<br>Lady Wave is moved softly by the wind;<br>she lures with sweet words.<br>The moment moves her heart,<br>how still the hour is, the place.<br>"And even if I hide you deep in the water,<br>you lovely, you radiant light,<br>and even if I love you so much,<br>I fear you will not stay with me.<br>You shall dance with me all the hours<br>until we are both tired and dazed,<br>until the lovely sunbeam returns,<br>which went from me only lately.<br>I love you as I love the full moon's light,<br>because you unite with me,<br>because my transparent being shimmers through you;<br>every drop reflects you."<br>She laughs out loud with vain delight;<br>a splashing turns quite merry.<br>But over in the house, quite unaware,<br>the light goes out. It burns no longer.<br>The whole river grows dark;<br>the wave rears up quite angrily.<br>"Oh wretched glimmer, I call you a sweet treat,<br>but you always deceive," she calls, and foams.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 38)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=38" title="Open scan 38 of the archive PDF"><img src="typescript/scan-38.jpg" alt="Paula's typescript, scan 38" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=39" title="Open scan 39 of the archive PDF"><img src="typescript/scan-39.jpg" alt="Paula's typescript, scan 39" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=40" title="Open scan 40 of the archive PDF"><img src="typescript/scan-40.jpg" alt="Paula's typescript, scan 40" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#zeitliches">← Things of Time</a><a href="#contents" class="mid">Contents</a><a href="#schlaflieder">Lullabies →</a></nav>
+</article>
+
+<article class="poem" id="schlaflieder">
+  <figure class="plate"><img src="img/schlaflieder.jpg" alt="Corn poppy, from Köhler&#x27;s Medicinal Plants" loading="lazy"><figcaption>Corn poppy, from <i>Köhler's Medicinal Plants</i></figcaption></figure>
+  <header class="ptitle"><span class="no">22</span><h2 lang="de">Schlaflieder</h2><p class="sub">Lullabies</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Kindchen hat sich müd gelaufen,<br>Jetzt es schlafen mag.<br>Käferchen in hellen Haufen,<br>Schlafen bis in den Tag. –<br>Schmetterling wie hoch der flog,<br>Von Blüt' zur Blum ohn' Ruh,<br>Zur Lindenkrone er nun zog,<br>Die deckt ihn liebend zu,<br>Hei Bienchen klein, morgen wieder,<br>Jagst du um die Wett,<br>Heut' ohn 'viel Sum-Sumlieder,<br>Gehst du gleich zu Bett.<br>Kindchen hat sich müd gegangen,<br>Lieber Schlaf oh komm!<br>Küsse es auf Mund, auf Wangen,<br>Bringe ihm die Ruhe fromm.</p>
+<h4>Schlaflied.</h4>
+<p>Schlaf Kindchen mein!<br>Die rote Mohnesblut,<br>Mit schwarzem Federhut,<br>Schickt dir den Traum herein.<br>Heuhüpfer sind Pferde,<br>Die müssen es auch sein.<br>Leicht fliegen sie über die Erde,<br>Schlaf mein Kindchen ein.<br>Der Leiermann auf der Strasse,<br>Der macht ein schlau Gesicht,<br>Er stimmt an mit tiefstem Basse,<br>Tralla, tralla, trallicht.<br>Kapellmeister ist Herr Hase,<br>Den kennst du ganz genau.<br>Er wackelt mit der Nase,<br>Sein Frack ist bräunlich grau.<br>Frau Maus trägt eine Geige,<br>Die fiedelt sie gar flink.<br>Dazu singt bis zur Neige,<br>Ein Lied der bunte Fink.<br>Auch kommt sie heute wieder,<br>Frau Wackel mit dem Schopf.<br>Die huschelt auf und nieder,<br>Den Kater Wuschelkopf.<br>Aus dem Buch die Bilder,<br>Schwingen im Tanz das Bein,<br>Auf sie schauet ein milder,<br>Ein heller Vollmondschein.<br>Du siehst in seinem Lichte,<br>Die ganze schlafende Au;<br>Alle übrigen Gesichte,<br>Schwinden im Nebel grau. –<br>Dann kommt Frau Nacht gegangen,<br>Die hüllt das Allstill ein.<br>Du sollst vor nichts dich bangen,<br>Schlaf mein Kindchen ein.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Little one has run itself tired;<br>now it would like to sleep.<br>Little beetles in bright heaps<br>sleep on into the day.<br>The butterfly, how high he flew,<br>from blossom to flower without rest;<br>now he has moved to the linden crown,<br>which covers him lovingly.<br>Hey, little bee, tomorrow again<br>you'll race about;<br>today, without many buzz-buzz songs,<br>you'll go straight to bed.<br>Little one has walked itself tired;<br>dear Sleep, oh come!<br>Kiss it on the mouth, on the cheeks;<br>bring it gentle rest.</p>
+<h4>Schlaflied (Lullaby).</h4>
+<p>Sleep, my little child!<br>The red poppy blood<br>with its black feathered hat<br>sends the dream in to you.<br>Grasshoppers are horses;<br>they have to be, too.<br>Lightly they fly over the earth:<br>go to sleep, my little child.<br>The organ-grinder in the street,<br>he makes a crafty face;<br>he strikes up in his deepest bass:<br>tralla, tralla, tralleh.<br>Bandmaster is Mister Hare;<br>you know him very well.<br>He wiggles his nose;<br>his tailcoat is brownish grey.<br>Mrs Mouse carries a fiddle;<br>she fiddles very nimbly.<br>With it, the bright finch<br>sings a song to the last drop.<br>And she is coming again today,<br>Mrs Wackel [Wobble?] with the topknot.<br>She scurries up and down<br>after the cat Wuschelkopf [Tousle-head].<br>The pictures out of the book<br>swing their legs in the dance;<br>a mild, bright full moon<br>looks down on them.<br>In its light you see<br>the whole sleeping meadow;<br>all the other faces<br>vanish in grey mist.<br>Then Mrs Night comes walking;<br>she wraps up the whole universe.<br>You need be afraid of nothing;<br>go to sleep, my little child.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 40)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=40" title="Open scan 40 of the archive PDF"><img src="typescript/scan-40.jpg" alt="Paula's typescript, scan 40" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=41" title="Open scan 41 of the archive PDF"><img src="typescript/scan-41.jpg" alt="Paula's typescript, scan 41" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#wiederspiegelung">← Reflection</a><a href="#contents" class="mid">Contents</a><a href="#rosen">Roses →</a></nav>
+</article>
+
+<article class="poem" id="rosen">
+  <figure class="plate"><img src="img/rosen.jpg" alt="Dog rose, from Thomé&#x27;s Flora, 1885" loading="lazy"><figcaption>Dog rose, from Thomé's <i>Flora</i>, 1885</figcaption></figure>
+  <header class="ptitle"><span class="no">23</span><h2 lang="de">Rosen</h2><p class="sub">Roses</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Zwei Rosen stehen im Blumenbeet,<br>In Knospen zu, gar hold,<br>Der Wind hat stets um sie geweht,<br>Er sie gern öffnen wollt.<br>Die eine macht vor ihm nen Knix,<br>Wenn er sie stark bewegt.<br>Die andere trotzt, als wär es nichts,<br>Wenn er sich prahlend regt.<br>Dazu die Sonne recht warm lacht,<br>Das Spiel, sie gar wohl versteht.<br>Der Wind hat stets nur Wind gemacht,<br>Wie er sich auch je gebläht.<br>Zwei Rosen stehen in Blütenpracht,<br>Vom Lichtstrahl wach geküsst.<br>Gerufen von der heissen Macht<br>Die gebend nicht wägt, noch misst.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Two roses stand in the flower bed,<br>closed in bud, so sweet.<br>The wind has always blown round them;<br>he would gladly have opened them.<br>One makes him a curtsey<br>when he moves her hard.<br>The other defies him as though it were nothing<br>when he stirs himself boastfully.<br>Meanwhile the sun laughs quite warmly;<br>she understands the game very well.<br>The wind has only ever made wind,<br>however he puffed himself up.<br>Two roses stand in blossoming splendour,<br>kissed awake by the ray of light,<br>called by the hot power<br>that gives without weighing or measuring.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 43)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=43" title="Open scan 43 of the archive PDF"><img src="typescript/scan-43.jpg" alt="Paula's typescript, scan 43" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#schlaflieder">← Lullabies</a><a href="#contents" class="mid">Contents</a><a href="#dreizeilen">Three-Liners →</a></nav>
+</article>
+
+<article class="poem" id="dreizeilen">
+  <figure class="plate"><img src="img/dreizeilen.jpg" alt="Heather, from Thomé&#x27;s Flora, 1885" loading="lazy"><figcaption>Heather, from Thomé's <i>Flora</i>, 1885</figcaption></figure>
+  <header class="ptitle"><span class="no">24</span><h2 lang="de">Dreizeilen</h2><p class="sub">Three-Liners</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Wenn die Haide blüht,<br>Die Sommersonne glüht,<br>Ist es des Werdens höchste Zeit.</p>
+<p>Wenn jung Vögel erster Flug,<br>Aufs nahe Dach sie trug,<br>Ist die Wende gar nicht weit.</p>
+<p>Wenn deine Hand zerpflückt,<br>Die Blumen ach, die dich entzückt,<br>Dann sinnst von Liebe, du junge Maid.</p>
+<p>Wenn Wehmut dich arg quält,<br>Von Vergangenem viel erzählt,<br>Dann ist sie fern der Jugend Zeit.</p>
+<p>Wenn dann immer wieder,<br>Kommt die Lust, kommen Lieder,<br>Sind sie an dir vorübergeeilt.</p>
+<p>Wenn Dein Herz noch glüht,<br>Da alles ist verblüht,<br>Dann blieb dir treu – das höchste Leid.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>When the heath blooms,<br>the summer sun glows,<br>it is becoming's highest time.</p>
+<p>When young birds' first flight<br>carried them to the nearby roof,<br>the turning point is not far off.</p>
+<p>When your hand plucks apart<br>the flowers, ah, that delight you,<br>then you dream of love, you young maid.</p>
+<p>When melancholy torments you badly<br>and tells much of the past,<br>then the time of youth is far away.</p>
+<p>When again and again<br>delight comes, songs come,<br>they have hurried past you.</p>
+<p>When your heart still glows<br>though everything has faded,<br>then the highest grief has stayed true to you.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 44)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=44" title="Open scan 44 of the archive PDF"><img src="typescript/scan-44.jpg" alt="Paula's typescript, scan 44" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#rosen">← Roses</a><a href="#contents" class="mid">Contents</a><a href="#wermut">Wormwood →</a></nav>
+</article>
+
+<article class="poem" id="wermut">
+  <figure class="plate"><img src="img/wermut.jpg" alt="Wormwood, from Köhler&#x27;s Medicinal Plants" loading="lazy"><figcaption>Wormwood, from <i>Köhler's Medicinal Plants</i></figcaption></figure>
+  <header class="ptitle"><span class="no">25</span><h2 lang="de">Wermut</h2><p class="sub">Wormwood</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Wermutsdolden, gelb und braun,<br>Dauerblume am Waldesrain,<br>Sinnbild du der bittern Laun,<br>Du schränkest Freud und Jubel ein.<br>Du blühest in denselben Zeiten,<br>Wie Haidekraut, wie Wicke fein,<br>Versteckest deine Bitterkeiten,<br>In Doldenpracht von gold'gem Schein.<br>Wermutsdolde du Blüt des Gram',<br>Dich meidet der Biene süsser Kuss,<br>Und wer dich je pflückt, wer zu dir kam,<br>Dess' Lieb für dich, heisst ein traurig Muss.<br>Er war's, der durch Genuss und Süssigkeiten,<br>Wurd im Gemüt und Herzen krank,<br>Der liess sich dann hoffend bereiten,<br>Deinen heilenden bitteren Trank.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>Wormwood umbels, yellow and brown,<br>hardy flower on the forest edge,<br>you emblem of the bitter mood,<br>you hem in joy and rejoicing.<br>You bloom in those same seasons<br>as heather, as fine vetch;<br>you hide your bitternesses<br>in umbel-splendour of golden sheen.<br>Wormwood umbel, you blossom of grief,<br>the bee's sweet kiss avoids you,<br>and whoever picked you, whoever came to you,<br>love for you means a sad necessity.<br>It was he who, through pleasure and sweetness,<br>grew sick in mind and heart;<br>he then let himself, hoping, prepare<br>your healing bitter drink.</p></section>
+  </div>
+  <aside class="epi"><span class="lbl">A saying, typed below the poem</span><div class="cols"><p class="de" lang="de">Der Egoismus je nun, er mag nackt unangenehm wirken, aber er tut es nicht umsonst.</p><p class="en">Egoism, well, it may seem nakedly unpleasant, but it doesn't do it for nothing.</p></div></aside>
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 45)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=45" title="Open scan 45 of the archive PDF"><img src="typescript/scan-45.jpg" alt="Paula's typescript, scan 45" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#dreizeilen">← Three-Liners</a><a href="#contents" class="mid">Contents</a><a href="#andacht1">Devotion I →</a></nav>
+</article>
+
+<article class="poem" id="andacht1">
+  <figure class="plate"><img src="img/andacht1.jpg" alt="Garden poppy, from Thomé&#x27;s Flora, 1885" loading="lazy"><figcaption>Garden poppy, from Thomé's <i>Flora</i>, 1885</figcaption></figure>
+  <header class="ptitle"><span class="no">26</span><h2 lang="de">Andacht I</h2><p class="sub">Devotion I</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Ich sah Deine Nacht in Blüte,<br>Dein Vollmondslicht schien still,<br>Umschmeichelte zart voll Güte,<br>Der Zypressen dunkle Hüll.<br>Wie matt war Deiner Farben Ton,<br>Kletterrose, die in die Höhe lief.<br>Zu meinen Füssen stand Gartenmohn<br>Und er nickte als er schlief.<br>Ich aber suchte Dein sanftes Licht,<br>Die Frage des Zweifels rang um mich.<br>Ich wollt ich könnte sie durchdringen,<br>Die Grenze des Wissens, um Dich zu schauen,<br>Alles Weh zu Dir oh Meister bringen,<br>Dich erkennen mit wissendem Vertrauen.<br>Doch um mich ein Schweigen nur,<br>Die Schatten der kühlen Nacht,<br>Nur das Ahnen gefühlter Spur,<br>Hat mich Dir doch näher gebracht.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>I saw your night in bloom;<br>your full-moon light shone still,<br>caressed tenderly, full of goodness,<br>the cypresses' dark shroud.<br>How faint the tone of your colours was,<br>climbing rose that ran up high.<br>At my feet stood the garden poppy,<br>and it nodded as it slept.<br>But I sought your gentle light;<br>the question of doubt wrestled for me.<br>I wished I could break through it,<br>the boundary of knowledge, to see you,<br>bring all my woe to you, O Master,<br>know you with knowing trust.<br>But only a silence around me,<br>the shadows of the cool night;<br>only the felt trace of a sense<br>has brought me nearer to you after all.</p></section>
+  </div>
+  <aside class="epi"><span class="lbl">A saying, typed below the poem</span><div class="cols"><p class="de" lang="de">Gesetze stützen die Regierungen. Wie viel neue Gesetze braucht eine schwache Regierung um sich aufrecht zu erhalten.</p><p class="en">Laws prop up governments. How many new laws a weak government needs to keep itself upright!</p></div></aside>
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 46)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=46" title="Open scan 46 of the archive PDF"><img src="typescript/scan-46.jpg" alt="Paula's typescript, scan 46" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#wermut">← Wormwood</a><a href="#contents" class="mid">Contents</a><a href="#andacht2">Devotion II →</a></nav>
+</article>
+
+<article class="poem" id="andacht2">
+  <figure class="plate"><img src="img/andacht2.jpg" alt="Alphonse Mucha, The Pole Star, 1902" loading="lazy"><figcaption>Alphonse Mucha, <i>The Pole Star</i>, 1902</figcaption></figure>
+  <header class="ptitle"><span class="no">27</span><h2 lang="de">Andacht II</h2><p class="sub">Devotion II</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Ich weiss in meiner Nähe,<br>Deine schützende Gewalt.<br>In jedem Bilde ich Dich sehe.<br>Du nur bist Inhalt, bist Gestalt.<br>Meine Blicke suchen Dich zu schauen,<br>Doch klein bleibt des Menschen Geist.<br>Nur das Herz kann stets vertrauen,<br>Wenn Enttäuschung es auch hart verweist.<br>Deine Bäume sie blühen immer,<br>Deine Fluren sie tragen Ernten stets.<br>Deiner ew'gen Sterne Geflimmer,<br>Macht Forschung arm, in's Unendliche geht's.<br>Nichts verging noch, wie auch alles vergeht.<br>Du bist die Hand, die alles hält.<br>Neben dem Tode das Leben gross steht. –<br>Sie bleiben stets neu die Wunder der Welt.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>I know your protecting power<br>is near me.<br>In every picture I see you;<br>you alone are content, are form.<br>My eyes seek to see you,<br>but the human mind remains small.<br>Only the heart can always trust,<br>even when disappointment harshly rebuffs it.<br>Your trees, they always bloom;<br>your fields, they always bear harvests.<br>The glittering of your eternal stars<br>makes research poor; it goes into the infinite.<br>Nothing has passed away yet, however much passes.<br>You are the hand that holds everything.<br>Beside death, life stands great.<br>The wonders of the world stay forever new.</p></section>
+  </div>
+  <aside class="epi"><span class="lbl">A saying, typed below the poem</span><div class="cols"><p class="de" lang="de">Es gibt Menschen die ewig den gestrigen Tag jagen. Solche Jäger sind aber selber die Beute.</p><p class="en">There are people who forever chase yesterday. But such hunters are themselves the prey.</p></div></aside>
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 47)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=47" title="Open scan 47 of the archive PDF"><img src="typescript/scan-47.jpg" alt="Paula's typescript, scan 47" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#andacht1">← Devotion I</a><a href="#contents" class="mid">Contents</a><a href="#andacht3">Devotion III →</a></nav>
+</article>
+
+<article class="poem" id="andacht3">
+  <figure class="plate"><img src="img/andacht3.jpg" alt="Antonín Chittussi, Carp Pond, South Bohemia" loading="lazy"><figcaption>Antonín Chittussi, <i>Carp Pond, South Bohemia</i></figcaption></figure>
+  <header class="ptitle"><span class="no">28</span><h2 lang="de">Andacht III</h2><p class="sub">Devotion III</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Ich wollt ich ginge durch Deine Fluren,<br>Bis zur Müdigkeit.<br>Unversiegt bleibt die Fülle der Spuren,<br>Deiner Göttlichkeit.<br>Ich wollt, ich flöge trotz Sturmes hoch oben,<br>Wie das Vöglein leicht.<br>Ich wollt Dich preisen, Dich auch loben,<br>Wenn Du schickest mir auch Leid.<br>Mein Geist sucht Dich in Dunkelheiten,<br>Die sich heller dann gestalten,<br>Durch Deinen Namen sie sich weiten,<br>Um zur Klarheit sich zu entfalten.<br>Ich wollt, ich wäre Mühe blos,<br>Um Dir zu gefallen.<br>Dein Begriff, ist schon das Denken gross,<br>Er gibt Alles und uns allen.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>I wish I could walk through your fields<br>until I was weary.<br>The abundance of the traces<br>of your godliness never runs dry.<br>I wish I could fly high above in spite of the storm,<br>as lightly as the little bird.<br>I wish to praise you, to laud you too,<br>even when you send me sorrow.<br>My spirit seeks you in darknesses,<br>which then grow brighter,<br>which widen through your name<br>to unfold into clarity.<br>I wish I were nothing but effort,<br>to please you.<br>The thought of you is already great to think;<br>it gives everything, and to all of us.</p></section>
+  </div>
+  <aside class="epi"><span class="lbl">A saying, typed below the poem</span><div class="cols"><p class="de" lang="de">Die Gleichgiltigkeit ist ärger als der Hass, denn gegen den letzteren kann man sich wehren. Gegen die erstere, aber steht der arme hilflose Anspruch und kommt nicht zu Worte.</p><p class="en">Indifference is worse than hatred, for against the latter one can defend oneself. Before the former, though, the poor helpless claim stands and cannot get a word in.</p></div></aside>
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 48)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=48" title="Open scan 48 of the archive PDF"><img src="typescript/scan-48.jpg" alt="Paula's typescript, scan 48" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#andacht2">← Devotion II</a><a href="#contents" class="mid">Contents</a><a href="#betrachtung">Reflection →</a></nav>
+</article>
+
+<article class="poem" id="betrachtung">
+  <figure class="plate"><img src="img/betrachtung.jpg" alt="Julius Mařák, Šumava Forest in a Storm" loading="lazy"><figcaption>Julius Mařák, <i>Šumava Forest in a Storm</i></figcaption></figure>
+  <header class="ptitle"><span class="no">29</span><h2 lang="de">Betrachtung</h2><p class="sub">Reflection</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Ich wohne auf der Sturmesseite,<br>Es ist nie still vor meinem Tor.<br>Ich höre den Wind schon von der Weite.<br>Ob heftig, ob sanft, er pfeift mir eins vor.<br>Ich horche dann den wirren Stimmen,<br>Die Laune hilft sie deuten mir.<br>Von Ruh, von Frieden, sie selten singen,<br>Der Stürmer stürmt, ohn Pausen schier.<br>Nur selten wenn der Sonne Gluten,<br>Walten sommerlich ganz allein.<br>Der heissen Lüfte ruhig Fluten,<br>Schläfern selbst die Linden ein.<br>Dann kommt die Sehnsucht leis gegangen,<br>Nach solch dauernden friedlichen Tag,<br>Dann erkennt mein Herz mit Bangen,<br>Dass es nicht ruhen kann noch mag.<br>Die Müdigkeit will es auch erschleichen,<br>Sie spricht von des Lebens Erntetag.<br>Der soll doch kommen, um auszugleichen,<br>Des Lebens Not, seiner Mühen Plag.<br>Doch weh, wenn für uns der Schnitter nah,<br>Dann lacht der Himmel nicht dem Schnitt.<br>Denn es nur im Kampf, mit Gewalt geschah,<br>Zerstört, vernichtet nimmt der Tod uns mit.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>I live on the stormy side;<br>it is never quiet at my gate.<br>I hear the wind from far off already.<br>Whether fierce or gentle, he whistles me a tune.<br>I listen to the confused voices;<br>my mood helps me interpret them.<br>Of rest, of peace they seldom sing;<br>the stormer storms almost without pause.<br>Only rarely, when the sun's blazes<br>rule, summer-like, quite alone;<br>then the hot breezes' calm floods<br>lull even the lindens to sleep.<br>Then longing comes, softly walking,<br>after such a lasting peaceful day;<br>then my heart recognises, anxiously,<br>that it cannot rest yet.<br>Weariness wants to creep up too;<br>it speaks of life's harvest day.<br>Let it come, to settle accounts<br>for life's need, the drudgery of its toils.<br>But woe, when the reaper is near for us,<br>then the sky does not laugh at the cutting,<br>for it happened only in struggle, with violence;<br>destroyed, annihilated, death takes us with it.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (pages from scan 49)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=49" title="Open scan 49 of the archive PDF"><img src="typescript/scan-49.jpg" alt="Paula's typescript, scan 49" loading="lazy"></a><a href="../files/paula-lederer-writings-folder2.pdf#page=50" title="Open scan 50 of the archive PDF"><img src="typescript/scan-50.jpg" alt="Paula's typescript, scan 50" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#andacht3">← Devotion III</a><a href="#contents" class="mid">Contents</a><a href="#stimmungswuensche">Wishes of a Mood →</a></nav>
+</article>
+
+<article class="poem" id="stimmungswuensche">
+  <figure class="plate"><img src="img/stimmungswuensche.jpg" alt="Antonín Slavíček, Birch Mood, 1897" loading="lazy"><figcaption>Antonín Slavíček, <i>Birch Mood</i>, 1897</figcaption></figure>
+  <header class="ptitle"><span class="no">30</span><h2 lang="de">Stimmungswünsche</h2><p class="sub">Wishes of a Mood</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Ich wollt ich wär ein Bächlein klar,<br>Des besten Wassers voll.<br>Aus dem der Jugend frohe Schar,<br>Ihren Trunk sich schöpfen soll.<br>Ich wollt ich wär der Baum im Feld,<br>Der süssesten Früchte voll,<br>Von dem der Kinder glückliche Welt,<br>Die Gabe sich nehmen soll.<br>Ich wollt ich wär eine Wiese grün,<br>Der schönsten Blumen voll,<br>Dass jeder, der da ging dahin,<br>Meine Pracht erleben soll.<br>Ich wollt ich stünde in der Flur,<br>Im steten Sonnenschein,<br>Dann bewahrte ich seiner Strahlen Spur,<br>Für dich, für mich, für Gross und Klein.</p></section>
+    <section class="en"><span class="lbl">In English</span><p>I wish I were a clear little brook<br>full of the best water,<br>from which the happy crowd of youth<br>shall scoop their drink.<br>I wish I were the tree in the field,<br>full of the sweetest fruit,<br>from which the children's happy world<br>shall take the gift.<br>I wish I were a green meadow<br>full of the loveliest flowers,<br>so that everyone who walked along there<br>should see its splendour.<br>I wish I stood in the open field<br>in constant sunshine;<br>then I would keep the trace of its rays<br>for you, for me, for great and small.</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 50)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=50" title="Open scan 50 of the archive PDF"><img src="typescript/scan-50.jpg" alt="Paula's typescript, scan 50" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#betrachtung">← Reflection</a><a href="#contents" class="mid">Contents</a><a href="#lyrisches">Lyrical →</a></nav>
+</article>
+
+<article class="poem" id="lyrisches">
+  <figure class="plate"><img src="img/lyrisches.jpg" alt="Blackthorn, from Thomé&#x27;s Flora, 1885" loading="lazy"><figcaption>Blackthorn, from Thomé's <i>Flora</i>, 1885</figcaption></figure>
+  <header class="ptitle"><span class="no">31</span><h2 lang="de">Lyrisches</h2><p class="sub">Lyrical</p></header>
+  
+  <div class="cols">
+    <section class="de" lang="de"><span class="lbl">Paula's German</span><p>Auf schmalem Waldesrand,<br>Im Sommerabend spät,<br>Sie ein Sträuschen band,<br>Für ihn, der nah ihr steht.<br>Er selbst summt ein Lied<br>Von schmeichelnder Weise,<br>Von sehnsuchtsvoller Lieb,<br>Von Werbung, zart und leise.<br>Zurück den Weg ich ging,<br>Denselben Weg entlang,<br>Da am Schlehdorn hing,<br>Der Straus missachtet, lang.<br>Verklungen ist Lied und Weise,<br>Doch im Vollmondschein,<br>Flüstert es im Wald ganz leise,<br>"Das will gedeutet sein".</p></section>
+    <section class="en"><span class="lbl">In English</span><p>On the narrow forest edge,<br>late on a summer evening,<br>she tied a little bouquet<br>for him, who stands close to her.<br>He himself hums a song<br>with a coaxing tune,<br>of love full of longing,<br>of wooing, tender and soft.<br>I went back along the path,<br>along the same way;<br>there on the blackthorn hung<br>the bouquet, disregarded, long since.<br>Song and tune have died away,<br>but in the full moon's light<br>it whispers in the forest very softly:<br>"That wants to be interpreted."</p></section>
+  </div>
+  
+  
+  <details class="ts"><summary>See this poem in Paula's typescript (page from scan 51)</summary><div class="tsrow"><a href="../files/paula-lederer-writings-folder2.pdf#page=51" title="Open scan 51 of the archive PDF"><img src="typescript/scan-51.jpg" alt="Paula's typescript, scan 51" loading="lazy"></a></div></details>
+  <nav class="pn"><a href="#stimmungswuensche">← Wishes of a Mood</a><a href="#contents" class="mid">Contents</a><a href="#afterword">Afterword →</a></nav>
+</article>
+
+<section class="leaf" id="afterword">
+  <h2 lang="de">Nachwort</h2>
+  <p class="h2en">Afterword</p>
+  <p class="dropcap">The notebook holds 31 poems and five short prose sayings, all typed on the right-hand pages. Only one poem is dated, “When the Swallows Came Back, 1915”. Three are poems of the First World War, and all three are strongly against it: “Peace”, “Things of Time” and “Grandmother Goes Berry-Picking”. The rest are nature and love lyrics, two lullabies, and three poems of devotion addressed to God without naming any faith.</p>
+  <p>Paula also wrote plays, typed under the same men's names. Their English translations and summaries are on the <a href="../">Paula Lederer's writings</a> page.</p>
+  <div class="fleuron" aria-hidden="true"></div>
+  <h2 lang="de" style="font-size:32px">Bildnachweis</h2>
+  <p class="h2en">Picture credits</p>
+  <p>The pictures were chosen to fit each poem. They are not Paula's own and were not in her notebook. Every picture is in the public domain or has an open licence, and each one links to its page on Wikimedia Commons.</p>
+  <ul class="credits">
+<li><b>Cover.</b> Warnsdorf (Varnsdorf), view over the town, postcard by Brück &amp; Sohn, Meissen, 1913. <a href="https://commons.wikimedia.org/wiki/File:17100-Warnsdorf-1913-Blick_auf_Warnsdorf-Brück_&amp;_Sohn_Kunstverlag.jpg">Wikimedia Commons</a>, CC0.</li>
+<li><b>Poem 1.</b> Jakub Schikaneder (1855–1924), <i>Evening Street</i>, 1906, National Gallery Prague. <a href="https://commons.wikimedia.org/wiki/File:Jakub_Schikaneder_-_Evening_Street_-_Google_Art_Project.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 2.</b> Jakub Schikaneder (1855–1924), <i>Snow (Twilight in Winter)</i>. <a href="https://commons.wikimedia.org/wiki/File:Jakub_Schikaneder_-_Snow_(Twilight_in_Winter).jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 3.</b> Blackbird (female), <i>Naumann, Naturgeschichte der Vögel Mitteleuropas</i>, Gera, vol. I, plate 18, 1905. <a href="https://commons.wikimedia.org/wiki/File:Amsel_w.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 4.</b> Alphonse Mucha (1860–1939), <i>The Moon and the Stars</i>, set of four panels, 1902. <a href="https://commons.wikimedia.org/wiki/File:Lune_et_etoiles_1902.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 5.</b> Alphonse Mucha (1860–1939), <i>The Moon</i>, from <i>The Moon and the Stars</i>, 1902. <a href="https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Moon_and_the_Stars,_1902.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 6.</b> Barn swallows, <i>Naumann, Naturgeschichte der Vögel Mitteleuropas</i>, Gera, vol. IV, 1897. Scan by Danvasilis. <a href="https://commons.wikimedia.org/wiki/File:Hirundo_rustica._Naumann.jpg">Wikimedia Commons</a>, CC BY-SA 4.0.</li>
+<li><b>Poem 7.</b> Field bindweed. Otto Wilhelm Thomé, <i>Flora von Deutschland, Österreich und der Schweiz</i>, Gera 1885 (plate by Walter Müller). <a href="https://commons.wikimedia.org/wiki/File:Illustration_Convolvulus_arvensis0.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 8.</b> Lilac. Jacob Sturm, in Johann Georg Sturm, <i>Deutschlands Flora in Abbildungen</i>, Nuremberg, from 1796. <a href="https://commons.wikimedia.org/wiki/File:Syringa_vulgaris_Sturm2.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 9.</b> Antonín Slavíček (1870–1910), <i>Sun in the Forest</i> (Slunce v lese), 1898. <a href="https://commons.wikimedia.org/wiki/File:Antonín_Slavíček,_Slunce_v_lese,_1898,_olej_na_plátně,_90_x_115_cm.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 10.</b> Ash. Otto Wilhelm Thomé, <i>Flora von Deutschland, Österreich und der Schweiz</i>, Gera 1885 (plate by Walter Müller). <a href="https://commons.wikimedia.org/wiki/File:Illustration_Fraxinus_excelsior0.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 11.</b> Antonín Slavíček (1870–1910), <i>Autumn</i>, before 1910 (reproduced in Matějček and Wirth, <i>Modern and Contemporary Czech Art</i>, 1924). <a href="https://commons.wikimedia.org/wiki/File:Antonín_Slavíček,_Autumn.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 12.</b> Antonín Slavíček (1870–1910), <i>Prague, a Rainy Day</i>, before 1910 (reproduced 1924). <a href="https://commons.wikimedia.org/wiki/File:Antonín_Slavíček_-_Prague,_A_Rainy_Day.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 13.</b> Snowdrop. Otto Wilhelm Thomé, <i>Flora von Deutschland, Österreich und der Schweiz</i>, Gera 1885 (plate by Walter Müller). <a href="https://commons.wikimedia.org/wiki/File:Illustration_Galanthus_nivalis0.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 14.</b> Albin Egger-Lienz (1868–1926), <i>Den Namenlosen 1914</i> (To the Nameless Ones), 1916, Museum of Military History, Vienna. <a href="https://commons.wikimedia.org/wiki/File:Egger_Lienz_Den_Namenlosen_1914.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 15.</b> Antonín Slavíček (1870–1910), <i>A Mountain Road</i>, before 1910 (reproduced 1924). <a href="https://commons.wikimedia.org/wiki/File:Antonín_Slavíček,_A_Mountain_Road.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 16.</b> Caspar David Friedrich (1774–1840), <i>Bohemian Landscape with Mount Milešovka</i>, 1808. <a href="https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Böhmische_Landschaft_mit_dem_Milleschauer_(1808).jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 17.</b> Bilberry. Jacob Sturm, in Johann Georg Sturm, <i>Deutschlands Flora in Abbildungen</i>, Nuremberg, from 1796. <a href="https://commons.wikimedia.org/wiki/File:Vaccinium_myrtillus_Sturm09055.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 18.</b> Coltsfoot. Otto Wilhelm Thomé, <i>Flora von Deutschland, Österreich und der Schweiz</i>, Gera 1885 (plate by Walter Müller). <a href="https://commons.wikimedia.org/wiki/File:Illustration_Tussilago_farfara0.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 19.</b> Julius Mařák (1832–1899), <i>Beech Forest</i>, National Gallery Prague. <a href="https://commons.wikimedia.org/wiki/File:Julius_Mařák_-_Beech_Forest_-_O_5019_-_National_Gallery_Prague.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 20.</b> Jakub Schikaneder (1855–1924), <i>All Souls' Day</i>, 1888. <a href="https://commons.wikimedia.org/wiki/File:Jakub_Schikaneder_-_All_Souls&#x27;_Day.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 21.</b> Jakub Schikaneder (1855–1924), <i>Sunset on the Vltava</i> (Západ slunce na Vltavě). <a href="https://commons.wikimedia.org/wiki/File:Jakub_Schikaneder_-_Západ_slunce_na_Vltavě.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 22.</b> Corn poppy. <i>Köhler's Medizinal-Pflanzen</i>, Gera 1887–1898. <a href="https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_-_Köhler–s_Medizinal-Pflanzen-101.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 23.</b> Dog rose. Otto Wilhelm Thomé, <i>Flora von Deutschland, Österreich und der Schweiz</i>, Gera 1885 (plate by Walter Müller). <a href="https://commons.wikimedia.org/wiki/File:Illustration_Rosa_canina0.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 24.</b> Heather. Otto Wilhelm Thomé, <i>Flora von Deutschland, Österreich und der Schweiz</i>, Gera 1885 (plate by Walter Müller). <a href="https://commons.wikimedia.org/wiki/File:Illustration_Calluna_vulgaris0.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 25.</b> Wormwood. <i>Köhler's Medizinal-Pflanzen</i>, Gera 1887–1898. <a href="https://commons.wikimedia.org/wiki/File:Artemisia_absinthium_-_Köhler–s_Medizinal-Pflanzen-164.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 26.</b> Opium (garden) poppy. Otto Wilhelm Thomé, <i>Flora von Deutschland, Österreich und der Schweiz</i>, Gera 1885 (plate by Walter Müller). <a href="https://commons.wikimedia.org/wiki/File:Illustration_Papaver_somniferum0.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 27.</b> Alphonse Mucha (1860–1939), <i>The Pole Star</i>, from <i>The Moon and the Stars</i>, 1902. <a href="https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_Stars-Etoile_Polaire_(North_Star),_1902.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 28.</b> Antonín Chittussi (1847–1891), <i>Carp Pond (South Bohemia)</i>. <a href="https://commons.wikimedia.org/wiki/File:Antonín_Chittussi,_Carp_Pond_(South_Bohemia).jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 29.</b> Julius Mařák (1832–1899), <i>Šumava Virgin Forest in the Storm</i>, 1890s, National Gallery Prague. <a href="https://commons.wikimedia.org/wiki/File:Julius_Mařák_-_Šumava_Virgin_Forest_in_the_Storm_-_O_809_-_National_Gallery_Prague.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 30.</b> Antonín Slavíček (1870–1910), <i>Birch Mood</i> (Břízová nálada), 1897. <a href="https://commons.wikimedia.org/wiki/File:Antonín_Slavíček_-_Birch_Mood.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 31.</b> Blackthorn. Otto Wilhelm Thomé, <i>Flora von Deutschland, Österreich und der Schweiz</i>, Gera 1885 (plate by Walter Müller). <a href="https://commons.wikimedia.org/wiki/File:Illustration_Prunus_spinosa0.jpg">Wikimedia Commons</a>, Public domain.</li>
+<li><b>Poem 14.</b> Warnsdorf, the Staats-Realschule, postcard by Brück &amp; Sohn, Meissen, 1910. <a href="https://commons.wikimedia.org/wiki/File:11200-Warnsdorf-1910-Staatsrealschule-Brück_&amp;_Sohn_Kunstverlag.jpg">Wikimedia Commons</a>, CC0.</li>
+  </ul>
+  <p><b>The poems.</b> Leo Baeck Institute, New York, Lederer Family Collection, AR 25911, box 1, folder 2, scans 3–51. The German was transcribed and the English translated for this family history in December 2026.</p>
+</section>
+<p class="endnote">Part of the Finkelstein and Lederer family history. <a href="../../home/">Family history home</a> · <a href="../">Paula Lederer's writings</a></p>
+</div>
+
+<script>
+const btns=document.querySelectorAll('.lang button');
+btns.forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('only-en','only-de');if(b.dataset.l)document.body.classList.add(b.dataset.l);btns.forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+</script>
+</body>
+</html>
