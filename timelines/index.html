@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Line Timelines</title>
+<meta name="claude:search" content="A family history page with a separate chronological timeline for each family line, from the 1840s to the 2010s. An overview chart at the top shows each line as a horizontal lane with dots for births, deaths, migrations and marriages, and the joins between lines. Below, each line has a dated list where every entry is marked as recorded or family story, with its source and any conflicting dates. Like a genealogy timeline or family register.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday family history, calm and exact, for one family to read and share
+   IDEA a family register: parallel lanes like the ruled columns of a ledger, one per family line, meeting where marriages join them
+   PICTURE overview chart at true time scale 1840 to 2020, four lanes with dots, join links drawn between lanes
+   COLOUR white ground, near-black ink, one colour per line: Finkelstein blue, Lachberg plum, Lederer green, Samuel/Freund ochre
+   TYPE Newsreader for titles and years, Inter for text
+   LAYOUT title and short answer across the top, chart full width beneath, tabs, then the chosen line's dated list; phones stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#e9ebee);--mute:light-dark(#5b6069,#a4a9b2);--rule:light-dark(#e3e5e9,#2a2e35);--soft:light-dark(#f5f6f8,#1a1d22);
+--F:light-dark(#1f4fd1,#7ea2ff);--L:light-dark(#9b2f6e,#e58bc0);--D:light-dark(#11795a,#5fd3a8);--S:light-dark(#a86a00,#f0b54a);--J:light-dark(#16181c,#e9ebee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px)}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lede{margin:14px 0 0;max-width:62ch;color:var(--mute)}
+.answer{background:var(--soft);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.answer p{margin:0 0 6px}.answer p:last-child{margin:0}
+.answer b{white-space:nowrap}
+.fig{position:relative;height:330px;margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .ln{font-weight:600;font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;position:sticky;top:0;background:var(--bg);z-index:2;padding-top:10px;border-bottom:1px solid var(--rule)}
+.tabs button{flex:none;font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px 8px 0 0;border:1px solid transparent;border-bottom:0;background:none;color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:8px}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--soft);border-color:var(--rule)}
+.tabs button:focus-visible,.filt button:focus-visible{outline:2px solid var(--F);outline-offset:2px}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;align-items:center}
+.filt button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.intro{max-width:70ch;color:var(--mute);margin:10px 0 0}
+ol.tl{list-style:none;margin:18px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 22px;padding:14px 0;border-top:1px solid var(--rule)}
+.yr{font-family:Newsreader,Georgia,serif;font-size:26px;line-height:1;font-weight:600;color:var(--c)}
+.dt{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:6px;white-space:nowrap}
+.ev{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:4px;font-size:14px;color:var(--mute)}
+.tag{font-size:13px;font-weight:600;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.rec{background:color-mix(in srgb,var(--D) 16%,transparent);color:var(--ink)}
+.fam{background:color-mix(in srgb,var(--S) 22%,transparent);color:var(--ink)}
+.lead{background:var(--soft);color:var(--mute);border:1px dashed var(--mute)}
+.conf{margin-top:8px;font-size:14px;border-left:3px solid var(--S);padding:2px 0 2px 10px}
+.join{font-size:13px;font-weight:600;color:var(--ink)}
+.cf{columns:2 340px;column-gap:40px;margin-top:16px;padding:0;list-style:none}
+.cf li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--rule);font-size:15px}
+.cf b{display:block;font-weight:600}
+.foot{color:var(--mute);font-size:14px}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.fig{height:300px}}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr)}.yr{font-size:22px}.dt{display:inline;margin:0 0 0 8px}}
+@media(prefers-reduced-motion:no-preference){.tl li{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p style="margin:0 0 14px;font-size:15px"><a href="../home/" style="color:var(--F)">Family history home</a></p>
+<div class="top">
+<div>
+<h1>Four family lines, from Podolia, Riga and Bohemia to Perth</h1>
+<p class="lede">Births, deaths, marriages and journeys from about 1800 for Ralph Finkelstein's and Eve Lederer's families, in date order. Each entry says whether it comes from a record or from family story, and where.</p>
+</div>
+<div class="answer">
+<p><b>The piano:</b> Raphael Lachberg was killed on Sunday <b>21 April 1907</b> in Commercial Road, London E., when a rope broke and a piano fell on him.</p>
+<p><b>To Perth:</b> his widow Sarah, who married Myer Jacobs in 1909, landed at Fremantle with him and the children on <b>18 May 1912</b> (SS Australind), all listed as Jacobs. Family papers say 1910.</p>
+</div>
+</div>
+<div class="fig" id="fig" role="img" aria-label="Overview chart of the four family lines on one time scale"><svg id="ov"></svg></div>
+<div class="key">
+<span><i class="dot" style="background:var(--F)"></i>Finkelstein</span>
+<span><i class="dot" style="background:var(--L)"></i>Lachberg</span>
+<span><i class="dot" style="background:var(--D)"></i>Lederer</span>
+<span><i class="dot" style="background:var(--S)"></i>Samuel / Freund</span>
+<span>Hollow dot: family story or lead. Vertical link: a marriage joining two lines.</span>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<nav class="tabs" id="tabs" role="tablist" aria-label="Family line"></nav>
+<div class="filt" id="filt" aria-label="Show">
+<button data-k="all" aria-pressed="true">Everything</button>
+<button data-k="rec" aria-pressed="false">Recorded only</button>
+<button data-k="fam" aria-pressed="false">Family story and leads</button>
+<button data-k="conf" aria-pressed="false">Only entries with conflicts</button>
+</div>
+<p class="intro" id="intro"></p>
+<ol class="tl" id="list"></ol>
+</div></main>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<h2>Where the records disagree</h2>
+<p class="intro">These are the dates and places that two sources give differently. The timeline uses the first value shown and notes the other.</p>
+<ul class="cf" id="cf"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap foot">
+<p>Built 9 December 2026 from the project's research notes: NAA files (naturalisation, alien registration, passenger lists, passports, war service), WA death index, AJHS Karrakatta burial records, Trove, FreeBMD, the 1901 census, British Newspaper Archive snippets, Czech Jewish registers (National Archives, Prague), holocaust.cz, Finkelsteins.docx, and the family video interviews with Ralph and Eve ("The Stein Connection", filmed by Paul; added 11 December 2026). "Family story" means a family document or recollection not yet matched to a record. "Lead" means a likely match that is not proven.</p>
+</div></footer>
+
+<script>
+{
+const LINES={F:'Finkelstein',L:'Lachberg',D:'Lederer',S:'Samuel / Freund'};
+const INTRO={
+F:'Benjamin Baruch Finkelstein and Etti Burabash, from the Ananiev and Odessa area, to Kastina in Ottoman Palestine, then the Western Australian wheatbelt and Perth. Down to Bill, Ralph and Ralph\'s family.',
+L:'Raphael and Sarah Lachberg, both born in Riga, in the East End of London, and Sarah\'s move to Perth with the children. Jean ("Bubba") married Bill Finkelstein.',
+D:'The Lederer line goes back to Josua Lederer, father of Juda Lederer (born about 1803), a hawker of Wallisgrün (Kuzová) who married Franziska Bleier in 1853; Pauline Klein\'s parents were Moses Klein and Franziska Winternitz of Jičín. Eve Lederer\'s family tree has the details. Wilhelm Lederer and Paula Klein\'s son Ernst, born in Varnsdorf, Bohemia; his wife Trudy and daughter Eva; their escape from Prague in 1939 and life in Perth.',
+S:'Trudy Lederer\'s side: Heinrich Samuel of Komotau (Chomutov), and Rosa Freund of Nový Bydžov with her Freund, Pollak and Schick ancestors back to about 1800.'};
+// x = decimal year; k = rec | fam | lead; c = conflict note; j = join
+const V1='Ralph, family video interview "The Stein Connection", filmed by Paul (part 1)',V2='Ralph, family video interview "The Stein Connection" (part 2)',V3='Eve, family video interview "The Stein Connection" (parts 2-3)';
+const KS='Karl Stevens (born Karel Spitzkopf), family interview recorded in Perth, May 1992';
+const V4='Ralph and Eve, family video interview "The Stein Connection" (part 4, filmed about 1990)';
+const E=[
+{l:'F',x:1947.3,d:'about 1947',t:'Ralph meets Eve on a Friday night at the Embassy Ballroom: he asks her to dance and takes her out for a cool drink at half time. He learns she is "foreign" only on their second outing, a Sunday picnic, when Ernie greets him in broken English. He later proposes in his utility at the top end of Hyde Park; she keeps him waiting a few months before saying yes.',k:'fam',s:V4},
+{l:'F',x:1948.42,d:'May-Jun 1948',t:'At the wedding about 150 Finkelsteins attend, 90-odd of them close family, with all four of Ralph\'s grandparents (George, Stella, Sarah and Myer Jacobs). Ralph makes every speech on the Finkelstein side because Bill is too nervous. Honeymoon: a week at Caves House, Yallingup, by train, and home in a six-seater plane through a storm over Rockingham.',k:'fam',s:V4},
+{l:'F',x:1948.6,d:'about 1948',t:'Ralph starts his furniture business with a band saw built on two bicycle wheels, then rents a place with a couple of machines.',k:'fam',s:V4,c:'By September 1949 the Daily News has him with his own factory at Tuart Hill.'},
+// Finkelstein
+{l:'F',x:1846.7,d:'20 Sep 1846',t:'Benjamin Baruch (Hebrew Baruch Tzvi) Finkelstein born, son of Israel ("Israel Esor").',k:'rec',s:'NAA alien registration 1916 (PP14/3, item 4277228); WA death index 1920',c:'Birthplace given as "Kovalsk, Kamenitz Podolsk" (Podolia), but family story and his son George say Ananiev. Age 74 at death suggests 1845-46.'},
+{l:'F',x:1849.67,d:'1 Sep 1849',t:'Etti (Eta, Ethel) Burabash born, daughter of Wulfe and Hinda.',k:'rec',s:'NAA alien registration 1916 (item 4277229); WA death index 1929',c:'Registration says born 1849 in Odessa; death notice "born Russia 83 years ago" puts it about 1846.'},
+{l:'F',x:1874.5,d:'about 1874',t:'Shimon (Sam) born, the eldest son.',k:'fam',s:'Finkelsteins.docx ("Bessarabia"); AJHS: died 1936 aged 61'},
+{l:'F',x:1876.6,d:'10 Aug 1876',t:'Getsa (George) born at Ananiev, Kherson province.',k:'rec',s:'George\'s naturalisation, NAA A1 1916/29439',c:'Family papers give 1872 and "Romania"; his 1959 death record (age 83) fits 1876.'},
+{l:'F',x:1878.5,d:'about 1878',t:'Benjamin junior born.',k:'rec',s:'WA death index 1916 (age 37); AJHS (aged 38)'},
+{l:'F',x:1882.8,d:'21 Oct 1882',t:'Harry born in Odessa.',k:'rec',s:'Harry\'s naturalisation, NAA A1 1907/5152'},
+{l:'F',x:1888.5,d:'1888',t:'Etti (Ethel) born, the only daughter; later married Jack Steinberg.',k:'fam',s:'Finkelsteins.docx'},
+{l:'F',x:1896.5,d:'1896',t:'Kastina (Be\'er Tuvia) in Ottoman Palestine is resettled by the Odessa Hovevei Zion. The family farms there.',k:'fam',s:'Finkelsteins.docx; histories of Be\'er Tuvia'},
+{l:'F',x:1898.8,d:'14 Oct 1898',t:'William George (Bill), George\'s son and Ralph\'s father, born at Kastina.',k:'rec',s:'NAA WWII file B883 WX4008 (1944 form)',c:'His 1940 attestation says 1901, and an AJHS military record says Metulla. 1898 is probably right; the age looks lowered to enlist.'},
+{l:'F',x:1902.2,d:'15 Mar 1902',t:'Harry arrives at Fremantle on the Koenigin Luise, the first of the family in Australia. Works as a miner in the goldfields.',k:'rec',s:'NAA A1 1907/5152'},
+{l:'F',x:1907.45,d:'June 1907',t:'Harry naturalised as a British subject while mining at Lawlers.',k:'rec',s:'NAA A1 1907/5152'},
+{l:'F',x:1911.37,d:'16 May 1911',t:'Ernest Isaac, George\'s son, born at Kastina.',k:'rec',s:'NAA WWII A9301 46963; AJHS',c:'AJHS gives Leslie a birth date of 10 Sep 1911 at Kastina too, which cannot both be right.'},
+{l:'F',x:1912.1,d:'9 Feb 1912',t:'A Finkelstein boy of 12, "Russian Jew", lands at Fremantle on the Oceanien from Port Said. Possibly Bill.',k:'lead',s:'NAA passenger list, item 11561766 (match is a guess)'},
+{l:'F',x:1912.3,d:'by 1912',t:'Harry and Benjamin junior take up farms at Shackleton, near Bruce Rock.',k:'rec',s:'Trove; farming years doc'},
+{l:'F',x:1912.49,d:'29 Jun 1912',t:'Harry marries Rose Cass in Perth.',k:'rec',s:'AJHS'},
+{l:'F',x:1913.99,d:'30 Dec 1913',t:'Benjamin Baruch and Etti arrive at Fremantle on the Seydlitz with George, his wife Sarah (Stella, née Rockman) and their children, via Port Said. George had sold his Kastina farm for £250.',k:'rec',s:'NAA K269 Seydlitz list (item 11616104); George\'s 1932 bankruptcy evidence',c:'Benjamin Baruch\'s and Etti\'s 1916 registrations say they entered Australia on 25 Dec 1911; the ship list shows December 1913. George\'s naturalisation says 17 Dec 1913.'},
+{l:'F',x:1916.5,d:'3 Jul 1916',t:'Benjamin junior dies at Wooroloo Sanatorium.',k:'rec',s:'WA death index (Northam reg 4900128/1916); AJHS; West Australian 5 Jul 1916'},
+{l:'F',x:1916.82,d:'26 Oct 1916',t:'Benjamin Baruch and Etti register as aliens in Perth, living at 179 Lord St, "maintained by his sons".',k:'rec',s:'NAA PP14/3'},
+{l:'F',x:1917.2,d:'Mar 1917',t:'George naturalised (certificate 24090). Harry elected to the East Avon Road Board the same year.',k:'rec',s:'NAA A1 1916/29439; Trove'},
+{l:'F',x:1919.5,d:'1919',t:'Bill (indexed as William and as Woolf) Finkelstein marries Jean (also indexed as Sheina) Lachberg in Perth.',k:'rec',s:'WA Online Index, marriages, Perth reg 100480/1919',j:'L'},
+{l:'F',x:1920.16,d:'28 Feb 1920',t:'Benjamin Baruch dies in Perth, aged 74. Buried Karrakatta, Jewish section, 29 Feb.',k:'rec',s:'WA death index reg 100277/1920; AJHS; Trove'},
+{l:'F',x:1920.33,d:'1 May 1920',t:'Shackleton hall opens, built with money raised at the brothers\' homes in 1913-14.',k:'rec',s:'Trove; farming years doc'},
+{l:'F',x:1920.42,d:'2 Jun 1920',t:'Ralph born at Bulwer St, Perth, to Bill and Jean (registered as "Finklestein").',k:'rec',s:'WA Online Index, births, Perth reg 101511/1920; date from Finkelsteins.docx'},
+{l:'F',x:1921.44,d:'8 Jun 1921',t:'Beatrice born in Perth to Bill and Jean.',k:'rec',s:'WA Online Index, births, Perth reg 101488/1921; AJHS'},
+{l:'F',x:1923.5,d:'4 Jul 1923',t:'Lionel born at Bruce Rock.',k:'rec',s:'WA Online Index, births, Beverley reg 400064/1923; AJHS'},
+{l:'F',x:1924.6,d:'1924',t:'Lilly born at Bruce Rock, the youngest of Bill and Jean\'s four.',k:'rec',s:'WA Online Index, births, Beverley reg 400156/1924'},
+{l:'F',x:1925,d:'1925',t:'"Willy and Joe" are at "Silver Grass Farm, Shackleton": William and Joseph, sons of the late Benjamin junior and Clara, not Bill.',k:'rec',s:'Trove 1925'},
+{l:'F',x:1929.4,d:'1929',t:'Meteorite Youndegin VII found on "Finkelstein\'s farm" near Kwolyin.',k:'rec',s:'Mineralogical Magazine 1938 paper'},
+{l:'F',x:1929.95,d:'13 Dec 1929',t:'Etti dies in Perth, aged 83. Harry leaves the farm the same month.',k:'rec',s:'WA death index reg 102091/1929; AJHS; Trove'},
+{l:'F',x:1931.5,d:'1931',t:'George is declared bankrupt after the wheat price crash, owing Shell £2,943. Clearing sale follows in 1935.',k:'rec',s:'NAA K31 1931/78; Trove'},
+{l:'F',x:1936.07,d:'26 Jan 1936',t:'Shimon (Sam) dies, aged 61.',k:'rec',s:'AJHS'},
+{l:'F',x:1938.5,d:'1938',t:'House fire at 39 Raglan Rd, Mount Lawley, home of W.G. (Bill) Finkelstein.',k:'rec',s:'Daily News 1938 (photo saved)'},
+{l:'F',x:1940.41,d:'30 May 1940',t:'Bill enlists; serves with the 2/28th Battalion in the Middle East 1941-43, discharged 4 Apr 1944.',k:'rec',s:'NAA B883 WX4008'},
+{l:'F',x:1948.4,d:'26 May 1948',t:'Ralph marries Eve (Eva Charlotte) Lederer at the Perth synagogue. They have two sons, Peter William and Paul Henry.',k:'rec',s:'Mirror 29 May 1948 (Trove 75775238)',j:'D'},
+{l:'F',x:1949.5,d:'1949',t:'Ralph retires from boxing.',k:'rec',s:'Daily News 1949 clipping'},
+{l:'F',x:1959.51,d:'4 Jul 1959',t:'George (Getsa) dies in Perth, aged 83.',k:'rec',s:'WA death index reg 101813/1959'},
+{l:'F',x:1962.27,d:'6 Apr 1962',t:'Harry dies, aged 79. George\'s widow Stella dies on 18 May.',k:'rec',s:'AJHS',c:'Family papers say Harry died in 1961.'},
+{l:'F',x:1963.23,d:'24 Mar 1963',t:'Bill (William George) dies in Perth, aged 64, son of George and Stella. The age fits a birth in 1898, not 1901.',k:'rec',s:'WA Online Index, deaths, Perth reg 100794/1963; date from Finkelsteins.docx'},
+{l:'F',x:1999.6,d:'8 Aug 1999',t:'Ralph dies; buried Karrakatta, Jewish section.',k:'rec',s:'Courier Sept 1999 obituary'},
+{l:'F',x:1896.55,d:'family story',t:'Ralph\'s account: his grandfather George came "from the border of Russia and Poland" with his father and three brothers, and they went on to Palestine, where his great-grandfather set up a farm at Qastina (Be\'er Tuvia). "The farm fed them and that was about all."',k:'fam',s:V1,c:'Ralph dated it "1870 I think" and said they walked. The records point later: George was born at Ananiev in 1876 and Harry in Odessa in 1882, Kastina was resettled in 1896, and Benjamin Baruch told police they sailed from Odessa.'},
+{l:'F',x:1929.65,d:'Aug 1929',t:'Ralph recalled that Arabs razed old Qastina "in 1927 or 28" and that the moshav was rebuilt about a mile back.',k:'fam',s:V1,c:'Be\'er Tuvia was destroyed in the riots of August 1929 and resettled in 1930.'},
+{l:'F',x:1913.97,d:'1913',t:'Ralph: his father Bill "came out here in 1913 on the last boat", a German ship, to Fremantle.',k:'fam',s:V1,c:'The German Seydlitz reached Fremantle in December 1913 with George\'s family, which fits. But Bill, then 15, is not named on its list; the boy of 12 on the French Oceanien (Feb 1912) is the other candidate.'},
+{l:'F',x:1920.43,d:'June 1920',t:'Ralph born at Nurse Ashley\'s home in Bulwer St. After about a week with his grandmother in Perth the family went back to Erikin ("Ericham" in the transcript), just below Bruce Rock, about 160 miles from Perth, where Bill farmed.',k:'fam',s:V1},
+{l:'F',x:1923.52,d:'mid 1923',t:'Soon after Lionel\'s birth (Hebrew name Bar Kochba), a storm tears the roof off the family\'s three-room humpy at Erikin: gimlet poles set upright, lined with whitewashed hessian, with a rammed anthill floor that Jean kept "like a little doll\'s house". Auntie Edie, about 16, down from Kwolyin to help, carries baby Beattie through the rain while lightning blows apart a big tree a few hundred yards away. Ralph, three, runs alongside.',k:'fam',s:V1},
+{l:'F',x:1923.6,d:'about 1923',t:'Uncles Les and Johnny Finkelstein run Ralph\'s pram into the farm dam; he swallows tadpoles before one of them dives in and pulls him out.',k:'fam',s:V1},
+{l:'F',x:1925.5,d:'1920s',t:'Ralph starts school at Pantapin, going with his young uncles, then Shackleton school. He remembered his great-grandmother Etti in a black sheitel, toothless, with a bag of "boy lollies", insisting on kissing the children. Grandma "Fink" (George\'s wife Sarah) was about 4 foot 8, smoked on doctor\'s orders, and was a capable midwife who stopped bad bleeding with spider web from the stable. Grandpa George was about six feet, a hard businessman whose "eight sons worked like horses for him".',k:'fam',s:V1+'; '+V2,c:'The 1916 naturalisation file counts 2 sons and 6 daughters for George; more sons followed (Ernest 1911, Frank 1925), but eight sons is not yet shown.'},
+{l:'F',x:1929.5,d:'late 1920s',t:'In Perth Ralph goes to Inglewood and Highgate schools, fights the boys who chant "Jew boy Jew", and tops third standard in six months. He went to 13 schools in all.',k:'fam',s:V2},
+{l:'F',x:1930.5,d:'about 1930',t:'Bill takes a dairy and pig block near Marybrook, by Busselton. Ralph, 10, has no school for six months; he helps split slabs to fence four acres for the pigs, then milks morning and night from 4.30 am because Bill\'s eczema stops him milking. No shoes, hand-me-down clothes, frost on the grass.',k:'fam',s:V1+'; '+V2},
+{l:'F',x:1933.64,d:'23 Aug 1933',t:'The Agricultural Bank calls tenders for Bill\'s 361-acre block, Sussex Locations 2858-59, Group 73, three miles south of Marybrook: cowshed, milk room, pig shelter and yards, two wells, and 18 cows, 7 heifers, a bull and a horse. This is the farm Ralph remembered walking off.',k:'rec',s:'West Australian 23 Aug 1933 p8 (Trove 33306392); South-Western News 25 Aug 1933 (Trove 147522955)'},
+{l:'F',x:1933.8,d:'about 1933',t:'Back in Perth, at Bayswater School, Ralph tops the scholarship class in maths with 90%, but the prize goes to a boy named Pilgrim because Ralph\'s working, taught by Bill, was unorthodox.',k:'fam',s:V2},
+{l:'F',x:1934.3,d:'1934',t:'Not quite 14, Ralph leaves school to cook at a mine in the bush; his correspondence lessons end when the camp cat has kittens on his books.',k:'fam',s:V2},
+{l:'F',x:1937.65,d:'27 Aug 1937',t:'Ralph\'s first fight. A Jewish boxing judge saw him flatten a bigger boy after a Maccabean junior soccer match; after one lesson from the trainer Alf Moore he is put on the card at the State amateur finals night. R. Finkelstein (Olympic Club) beats R. Gertzel on points, though "knocked out of the ring on more than one occasion". He was 17, and the crowd threw 30 shillings each into the ring.',k:'rec',s:'West Australian 28 Aug 1937 p9 (Trove 41424562); '+V2,c:'Ralph remembered it as the night of the lightweight championship; the paper confirms W. Piper won the lightweight final that night.'},
+{l:'F',x:1938.73,d:'23 Sep 1938',t:'Ralph wins the WA amateur middleweight title at the Perth Town Hall, beating G. McCaulley on points. He remembered his grandfather George coming with a Dr Kenny and putting his own gold wristwatch on Ralph\'s wrist, and Bill turning whiter with every punch.',k:'rec',s:'Northern Times 30 Sep 1938 p3 (Trove 74923458); West Australian 24 Sep 1938; '+V2,c:'Ralph said 11 months after he started; it was 13. An earlier note guessed the title came about 1941.'},
+{l:'F',x:1942.3,d:'1942',t:'After three months of militia national service, with Bill already in the Middle East and the Japanese near Port Moresby, Ralph joins the AIF; he ends up in the 2/2nd Commando.',k:'fam',s:V2},
+{l:'F',x:1941.75,d:'30 Sep 1941',t:'Ralph enlists in the militia (CMF) as W13537, Australian Army Service Corps. In 1942 he instructs in physical training, unarmed combat and small arms in Western Command.',k:'rec',s:'2/2 Commando Association, Men of the 2/2: Ralph Finkelstein (doublereds.org.au); NAA B883 WX32713',c:'Newspapers in 1948 said he gave up his boxing title in 1940 to join the army.'},
+{l:'F',x:1942.7,d:'14 Sep 1942',t:'Ralph transfers to the AIF as WX32713; promoted sergeant 3 Dec 1942.',k:'rec',s:'2/2 Commando Association page; NAA B883 WX32713'},
+{l:'F',x:1944.52,d:'8 Jul 1944',t:'In New Guinea (embarked 19 May), Ralph reverts to private at his own request and joins the 2/2 Commando Squadron at Bululo as a trooper. Back to Australia on the Taroona, 3 Sep 1944.',k:'rec',s:'2/2 Commando Association page'},
+{l:'F',x:1945.27,d:'9 Apr 1945',t:'Ralph sails for New Britain on the Taroona, a trooper in No. 7 Section, C Troop. He boxes for the unit in New Guinea and New Britain.',k:'rec',s:'2/2 Commando Association page'},
+{l:'F',x:1946.13,d:'20 Feb 1946',t:'Ralph discharged, after a move to the 29/46th Battalion (26 Dec 1945) and the voyage home on the Vito (16 Jan 1946). Medals: 1939-45 Star, Pacific Star, War Medal, Australian Service Medal 1939-45; later the Australian Service Medal 1945-75, clasp SW Pacific.',k:'rec',s:'2/2 Commando Association page'},
+{l:'F',x:1944.25,d:'about 1944',t:'On the Atherton Tablelands ("Appleton" in the transcript) the army puts its Jewish soldiers on a train to Brisbane for Pesach. Ralph said it showed him how much he needed to be among Jews.',k:'fam',s:V2},
+{l:'F',x:1946.2,d:'after the war',t:'Bill wants to go back to farming, but Jean refuses: her four children are of marriageable age and will stay in the city to marry Jewish partners.',k:'fam',s:V1},
+// Lachberg
+{l:'L',x:1869.5,d:'about 1869',t:'Raphael Lachberg and Sarah (née Stull) born in Riga, Latvia, a year or so apart.',k:'rec',s:'1901 census (ages 32 and 31)',c:'His 1907 death at "36" would mean born about 1871; the death index says 35.'},
+{l:'L',x:1891,d:'about 1891',t:'Wolf (Woolf), the eldest son, born in Whitechapel.',k:'rec',s:'1901 census (age 10)'},
+{l:'L',x:1893.5,d:'1893',t:'Abraham born, St George in the East.',k:'rec',s:'FreeBMD birth index'},
+{l:'L',x:1895.4,d:'Jun quarter 1895',t:'Dora (registered Debbe) born, Mile End.',k:'rec',s:'FreeBMD birth index'},
+{l:'L',x:1897.12,d:'14 Feb 1897',t:'Jean ("Bubba", Jane in 1901) born in Whitechapel.',k:'fam',s:'Bubba jean.docx; 1901 census gives Jane, age 3',c:'No birth registration found under Jane or Jean.'},
+{l:'L',x:1899.4,d:'Jun quarter 1899',t:'Rose born, Mile End.',k:'rec',s:'FreeBMD birth index'},
+{l:'L',x:1899.97,d:'Dec 1899',t:'Abraham, aged 6, scalded to death by a boiling kettle. Buried East Ham, 21 Dec.',k:'rec',s:'Star 21 Dec 1899; Eastern Post 23 Dec 1899; death index',c:'Newspaper snippet does not name the parents; linked by name, age and place.'},
+{l:'L',x:1901.25,d:'31 Mar 1901',t:'Census: Raphael, painter and paperhanger, with Sarah, Wolf, Dora, Jane and Rose, in St George in the East.',k:'rec',s:'1901 census (FamilySearch)'},
+{l:'L',x:1905.03,d:'12 Jan 1905',t:'Mary Lachberg, about 56, dies in Mile End. Possibly Raphael\'s mother.',k:'lead',s:'FreeBMD; Edmonton cemetery'},
+{l:'L',x:1905.36,d:'12 May 1905',t:'Raphael naturalised British (certificate A15297).',k:'rec',s:'TNA HO 334/40/15297'},
+{l:'L',x:1905.69,d:'9 Sep 1905',t:'Maurice Derek (registered Morris) born, Mile End. Later a Perth trade unionist.',k:'rec',s:'FreeBMD; Australian Dictionary of Biography'},
+{l:'L',x:1907.3,d:'21 Apr 1907',t:'Raphael, now a confectioner in Commercial Road, is killed helping lower a piano from a first-floor window when the rope breaks. Buried at Edmonton (Federation of Synagogues), plot H-5.',k:'rec',s:'Evening Express 22 Apr 1907; Tower Hamlets Independent 27 Apr 1907; death index',c:'Papers print "Mr S. Lachberg". Family papers say "master builder", aged 36; the census says painter.'},
+{l:'L',x:1907.85,d:'Nov 1907',t:'Widow Sarah at 190 Commercial Road; Woolf, 16, charged at Thames Police Court with damaging her property.',k:'rec',s:'Morning Advertiser 8 Nov 1907; East London Observer 16 Nov 1907'},
+{l:'L',x:1909.7,d:'Sep quarter 1909',t:'Sarah marries Myer Jacobs in Mile End.',k:'rec',s:'FreeBMD marriage index; AJHS burial record names both husbands, Rafel Lachberg and Myer Jacobs'},
+{l:'L',x:1912.38,d:'18 May 1912',t:'Sarah and her new husband Myer Jacobs, carpenter, arrive at Fremantle from London on the SS Australind, all under the name Jacobs: Sarah, Deborah (Dora), Jane (Jean, about 15), Rose, Morry (Maurice) and a little girl, Hettie.',k:'rec',s:'NAA K269, 18 May 1912 Australind, page 6 (item 9870253)',c:'Family papers say the move was in 1910; the ship list shows May 1912.'},
+{l:'L',x:1911.05,d:'Jan 1911',t:'A Woolf Lachberg, about 18, sails to New York.',k:'lead',s:'Passenger records'},
+{l:'L',x:1914.04,d:'13 Jan 1914',t:'Peisach Lachberg, about 71, dies in Whitechapel. Possibly Raphael\'s father.',k:'lead',s:'Death index; Edmonton cemetery'},
+{l:'L',x:1914.47,d:'23 Jun 1914',t:'Wolf (William) Lachberg, 22, electrical engineer, arrives at Fremantle from London on the Orama, two years after his mother.',k:'rec',s:'NAA passenger arrivals index (item 9870558); UK outward lists (sailed 21 May)'},
+{l:'L',x:1917.5,d:'1917',t:'Dora (indexed as Deborah) Lachberg marries Morris Chester in Perth.',k:'rec',s:'WA Online Index, marriages, Perth reg 100538/1917'},
+{l:'L',x:1919.5,d:'1919',t:'Jean (Sheina) marries Bill (William, Woolf) Finkelstein in Perth.',k:'rec',s:'WA Online Index, marriages, Perth reg 100480/1919',j:'F'},
+{l:'L',x:1926.5,d:'1926',t:'Maurice marries Dorothy Gene Rickey in Perth; he marries again in 1940, to Olive Keiller.',k:'rec',s:'WA Online Index, marriages, Perth reg 100221/1926 and 100218/1940'},
+{l:'L',x:1928.5,d:'1928',t:'Rose Lachberg marries George Green in Perth.',k:'rec',s:'WA Online Index, marriages, Perth reg 101217/1928'},
+{l:'L',x:1918.5,d:'1918',t:'Dora\'s son Ralph Chester born at Geraldton; Walter follows in 1922.',k:'rec',s:'WA Online Index, births, Geraldton reg 2900149/1918'},
+{l:'L',x:1957.5,d:'1957',t:'Myer Jacobs, Sarah\'s second husband, dies at Mount Lawley, aged 79.',k:'rec',s:'WA Online Index, deaths, Perth reg 102006/1957'},
+{l:'L',x:1961.19,d:'11 Mar 1961',t:'Sarah Jacobs (Hebrew Sarah bat Yitzhak), daughter of Isaac Stul, dies aged 86. Buried Karrakatta, headstone "our mother".',k:'rec',s:'AJHS burial record 33999',c:'Age 86 means born about 1874-75, but the 1901 census gives her age as 31 (born about 1870).'},
+{l:'L',x:1981.5,d:'1981',t:'Maurice Lachberg dies.',k:'rec',s:'Australian Dictionary of Biography'},
+{l:'L',x:1988.9,d:'26 Nov 1988',t:'Jean ("Bubba") dies, aged 91. Her death record (which anglicises Raphael as Ralph) names her parents as "Ralph" Lachberg and Sarah Stul.',k:'rec',s:'WA Online Index, deaths, Perth reg 104940/1988 (as Finklestein); AJHS',c:'Family papers say 27 Nov 1988. Age 91 fits a birth in 1897.'},
+{l:'L',x:1912.27,d:'April 1912',t:'Ralph: his mother Jean "was to go on the Titanic to America" but came to Perth instead, with her mother Mrs Jacobs, formerly Lachberg, born Stuhl.',k:'fam',s:V1,c:'The dates fit: the Titanic sailed on 10 April 1912, and the Australind brought the Jacobs family from London to Fremantle on 18 May 1912. Ralph put their arrival at "roughly 1913".'},
+{l:'L',x:1912.42,d:'1912',t:'Ralph: Grandma Jacobs, "from Russia", "arrived on the shores with five shillings", pregnant, and sewed from door to door to bring up her eight children. "She could hold ten people at bay with her tongue."',k:'fam',s:V2,c:'Not yet checked: a Jacobs birth in Perth in 1912-13 would confirm the pregnancy.'},
+{l:'L',x:1928.5,d:'1920s-30s',t:'Ralph goes to Grandma Jacobs every Friday night after shul for chicken and lokshen soup: "very plain, but very good".',k:'fam',s:V2},
+// Lederer
+{l:'D',x:1871.5,d:'1871',t:'Juda Lederer is godfather to a Max Lederer born at Wallisgrün No. 51, so Juda was living in Wallisgrün then.',k:'rec',s:'Jesenice Jewish births, NA Prague inv. 669, scan 20'},
+{l:'D',x:1896.69,d:'9 Sep 1896',t:'Karl, eldest son of Wilhelm Lederer and Pauline Klein, born at Nieder-Einsiedel (Dolní Poustevna) No. 161.',k:'rec',s:'Rumburk Jewish births, inv. 1831, scan 8',c:'Ernst\'s grandmother is named Anna Bleier in the 1898 and 1901 entries but Franziska Bleier in the 1896 and 1905 entries.'},
+{l:'D',x:1898.41,d:'29 May 1898',t:'Hans born at the same house in Nieder-Einsiedel.',k:'rec',s:'Rumburk Jewish births, inv. 1831, scan 12'},
+{l:'D',x:1901.38,d:'20 May 1901',t:'Ernst (Ernie) Lederer born at Varnsdorf, Bohemia, to Wilhelm Lederer, merchant, and Pauline née Klein. Grandparents Juda Lederer and Anna Bleier of Wallisgrün (Kuzová); Moses Klein and Franziska Winternitz of Jičín.',k:'rec',s:'Rumburk Jewish births, NA Prague inv. 1831, entry 40'},
+{l:'D',x:1905.84,d:'4 Nov 1905',t:'Emil, the youngest of the four brothers, born at Warnsdorf.',k:'rec',s:'Rumburk Jewish births, inv. 1831, scan 29'},
+{l:'D',x:1926.56,d:'25 Jul 1926',t:'Ernst, a tailor of Varnsdorf, marries Gertrud (Trudy) Samuel at Komotau. Both fathers sign as witnesses.',k:'rec',s:'Chomutov Jewish marriages, inv. 599, entry 130',j:'S'},
+{l:'D',x:1927.13,d:'18 Feb 1927',t:'Eva Charlotte (Eve) born at Varnsdorf.',k:'rec',s:'Eva\'s 1939 passport, NAA PP9/4'},
+{l:'D',x:1939.35,d:'8 May 1939',t:'Eva\'s passport issued in Prague, two months after the German occupation. Australian visa follows on 14 Jul.',k:'rec',s:'NAA PP9/4 (barcode 1332374)'},
+{l:'D',x:1939.65,d:'27 Aug 1939',t:'The family leave the Protectorate at Kaplice and cross into Italy at Arnoldstein, days before the war begins.',k:'rec',s:'Passport stamps, NAA PP9/4'},
+{l:'D',x:1939.8,d:'21 Oct 1939',t:'Sail from Genoa on the Lloyd Triestino liner Esquilino, via Colombo (17 Nov).',k:'rec',s:'NAA PP9/4'},
+{l:'D',x:1939.91,d:'30 Nov 1939',t:'Ernst (38), Gertrud (35) and Eva (12) arrive at Fremantle.',k:'rec',s:'NAA A12508 13/175',c:'A Czech thesis gives 29 Nov 1939.'},
+{l:'D',x:1942,d:'WWII',t:'Ernst serves in the Australian Army as W78238.',k:'rec',s:'NAA B884 (item 6486462)'},
+{l:'D',x:1945.55,d:'19 Jul 1945',t:'Ernst naturalised.',k:'rec',s:'NAA A715 6/2338'},
+{l:'D',x:1948.4,d:'26 May 1948',t:'Eve marries Ralph Finkelstein at the Perth synagogue.',k:'rec',s:'Mirror 29 May 1948',j:'F'},
+{l:'D',x:1959.5,d:'3 Jul 1959',t:'Ernie and Trudy fly Qantas EM534 (they later lived in Singapore for a time).',k:'fam',s:'Passenger list in Finkelsteins.docx; Jay'},
+{l:'D',x:1959.8,d:'18 Oct 1959',t:'Ernst dies; buried Karrakatta.',k:'rec',s:'AJHS'},
+{l:'D',x:1974.69,d:'8 Sep 1974',t:'Trudy (Gertrude) dies, aged 71.',k:'rec',s:'AJHS'},
+{l:'D',x:2017.65,d:'24 Aug 2017',t:'Eve dies, aged 90.',k:'rec',s:'AJHS'},
+{l:'D',x:1932.5,d:'1930s',t:'Eve\'s childhood: brought up mostly by maids while Trudy worked in the shop, which sold men\'s suits and ladies\' coats opposite the railway station. Ernie took her to his coffee houses ("this is my daughter Evie") and bought all her clothes. His parents lived half an hour away by bus in Varnsdorf, with his brothers Otto and Fritz nearby; her cousin Carl Stevens, later of Perth, lived there too (he was Karl Spitzkopf, son of Ernie's sister Hildegard). Skiing and skating in winter; she learned to swim in a pool on a line.',k:'fam',s:V3,c:'Otto and Fritz match Wilhelm and Pauline\'s sons Otto (b. 1894) and Friedrich (b. 1888) in the registers.'},
+{l:'D',x:1938.8,d:'1938',t:'One morning her parents tell her they must leave. They go to Prague by taxi and live on the outskirts with Trudy\'s parents, Eve in a tiny windowless room. She is sent to a Jewish school, where her friend was Lilly Pollock, who stayed behind.',k:'fam',s:V3},
+{l:'D',x:1939.3,d:'1939',t:'Ernie gets one of ten Australian permits for tradesmen, then queues daily in the snow for exit papers. A man who was to travel with them hid jewellery, was found out and shot; after that Ernie took nothing forbidden. Trudy packs the feather doonas her mother had plucked; Ernie throws them out; she wins. Eve still had them 60 years later.',k:'fam',s:V3,c:'Eve said the papers took "a whole year"; the passport and visa dates (May and July 1939) suggest several months.'},
+{l:'D',x:1939.64,d:'Aug 1939',t:'Seen off at the Prague station by "my uncle Emil, who lives in Canada now", with his wife and daughter. War breaks out while they are on the train through Austria to Italy.',k:'fam',s:V3,c:'Emil, Edith and Doris sailed for Canada with the Abeles group in October 1938, so this was probably another relative, or two farewells merged. The passports crossed into Italy on 27 August, before the war began on 1 September.'},
+{l:'D',x:1939.72,d:'Sep-Oct 1939',t:'At Genoa, Lloyd Triestino says the ship will not sail. Six weeks at a guest house run by a Mrs Grassi in a seaside village half an hour away (Nervi). At the shipping office Ernie meets a newly married Prague couple, the Eisensteins (later Anston), lifelong friends. The fare costs half as much again, and they go third class instead of first.',k:'fam',s:V3},
+{l:'D',x:1939.93,d:'Nov 1939',t:'"The boat trip was so very traumatic." At Fremantle, after morning tea at the Lattice Tea Room, Ernie refuses to go on to Sydney. The Anstons get off in Perth too.',k:'fam',s:V3,c:'Eve said the ship was sunk on the way back to Italy. A ship record matching the Esquilino (built 1925, 8,657 tons) says she was broken up at Dalmuir in March 1946.'},
+{l:'D',x:1940.2,d:'1940',t:'Ernie is held for a while in a labour camp for refugees near Rockingham (the name is unclear in the recording), then works as a tailor\'s presser with a heavy iron in the heat, and later joins the army. Trudy sells Watkins products door to door, afraid of the dogs.',k:'fam',s:V3},
+{l:'D',x:1940.3,d:'1940',t:'Eve does grade five for the third time, in her third language, at North Perth School. She disliked high school and left to work. She "spoke like an Aussie" and never felt a foreigner.',k:'fam',s:V3},
+{l:'D',x:1892.18,d:'8 Mar 1892',t:'Hildegard (Hilda), Ernst\'s elder sister, born to Wilhelm Lederer and Pauline Klein. She later marries Jakob (Jakub) Spitzkopf, born 3 Mar 1887, and lives in Varnsdorf.',k:'rec',s:'Česká Lípa births (JewishGen index); Terezín Memorial Book via Yad Vashem; AJHS burial record of her son Karl'},
+{l:'D',x:1921.5,d:'1921',t:'Census of Varnsdorf: Wilhelm Lederer (b. 29 Oct 1863), clothing trade, with Pauline (b. 30 Jan 1864), Ernst and Emil (a student) at Hauptstrasse 472; Hilde Spitzkopf (b. 8 Mar 1893 per census) and Jakob Spitzkopf (b. 3 Mar 1882, Otice near Opava, textile trade) at Bosemühlgasse 162. Otto Lederer (b. 9 Apr 1894) lives in Rumburk at Bahnhofstrasse 1144/15.',k:'rec',s:'1921 census (SOA Litoměřice), tabulated in J. Tröschelová, thesis on the Jews of Rumburk, TU Liberec 2026',c:'The census gives Hilde 1893 and Jakob 1882; her birth index and the Terezín Memorial Book give 1892, and Terezín gives him 1887.'},
+{l:'D',x:1923.02,d:'9 Jan 1923',t:'Karl (Karel) Spitzkopf, son of Jakob Spitzkopf and Hilda née Lederer, born at Zittau, just over the border from Varnsdorf; domicile Varnsdorf. Eve\'s first cousin. His brother Paul was born in 1921.',k:'rec',s:'Czech Military Archive (VÚA) card, ev. no. 788236; AJHS burial record 220822'},
+{l:'D',x:1939.18,d:'9 Mar 1939',t:'Karl Spitzkopf, 16, leaves Czechoslovakia, six days before the German occupation, and reaches England.',k:'rec',s:'VÚA card'},
+{l:'D',x:1941.95,d:'13 Dec 1941',t:'Karl joins the RAF with the Czechoslovak forces; from Oct 1943 he trains as a wireless operator/air gunner (probably 311 Squadron); Good Conduct Badge Dec 1944. His fiancée is Hella (Mella) Waga; his brother P. Spitzkopf lives at 65 Parliament Hill, Hampstead.',k:'rec',s:'VÚA card'},
+{l:'D',x:1942.86,d:'12 Nov 1942',t:'Jakub and Hildegarda Spitzkopf, Eve\'s uncle and aunt, deported together from Tábor to Terezín (transport Bz, nos. 1 and 2), then on 20 Jan 1943 to Auschwitz (transport Cq), and murdered.',k:'rec',s:'Yad Vashem names database 4880962 and 4880986 (Terezín Memorial Book)'},
+{l:'D',x:1949.05,d:'17 Jan 1949',t:'Karl and Mella Stevens reach Perth on a 106-degree day, on free passage for ex-servicemen, sponsored by Karl\'s uncle Ernie Lederer, and stay first with Ernie and Trudy. Karl later works as a hospital cook, in a tannery and for 30 years at the Commonwealth Post Office.',k:'fam',s:KS,c:'Eve, in the family video, put their arrival six months after her May 1948 wedding; the transcript there renders the names as "Carla Mellor".'},
+{l:'D',x:1926.24,d:'29 Mar 1926',t:'Erich Spitzkopf born, almost certainly Karl\'s "little brother". Deported Prague to Terezín 10 Aug 1942 (transport Ba), then to Auschwitz 20 Jan 1943 as no. 202 of transport Cq, next to Jakub (203) and Hildegarda (204). Murdered.',k:'rec',s:'Yad Vashem names database 4881245 (Terezín Memorial Book)',c:'No record yet names his parents; the link rests on the transport numbers and Karl\'s memory of a younger brother.'},
+{l:'D',x:1938.8,d:'autumn 1938',t:'After Munich, Karl and his older brother Paul break through the new Sudeten frontier on their bicycles, then wait in a refugee camp inside Czechoslovakia until the British Labour Party gets them visas.',k:'fam',s:KS},
+{l:'D',x:1939.3,d:'1939-43',t:'Karl in Britain: six months at the Margate refugee camp, work on the Isle of Wight, forestry at Culloden House near Inverness, Merchant Navy at 17, RAF at 18. Meets Mella in 1943 at his brother\'s; proposes in 1945 before a posting to the Bahamas.',k:'fam',s:KS,c:'His VÚA card agrees: RAF from 13 Dec 1941 (aged 18), fiancée Hella Waga, brother at 65 Parliament Hill.'},
+{l:'D',x:1987.71,d:'15 Sep 1987',t:'Mella Stevens, daughter of Max Waga and Gitla, dies aged 62; buried Karrakatta.',k:'rec',s:'AJHS burial record 220823'},
+{l:'D',x:1995.29,d:'14 Apr 1995',t:'Karl Charles Stevens (born Karel Spitzkopf) dies aged 72; buried Karrakatta.',k:'rec',s:'AJHS burial record 220822'},
+// Samuel / Freund
+{l:'S',x:1809,d:'about 1809',t:'Nathan Pollak born in Nový Bydžov, son of Simon Pollak and Judith (Pick?). He becomes synagogue servant there.',k:'rec',s:'Nový Bydžov marriages 1841 (age 32), NA Prague inv. 1411'},
+{l:'S',x:1812,d:'about 1812',t:'Franziska Schick born in Nový Bydžov, daughter of Jakob Schick, pedlar, and Maria (Mirjam).',k:'rec',s:'Nový Bydžov marriages 1841 (age 29), inv. 1411'},
+{l:'S',x:1841.19,d:'11 Mar 1841',t:'Moritz Freund born at Nový Bydžov, Judengasse No. 22, son of Peter Freund, master glazier, and Sara Pollak. Grandson of the glazier Moses Freund.',k:'rec',s:'Nový Bydžov births, inv. 1406'},
+{l:'S',x:1841.66,d:'29 Aug 1841',t:'Nathan Pollak marries Franziska Schick at Nový Bydžov.',k:'rec',s:'Nový Bydžov marriages, inv. 1411, p. 5 no. 4'},
+{l:'S',x:1846.42,d:'4 Jun 1846',t:'Charlotte Pollak born at Nový Bydžov No. 15, daughter of Nathan and Franziska.',k:'rec',s:'Nový Bydžov births, inv. 1406'},
+{l:'S',x:1865.83,d:'1 Nov 1865',t:'Moritz Freund marries Charlotte Pollak. Both have Pollak mothers or fathers, so they may have been cousins (unproven). Their children: Otto 1866, Peter 1867, Siegfried 1869, Friedrich 1871, Karl 1872, Rosa 1874, Richard 1876, Marta 1879.',k:'rec',s:'Note in Otto\'s 1866 birth entry; Nový Bydžov births index, inv. 1407',c:'The marriage register itself was not found online.'},
+{l:'S',x:1867.93,d:'5 Dec 1867',t:'Heinrich Samuel born at Komotau (Chomutov), son of Simon and Flora Samuel.',k:'rec',s:'Nový Bydžov marriage record 1895, inv. 1412'},
+{l:'S',x:1874.87,d:'14 Nov 1874',t:'Rosa Freund born at Nový Bydžov No. 197, daughter of Moritz Freund, glazier, and Charlotte née Pollak.',k:'rec',s:'Nový Bydžov births, inv. 1407, entry 13',c:'Her 1940s police file says 15 Nov.'},
+{l:'S',x:1895.65,d:'about 27 Aug 1895',t:'Heinrich and Rosa marry in the Nový Bydžov synagogue.',k:'rec',s:'Nový Bydžov marriages, inv. 1412'},
+{l:'S',x:1903.57,d:'26 Jul 1903',t:'Gertrud (Trudy) born at Komotau, house C.123.',k:'rec',s:'Chomutov births, inv. 597, entry 117',c:'Her passport says 26 Aug 1903.'},
+{l:'S',x:1907.85,d:'7 Nov 1907',t:'Otto (Ota) Samuel, Trudy\'s brother, born at Komotau (Chomutov), son of Heinrich (Jindřich) Samuel and Rosa (Růžena) née Freund.',k:'rec',s:'Otto\'s Prague police file (NA Prague, Police Directorate 1931-40, S 451/22), images on holocaust.cz'},
+{l:'S',x:1938.95,d:'Dec 1938',t:'Otto, a merchant now living at Šimáčkova 2, Prague VII, applies for a passport to emigrate to South America or Palestine. It is issued on 5 Jan 1939.',k:'rec',s:'Otto\'s Prague police file, holocaust.cz documents 387780-387781'},
+{l:'S',x:1939.49,d:'27 Jun 1939',t:'Otto asks the Prague police for a good-conduct certificate "for emigration", stamped very urgent. In May he had sat a lorry driving test. He never got out.',k:'rec',s:'Otto\'s Prague police file, holocaust.cz documents 387782-387783'},
+{l:'S',x:1942.96,d:'22 Dec 1942',t:'Otto deported from Prague to Terezín with his mother, from the same flat at Rybná 12 (transport Ck, no. 839; Rosa no. 840).',k:'rec',s:'holocaust.cz, victim 120271'},
+{l:'S',x:1943.06,d:'23 Jan 1943',t:'Otto deported from Terezín to Auschwitz (transport Cr, no. 288) and murdered.',k:'rec',s:'holocaust.cz, victim 120271; Yad Vashem Terezín inmates list'},
+{l:'S',x:1926.56,d:'25 Jul 1926',t:'Trudy marries Ernst Lederer at Komotau.',k:'rec',s:'Chomutov marriages, inv. 599',j:'D'},
+{l:'S',x:1938.84,d:'4 Nov 1938',t:'Heinrich and Rosa move to Prague after the Sudetenland is annexed.',k:'rec',s:'Prague police file, holocaust.cz'},
+{l:'S',x:1939.6,d:'5 Aug 1939',t:'Heinrich Samuel dies in Prague, weeks before Trudy, Ernst and Eva leave.',k:'rec',s:'Prague police file, holocaust.cz'},
+{l:'S',x:1942.97,d:'22 Dec 1942',t:'Rosa deported from Prague to Terezín (transport Ck, no. 840), together with her son Otto.',k:'rec',s:'holocaust.cz, victim 120276'},
+{l:'S',x:1943.95,d:'15 Dec 1943',t:'Rosa deported from Terezín to Auschwitz, where she was murdered.',k:'rec',s:'holocaust.cz, victim 120276'}
+,
+{l:'S',x:1939.58,d:'1939',t:'Eve: her grandfather Heinrich "was absolutely heartbroken" at leaving his shop in Chomutov and kept wanting to go back; she thought it killed him.',k:'fam',s:V3},
+{l:'S',x:1939.62,d:'1939',t:'Eve: Trudy\'s brother Otto, about 30, "the most generous and beautiful guy", worked for the underground getting people out to Palestine on the illegal boats. He could have gone himself but would not leave his mother. He had severe diabetes and would not have lasted long in a camp without his diet.',k:'fam',s:V3,c:'Otto was 31 in 1939. His December 1938 passport application (South America or Palestine) fits his emigration work.'}
+];
+const KLAB={rec:'Recorded',fam:'Family story',lead:'Lead, unproven'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur='F',filt='all';
+const okHash=h=>({finkelstein:'F',lachberg:'L',lederer:'D','samuel-freund':'S'})[h];
+const hashOf={F:'finkelstein',L:'lachberg',D:'lederer',S:'samuel-freund'};
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=Object.keys(LINES).map(k=>`<button role="tab" id="tab-${k}" data-l="${k}" aria-selected="false"><i class="dot" style="background:var(--${k})"></i>${LINES[k]}</button>`).join('');
+const render=()=>{
+  for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.l===cur);
+  for(const b of document.querySelectorAll('#filt button'))b.setAttribute('aria-pressed',b.dataset.k===filt);
+  document.getElementById('intro').textContent=INTRO[cur];
+  const rows=E.filter(e=>e.l===cur).filter(e=>filt==='all'||(filt==='rec'?e.k==='rec':filt==='fam'?e.k!=='rec':!!e.c)).sort((a,b)=>a.x-b.x);
+  document.getElementById('list').innerHTML=rows.length?rows.map(e=>`<li style="--c:var(--${e.l})"><div><span class="yr">${Math.floor(e.x)}</span><span class="dt">${esc(e.d)}</span></div><div><p class="ev">${esc(e.t)}</p><div class="meta"><span class="tag ${e.k}">${KLAB[e.k]}</span><span>${esc(e.s)}</span>${e.j?`<span class="join">Joins the ${LINES[e.j]} line</span>`:''}</div>${e.c?`<div class="conf">${esc(e.c)}</div>`:''}</div></li>`).join(''):'<li><div></div><p class="ev">Nothing in this view for this line.</p></li>';
+};
+tabs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cur=b.dataset.l;try{history.replaceState(null,'','#'+hashOf[cur])}catch(_){location.hash=hashOf[cur]}render()});
+tabs.addEventListener('keydown',ev=>{if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;const ks=Object.keys(LINES);let i=ks.indexOf(cur)+(ev.key==='ArrowRight'?1:-1);cur=ks[(i+ks.length)%ks.length];render();document.getElementById('tab-'+cur).focus()});
+document.getElementById('filt').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;filt=b.dataset.k;render()});
+const fromHash=()=>{const k=okHash(location.hash.slice(1));if(k){cur=k;render()}};
+window.addEventListener('hashchange',fromHash);
+document.getElementById('cf').innerHTML=E.filter(e=>e.c).sort((a,b)=>a.l.localeCompare(b.l)||a.x-b.x).map(e=>`<li><b style="color:var(--${e.l})">${LINES[e.l]}, ${esc(e.d)}</b>${esc(e.c)}</li>`).join('');
+// overview chart
+const s=document.getElementById('ov');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<560;
+  const L0=narrow?14:150,R=narrow?14:24,T=narrow?30:24,B=34;
+  const x0=1800,x1=2020,X=v=>L0+(v-x0)/(x1-x0)*(W-L0-R);
+  const ks=['F','L','D','S'],lane=(H-T-B)/ks.length,Y=k=>T+lane*(ks.indexOf(k)+.5);
+  let o='';
+  for(let y=1800;y<=2020;y+=narrow?40:20){o+=`<line x1="${X(y)}" x2="${X(y)}" y1="${T-6}" y2="${H-B+4}" stroke="var(--rule)"/><text x="${X(y)}" y="${H-12}" text-anchor="middle">${y}</text>`}
+  // war bands
+  for(const [a,b] of [[1914.6,1918.9],[1939.7,1945.7]])o+=`<rect x="${X(a)}" y="${T-6}" width="${X(b)-X(a)}" height="${H-B-T+10}" fill="var(--soft)"/>`;
+  for(const k of ks){
+    const ev=E.filter(e=>e.l===k),a=Math.min(...ev.map(e=>e.x)),b=Math.max(...ev.map(e=>e.x)),y=Y(k);
+    o+=`<line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" stroke="var(--${k})" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+    o+=narrow?`<text class="ln" x="${X(a)}" y="${y-12}" style="fill:var(--${k})">${LINES[k]}</text>`:`<text class="ln" x="${L0-16}" y="${y+5}" text-anchor="end" style="fill:var(--${k})">${LINES[k]}</text>`;
+  }
+  // joins
+  const seen=new Set();
+  for(const e of E.filter(e=>e.j)){const key=[e.l,e.j].sort().join()+e.x;if(seen.has(key))continue;seen.add(key);
+    o+=`<line x1="${X(e.x)}" x2="${X(e.x)}" y1="${Y(e.l)}" y2="${Y(e.j)}" stroke="var(--J)" stroke-width="2" ${e.k==='rec'?'':'stroke-dasharray="4 3"'}/>`}
+  for(const e of E){const c=`var(--${e.l})`;o+=`<circle cx="${X(e.x)}" cy="${Y(e.l)}" r="${narrow?4:5}" fill="${e.k==='rec'?c:'var(--bg)'}" stroke="${c}" stroke-width="2"><title>${esc(e.d+': '+e.t)}</title></circle>`}
+  // annotations
+  if(!narrow){
+    const ann=[['L',1907.3,'Piano, 1907'],['L',1912.38,'To Perth, 1912'],['F',1913.99,'Seydlitz, 1913'],['D',1939.91,'Esquilino, 1939'],['F',1948.4,'Ralph & Eve, 1948']];
+    for(const [k,x,t] of ann){o+=`<text x="${X(x)+8}" y="${Y(k)-10}">${t}</text>`}
+    o+=`<text x="${X(1916.75)}" y="${T+4}" text-anchor="middle" font-size="12">WWI</text><text x="${X(1942.7)}" y="${T+4}" text-anchor="middle" font-size="12">WWII</text>`;
+  }
+  s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+fromHash();render();
+}
+</script>
+</body>
+</html>

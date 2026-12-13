@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jay&#39;s Freund line</title>
+<meta name="claude:search" content="A family descent chart tracing one line of a family from a Bohemian Jewish family licensed in 1760 down nine generations to the present day. Each generation is a row on a red line, with spouses, dates, places and the archive source for each fact. Below are photographs of the original Familiant book, 1789 marriage and 1793 birth register entries. Also called a pedigree, ancestry ladder or line of descent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, family history: calm, respectful, archival
+   IDEA a page from the Bohemian Jewish registers the facts came from: printed Fraktur heading, ruled columns, iron-gall ink, the red wax seal
+   PICTURE the line of descent itself: one thick seal-red line running through eight generations, 1789 at top to Jay at the bottom
+   COLOUR white paper, iron-gall brown-black ink, seal red for the direct line, faint register-ruling brown
+   TYPE UnifrakturMaguntia for the one heading word, Source Serif 4 for everything else
+   LAYOUT laptop: title band, then the ladder full width (generation | ancestor + spouse | spouse's family); phone: rows stack, line stays at left */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110e);--ink:light-dark(#241811,#eee4d8);--soft:light-dark(#6b5a4c,#b3a291);--rule:light-dark(#e3d6c6,#3a2f27);--seal:light-dark(#b0201a,#e0554a);--card:light-dark(#fbf7f2,#1e1813)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{border-bottom:3px double var(--rule)}
+.frak{font-family:"UnifrakturMaguntia",serif;font-size:clamp(26px,4vw,36px);color:var(--seal);margin:0 0 6px;font-weight:400}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700}
+.lede{max-width:66ch;margin:0;font-size:17px}
+.lede b{color:var(--seal)}
+.ladder{list-style:none;margin:0;padding:0;position:relative}
+.gen{display:grid;grid-template-columns:150px 28px minmax(0,1.25fr) minmax(0,1fr);gap:0 18px;position:relative}
+.when{padding:22px 0;text-align:right}
+.when .rel{font-weight:600;display:block;line-height:1.25}
+.when .yr{color:var(--soft);font-size:14px;white-space:nowrap}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:6px;background:var(--seal)}
+.gen:first-child .rail::before{top:34px}
+.gen:last-child .rail::before{bottom:calc(100% - 34px)}
+.rail::after{content:"";position:absolute;left:3px;top:24px;width:22px;height:22px;border-radius:50%;background:var(--seal);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.25)}
+.who{padding:16px 0;border-bottom:1px solid var(--rule)}
+.who h2{font-size:22px;line-height:1.2;margin:0 0 4px;font-weight:700}
+.who .m{color:var(--soft);font-size:15px;font-style:italic}
+.who h3{font-size:18px;margin:2px 0 4px;font-weight:600}
+.who p{margin:4px 0;font-size:15.5px}
+.src{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--rule);border-radius:3px;padding:1px 7px;margin:4px 6px 0 0}
+.side{padding:16px 0;border-bottom:1px solid var(--rule);font-size:15px;color:var(--soft)}
+.side b{color:var(--ink);font-weight:600}
+.side p{margin:4px 0}
+.you .who h2{font-size:30px;color:var(--seal)}
+.note{font-size:14px;color:var(--soft)}
+.recs{background:var(--card);border-top:3px double var(--rule)}
+.recs h2{font-size:clamp(26px,3.5vw,36px);line-height:1.1;margin:0 0 8px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+figure{margin:0}
+.wide{grid-column:1/-1}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#e9dfd0}
+figcaption{margin-top:10px;font-size:15px}
+figcaption b{display:block;font-size:17px}
+.read{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+.read th{text-align:left;font-weight:600;padding:5px 12px 5px 0;border-top:1px solid var(--rule);white-space:nowrap;vertical-align:top}
+.read td{padding:5px 0;border-top:1px solid var(--rule)}
+.foot{font-size:14px;color:var(--soft)}
+.foot p{max-width:80ch}
+@media(max-width:820px){.gen{grid-template-columns:100px 28px minmax(0,1fr)}.side{grid-column:3;border-top:0;padding-top:0}.who{border-bottom:0}}
+@media(max-width:600px){.gen{grid-template-columns:28px minmax(0,1fr);gap:0 12px}.when{grid-column:2;text-align:left;padding:18px 0 0}.rail{grid-column:1;grid-row:1/span 3}.who,.side{grid-column:2}.who{padding-top:2px}.figs{grid-template-columns:minmax(0,1fr)}.rail::after{top:20px}.gen:first-child .rail::before{top:30px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p style="margin:0 0 12px;font-size:15px"><a href="../home/" style="color:var(--seal)">Family history home</a></p>
+<p class="frak">Stammbaum</p>
+<h1>Jay's Freund line, from Bohemia in 1760 to today</h1>
+<p class="lede">Bernard Freund was licensed to marry in Nový Bydžov (Neubidschow), Bohemia, in 1760. His son Moses married Rebeka Spitz there in 1789. Bernard is Jay's <b>6× great-grandfather</b>. The red line follows the line of descent through Eve Lederer, Jay's grandmother. Every fact cites the register or file it came from.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<ol class="ladder" id="ladder"></ol>
+<p class="note">Ages in the 1789 marriage give birth years of about 1760 and 1765. Peter is listed as a son of Moses and Rebeka in the Familiant book, and his son Moritz's 1841 birth entry calls him "son of the late glazier Moses Freund and Rebekka" (her surname there is hard to read). "Familiant" means the holder of one of the limited Jewish family licences in Bohemia: from 1726 to 1848 only a fixed number of Jewish families could exist, so usually only the eldest son could marry and inherit the licence. Younger sons such as Peter needed a licence of their own. In 1793 the Freunds served the community and dealt in feathers. Joseph II's reforms of the 1780s opened crafts to Jews, and by 1841 Moses and Peter were described as glaziers (Glaser), fitting and selling window glass.</p>
+</div></main>
+
+<section class="band"><div class="wrap">
+<h2 style="font-size:clamp(26px,3.5vw,36px);line-height:1.1;margin:0 0 12px">Where they lived: the Jewish street of Nový Bydžov</h2>
+<div class="figs">
+<div><p>Jews lived in Nový Bydžov from at least 1514. In 1727 the authorities moved them into a separate quarter in the north-east of the town, on the site of a former Minorite monastery. A great fire on 6 July 1718 had already burned the whole quarter; it was rebuilt in timber log houses around a synagogue of brick and stone. By 1786 there were 37 Jewish houses, which matches the low house numbers in our records: Bernard at no. 16, Moses and Rebeka at 11 and 19, and the family home at no. 22 in the Judengasse, where Rebeka died in 1826 and Peter and Moritz later worked as glaziers.</p>
+<p>Joseph II's reforms of the 1780s let Jews take up crafts and, later, move out of the quarter, so wealthier families slowly left.</p></div>
+<div><p>The synagogue, first recorded in 1559, was renovated in 1838, in Peter's time. A fire on 15 July 1901 destroyed 22 houses of the old quarter and left about 60 families homeless. The synagogue was rebuilt in Art Nouveau style in 1902, and since 1947 it has been a Protestant prayer house. Little else survives: the site of the old street is now a park with large old trees.</p>
+<p>Bernard (d. 1821), Rebeka (d. 1826) and Moses (d. 1834) were buried in the old Jewish cemetery. Moses's stone still stands in row 1b. The cemetery was founded in 1520 outside the southern town walls, enlarged in 1735 and used until 1885. It is the third-oldest Jewish cemetery in Bohemia, with 1,586 graves; the oldest legible stone dates from 1582. Borrow the key from the town museum (Tuesday to Saturday).</p></div>
+</div>
+<p class="note">Sources: Kudy z nudy (Czech tourism) and the Hradec Králové region heritage pages, Encyclopaedia Judaica via Jewish Virtual Library, JewishGen Cemetery Project, T. Vomáčková, "Židovská kultura v Kolíně", University of Hradec Králové bachelor thesis, 2018, L. Ondráčková, "Starý židovský hřbitov v Novém Bydžově (nápisy na náhrobcích)", Charles University bachelor thesis, 2011. Dates for the last great fire differ: 1901 in Czech sources, 1903 in the Encyclopaedia Judaica.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 style="font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px">What it probably felt like: a comparison with Kolín</h2>
+<p class="lede" style="max-width:80ch">Nový Bydžov's quarter has gone, but Kolín, about 60 km west, kept its Jewish streets almost intact. A 2018 study of Kolín (T. Vomáčková, University of Hradec Králové) describes the kind of place Bernard, Moses and Peter knew:</p>
+<div class="figs">
+<div><p><b>A closed world.</b> The quarter was shut at night with gates or chains, and until Joseph II's reforms in the 1780s it ran its own affairs and lived its own life. It held 42 houses for 57 families in 1744, so most houses were shared.</p>
+<p><b>Houses that kept dividing.</b> As families grew, houses were split, joined and built on, creating a maze of little corridors, built-in staircases, extensions and linked cellars. Upper floors jutted out over the street on stone brackets. Sanitation was poor until the mid-1800s.</p></div>
+<div><p><b>The synagogue in a courtyard.</b> It stood hidden behind the houses, reached through a passage, with the rabbi's house, the ritual bath (mikveh) and the school close by. From 1782 a new Jewish school taught children in German.</p>
+<p><b>Making a living.</b> Trade and dealing, money-lending, some crafts, peddling in the villages and running inns. The Freunds' feather dealing and glazing fit this pattern.</p></div>
+</div>
+<p class="note">Kolín's quarter was a walled medieval one with many stone houses. Nový Bydžov's was poorer and rebuilt in timber after its 1718 fire, so picture the same crowding and the same courtyard life in wooden houses.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 style="font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 10px">A working day: feathers and glass</h2>
+<p class="lede" style="max-width:80ch">The records give the trades; the scenes below are the general picture of those trades in Bohemian market towns of the time, not details from the family's papers.</p>
+<div class="figs">
+<div><p><b>Moses the feather dealer, 1790s.</b> Almost every Bohemian farmhouse kept geese, and featherbeds were among a household's most valued things, often part of a bride's dowry. In autumn, around St Martin's Day (11 November), the geese were killed, and through the winter the village women gathered in the evenings to strip the soft down from the quills (the Czech custom of <i>draní peří</i>), singing and telling stories.</p>
+<p>A dealer like Moses went round the villages with a sack or a small cart, buying down and feathers from farm wives for cash or small goods such as thread, needles and salt. Back in the Jewish street the feathers were sorted by quality, aired and dried against moth and mould, and packed into sacks to sell on to bigger merchants. The census calls him a <i>Haus-Federhändler</i>, which may mean he dealt from his house. A dealer's week usually ran from Sunday to Thursday on the roads, home before sunset on Friday for the Sabbath.</p></div>
+<div><p><b>Peter the master glazier, 1830s–40s.</b> Before Joseph II's reforms Jews were kept out of the Christian craft guilds; afterwards a Jew could train and become a master, as Peter did. His workshop at house 22 would have held crates of window glass from the Bohemian glassworks packed in straw, a diamond for cutting panes, a straight-edge, small nails or glazing points, and a tub of putty made from chalk and linseed oil.</p>
+<p>Much of the work was mending: panes cracked by frost, broken by hail and storms, or by children, re-puttied each spring. Glaziers often walked out to farms and manor houses with panes on a wooden frame on their backs, cut the glass to size on the spot and fitted it into the wooden window frames. They also made and repaired mirrors, picture frames and lanterns. Customers were Christian and Jewish alike, and the shop closed for the Sabbath and the festivals. Moritz grew up in this workshop and kept it going into the 1870s.</p></div>
+</div>
+</div></section>
+<section class="band recs"><div class="wrap">
+<h2>The original register entries</h2>
+<p class="lede">The handwriting is old German script (Kurrent) in printed columns, so a plain reading sits under each page. The Familiant book is from the Czech National Archives, Bohemian Governor's Office fond. The register pages are from the Czech National Archives' Jewish registers (fond HBMa), Nový Bydžov volumes, viewed free online in VadeMeCum.</p>
+<div class="figs">
+<figure class="wide"><img src="img/fam1760.jpg" alt="Printed Familiant book page with handwritten entries for the Freund family licence number 2347" loading="lazy">
+<figcaption><b>Familiant book, licence no. 2347</b>Bohemian Governor's Office, Books of Jewish Familiants, inv. 33 (HBF IV/VI), scan 3. Found through JewishGen's Czech Familianten index.
+<table class="read"><tr><th>Holder 1</th><td>Bernard Freund. Parents not stated. Licensed to marry 1760. Died 2 December 1821.</td></tr><tr><th>Holder 2</th><td>"und 1ter Sohn": Moses Freund, born 1760, first son. Parents Bernard Freund and a mother not named. Wife Rebeka, surname not stated. Licensed 1791. Died 15 November 1834.</td></tr><tr><th>His sons</th><td>Emanuel, Salomon, Peter, Bernard</td></tr><tr><th>Holder 3</th><td>Emanuel Freund, son of Moses and Rebeka, wife Sara Steiner (her name in the death register; the Familiant book seems to read Maria). He died on 29 August 1834, before his father.</td></tr></table></figcaption></figure>
+<figure><img src="img/m1789_hl.jpg" alt="Handwritten 1789 marriage register page with columns for groom, age, bride, age and witnesses" loading="lazy">
+<figcaption><b>Marriage, 1789</b>Our family's entry is boxed in red. Marriages 1788–1835, inv. 1409, scan 4.
+<table class="read"><tr><th>Day</th><td>15th (May or June 1789)</td></tr><tr><th>House no.</th><td>19</td></tr><tr><th>Groom</th><td>Moses Freund, age 29, never married</td></tr><tr><th>Bride</th><td>Rebeka Spitz, age 24, never married (the capital S in this script looks like a G)</td></tr><tr><th>Witnesses</th><td>two names, too faded to read</td></tr></table></figcaption></figure>
+<figure><img src="img/b1793_hl.jpg" alt="Handwritten 1793 birth register page with columns for date, house, name, father, mother and godparents" loading="lazy">
+<figcaption><b>Birth of a son, 1793</b>Our family's entry is boxed in red. Emanuel was probably Peter's brother. Births 1788–1798, inv. 1403, scan 10.
+<table class="read"><tr><th>Day</th><td>24 March 1793</td></tr><tr><th>House no.</th><td>11</td></tr><tr><th>Child</th><td>Emanuel Freund, boy, born in wedlock</td></tr><tr><th>Father</th><td>Moyses (Moses)</td></tr><tr><th>Mother</th><td>Rebeka</td></tr><tr><th>Godfather</th><td>Tobias Lewit, rabbi</td></tr></table></figcaption></figure>
+</div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+<p>Sources: Czech National Archives, Books of Jewish Familiants and Jewish registers (HBMa, NAD 167) for Nový Bydžov, Chomutov and Rumburk. National Archives of Australia (passports PP9/4, Esquilino arrival list A12508), holocaust.cz police file for Rosa Samuel, Trove newspapers, JewishGen index of the 1793 Bohemian Jewish census (Bydžov region, Nový Bydžov family 38). Handwriting readings marked "?" are uncertain. Compiled December 2026.</p>
+</div></footer>
+
+<script>
+{
+const G=[
+ {rel:"6× great-grandparents",yr:"licensed to marry 1760",a:"Bernard Freund",ad:"born about 1739 · synagogue beadle (Schuldiener) of Nový Bydžov · died 2 December 1821 at house 16, aged 82",s:"a wife not named in the Familiant book",sd:"Moses's mother is unknown. Barbara Freund, who died at house 16 in 1796 aged 48, was probably a later wife",p:["The first holder of the family's Familiant licence, no. 2347, with permission to marry in 1760.","In the 1793 census his household held daughters Polexina, Franziska and Sara, his son Moses, and Moses's wife Rebeka."],src:["Familiant book inv. 33, scan 3","1793 Jewish census, p. 261","Deaths inv. 1413"],side:"<p><b>His Hebrew name</b> was Ber (Dov Ber), from his son's gravestone, which calls him \"ha-rav rabi Ber\".</p><p><b>His parents</b> are not given: the Familiant book writes \"unangezeigt\" (not stated).</p><p><b>The 1793 census</b> lists a Ludmilla at the head of his household. She may be Barbara under her other name, but that is unproven.</p><p><b>As Schuldiener</b> (from \"Schul\", synagogue) he opened the synagogue, called men to prayer and carried messages for the rabbi and elders.</p>"},
+ {rel:"5× great-grandparents",yr:"married 1789",a:"Moses Freund",ad:"born 1760 · feather dealer in 1793, later a glazier · died 15 November 1834",s:"Rebeka Spitz",sd:"born about 1765 · died 4 August 1826 at house 22, aged 56",p:["Married 15 May or June 1789 at house 19, Nový Bydžov (he 29, she 24). Licensed to marry in 1791 as Bernard's first son, taking over the Familiant licence.","Sons: Emanuel (born 24 March 1793), Salomon, Peter and Bernard.","His gravestone survives in the old Jewish cemetery (row 1b, grave 7): a tall pointed stela dated 14 Cheshvan 5595, Sunday 16 November 1834. It names him \"Moshe, son of the honoured Rabbi Ber Freund\", a member of the burial society (Chevra Kadisha), who \"left his sons and his whole world with a good name\", old and full of days. The first and last three lines spell MOSHE."],src:["Marriages inv. 1409, scan 4","Births inv. 1403, scan 10","Familiant book inv. 33, scan 3","Ondráčková 2011, stone 1b 07"],side:"<p><b>Rebeka's surname</b> is left blank in the Familiant book. The 1789 marriage and her daughter Katharina's 1798 birth give it as Spitz.</p><p><b>Moses's sisters:</b> Polexina married Samuel Pollak in 1799, and Franziska married Moses Wolf Schick in April 1801 from Bernard's house 16.</p>"},
+ {rel:"4× great-grandparents",yr:"married 1829",a:"Peter Freund",ad:"master glazier and Familiant · house 22, Judengasse, Nový Bydžov",s:"Sara(?) Pollak",sd:"born about 1807, Nový Bydžov",p:["Born about 1800. Married Sara Pollak on 12 July 1829 in Nový Bydžov (he 29, she 22). Listed as a son of Moses and Rebeka in the Familiant book.","Peter was godfather to his grandson Otto in 1866."],src:["Marriages inv. 1409","Births inv. 1406, p. 14 no. 6","Familiant book inv. 33, scan 3"],side:"<p><b>Sara's parents:</b> Josef Pollak, merchant, house 5, and Rosalie née Schön(?)mann, house 21.</p>"},
+ {rel:"3× great-grandparents",yr:"married 1865",a:"Moritz Freund",ad:"born 11 March 1841, Nový Bydžov · glazier",s:"Charlotte Pollak",sd:"born 4 June 1846, Nový Bydžov",p:["Married 1 November 1865. Eight children: Otto, Peter, Siegfried, Friedrich(e), Karl, Rosa, Richard and Marta."],src:["Births inv. 1406, p. 74 no. 17","Births inv. 1407"],side:"<p><b>Charlotte's parents:</b> Nathan Pollak, synagogue servant (b. about 1809), and Franziska Schick (b. about 1812), married 29 Aug 1841.</p><p><b>Her grandparents:</b> Simon Pollak and Judith Pick(?); Jakob Schick, pedlar, and Maria née Lanzak(?).</p>"},
+ {rel:"2× great-grandparents",yr:"married 1895",a:"Rosa Freund",ad:"born 14 November 1874, Nový Bydžov",s:"Heinrich Samuel",sd:"born 5 December 1867, Chomutov (Komotau) · merchant",p:["Married about 27 August 1895, synagogue of Nový Bydžov. Lived in Chomutov.","Heinrich died in Prague on 5 August 1939. Rosa was deported to Terezín on 22 December 1942 and to Auschwitz on 15 December 1943, where she was murdered."],src:["Births inv. 1407, scan 117","Marriages inv. 1412, scan 64","holocaust.cz"],side:"<p><b>Heinrich's parents:</b> Simon and Flora Samuel of Chomutov.</p>"},
+ {rel:"Great-grandparents",yr:"married 1926",a:"Gertrud (Trudy) Samuel",ad:"born 26 July 1903, Chomutov",s:"Ernst (Ernie) Lederer",sd:"born 20 May 1901, Varnsdorf · tailor · died 18 October 1959, Perth",p:["Married 25 July 1926, Chomutov. Left Prague in August 1939, sailed from Genoa on the Esquilino and reached Fremantle on 30 November 1939."],src:["Births inv. 597, scan 32","Marriages inv. 599, scan 37","NAA PP9/4, A12508"],side:"<p><b>Ernst's parents:</b> Wilhelm Lederer, merchant, and Pauline Klein. Wilhelm and Pauline had eight sons and two daughters, among them Fritz, Otto, Hans and Emil.</p><p><b>His grandparents:</b> Juda Lederer and Franziska Bleier of Kuzová; Moses Klein and Franziska Winternitz of Jičín.</p>"},
+ {rel:"Grandparents",yr:"married 1948",a:"Eve (Eva Charlotte) Lederer",ad:"born 18 February 1927, Varnsdorf",s:"Ralph Finkelstein",sd:"born 2 June 1920, Perth · died 8 August 1999",p:["Engaged December 1947. Married 26 May 1948 at the Perth synagogue."],src:["NAA PP9/4 passport","West Australian 24 Dec 1947","Mirror 29 May 1948"],side:"<p><b>Ralph's parents:</b> William George (Bill) Finkelstein, born in Kastina, Palestine, and Jean Lachberg.</p>"},
+ {rel:"Father",yr:"",a:"Paul Henry Finkelstein",ad:"",p:["Younger son of Ralph and Eve. His brother is Peter William, born October 1950."],src:[],side:""},
+ {rel:"Jay",yr:"today",a:"Jay Stein",ad:"",p:[],src:[],side:"",you:1}
+];
+const e=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("ladder").innerHTML=G.map(g=>`<li class="gen${g.you?" you":""}">
+<div class="when"><span class="rel">${e(g.rel)}</span><span class="yr">${e(g.yr)}</span></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="who"><h2>${e(g.a)}</h2>${g.ad?`<div class="m">${e(g.ad)}</div>`:""}
+${g.s?`<h3>married ${e(g.s)}</h3><div class="m">${e(g.sd)}</div>`:""}
+${g.p.map(x=>`<p>${e(x)}</p>`).join("")}
+${g.src.map(x=>`<span class="src">${e(x)}</span>`).join("")}</div>
+${g.side?`<div class="side">${g.side}</div>`:"<div class='side' style='border:0'></div>"}
+</li>`).join("");
+}
+</script>
+</body>
+</html>

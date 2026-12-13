@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shackleton and Kwolyin, 1907–1937</title>
+<meta name="claude:search" content="A photo album of a Western Australian wheatbelt district in the pioneer years, from bush camps and horse-drawn harvesters to the township, school and hall. Each photograph sits on a dark album page with a caption, a date, what it shows about the family's life there and a link to the library record, alongside newspaper quotes from the same years.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet family keepsake, exact about what is known and what is a guess.
+   IDEA: the black-paged photo album from a wheatbelt farmhouse, prints held by paper corners.
+   PICTURE: a big opening print of the 1907 bush camp, then prints laid in chapters by year.
+   COLOUR and TYPE: album board green, sepia prints, wheat gold for dates, red corners; Old Standard TT and Source Sans 3 (same family as the clippings scrapbook).
+   LAYOUT: hero print with title, chapter strip, chapters of prints in a two-column grid with newspaper quotes between. */
+:root{color-scheme:light dark;
+--board:light-dark(#21372f,#0f1c17);--board2:light-dark(#2a4439,#16261f);
+--paper:light-dark(#f6f2e7,#e9e3d3);--ink:#1d1d1b;--muted:#5d5a52;
+--chalk:light-dark(#eef0e6,#dfe5dc);--chalk2:light-dark(#b9c8bf,#9fb1a6);
+--red:#c8412d;--wheat:#e0b85a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--board);color:var(--chalk);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(circle at 15% 0%,var(--board2),transparent 60%)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font:700 clamp(32px,5vw,52px)/1.05 "Old Standard TT",Georgia,serif;margin:0 0 14px;text-wrap:balance}
+.lede{color:var(--chalk2);font-size:17px;max-width:62ch;margin:0 0 12px}
+.lede b{color:var(--chalk)}
+.print{background:var(--paper);padding:12px 12px 10px;position:relative;box-shadow:0 12px 28px #0007;border-radius:2px}
+.print::before,.print::after{content:"";position:absolute;width:24px;height:24px;background:#0f0f0f;opacity:.85}
+.print::before{top:-4px;left:-4px;clip-path:polygon(0 0,100% 0,0 100%)}
+.print::after{bottom:-4px;right:-4px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.print img{display:block;width:100%;height:auto;filter:sepia(.18) contrast(1.02)}
+.print figcaption{color:var(--ink);font-size:14px;padding:8px 2px 0}
+.hero .print{transform:rotate(.6deg)}
+.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--board) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid #ffffff1a}
+.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
+.toc a{flex:none;color:var(--chalk);text-decoration:none;border:1px solid var(--chalk2);border-radius:22px;padding:0 16px;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px}
+.toc a:focus-visible,.src a:focus-visible{outline:2px solid var(--wheat);outline-offset:2px}
+section{scroll-margin-top:70px}
+.ch{margin:52px 0 20px;max-width:75ch}
+.ch .yr{color:var(--wheat);font:700 15px "Source Sans 3";letter-spacing:.02em}
+.ch h2{font:700 clamp(26px,3.2vw,34px)/1.1 "Old Standard TT",Georgia,serif;margin:4px 0 8px;text-wrap:balance}
+.ch p{margin:0;color:var(--chalk2);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px;align-items:start}
+.card .print:nth-child(odd){transform:rotate(-.35deg)}
+.card h3{font:700 21px/1.2 "Old Standard TT",Georgia,serif;margin:16px 0 4px;color:var(--chalk)}
+.card .when{color:var(--wheat);font-weight:600;font-size:15px}
+.card p{margin:6px 0;font-size:16px}
+.card .fam{border-left:3px solid var(--red);padding-left:12px;color:var(--chalk)}
+.src{font-size:14px;color:var(--chalk2);display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.src a{color:var(--wheat);font-weight:600}
+.quote{grid-column:1/-1;background:var(--paper);color:var(--ink);padding:22px 26px;border-radius:2px;box-shadow:0 8px 20px #0005;max-width:900px}
+.quote blockquote{margin:0;font:400 19px/1.5 "Old Standard TT",Georgia,serif}
+.quote .who{font-size:14px;color:var(--muted);margin-top:8px}
+.quote .who a{color:#8d2a1b;font-weight:600}
+.tl{list-style:none;padding:0;margin:0;grid-column:1/-1;display:grid;gap:10px;max-width:900px}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;background:#ffffff0d;border-radius:4px;padding:12px 16px}
+.tl b{color:var(--wheat)}
+.tl a{color:var(--wheat)}
+.foot{color:var(--chalk2);max-width:75ch;font-size:15px;margin-top:56px}
+.foot h2{font:700 24px "Old Standard TT",serif;color:var(--chalk)}
+.foot a{color:var(--chalk)}
+.foot li{margin:6px 0}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .print{order:-1}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.print{padding:8px}.card .print,.hero .print{transform:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hero">
+<div>
+<p style="margin:0 0 12px;font-size:15px"><a href="../home/" style="color:var(--wheat)">Family history home</a></p>
+<h1>Shackleton and Kwolyin, 1907–1937</h1>
+<p class="lede">What the Finkelsteins' corner of the wheatbelt looked like: bush camps, horse teams, the first motor cars, the township, the school and the hall they raised money for. <b>No photograph of the family's own farms has turned up online yet</b>, so these are their neighbours, their district and their children's school, from the State Library of Western Australia.</p>
+<p class="lede">Each print says what it shows, how it ties to the family, and links to the library record, where you can open a larger copy for free.</p>
+</div>
+<figure class="print"><img src="img/1907-kwolyin-denby-camp.jpg" alt="A tent and slab hut in a cleared paddock with bush behind, people and a horse team standing near the camp" width="750" height="536"><figcaption>Camp and selection of J. Denby, Kwolyin, 1907. Photo H. S. Ranford.</figcaption></figure>
+</div></header>
+<nav class="toc" aria-label="Chapters"><div class="wrap">
+<a href="#scrub">Into the scrub</a><a href="#district">The district in 1915</a><a href="#hall">The hall</a><a href="#school">School</a><a href="#town">The township</a><a href="#more">Still to find</a>
+</div></nav>
+<main class="band" style="padding-top:8px"><div class="wrap" id="album"></div>
+<section class="foot">
+<h2>About the photographs</h2>
+<p>All prints are from the State Library of Western Australia, which lets you view and save them free for personal use; publishing or displaying them publicly needs the library's permission. The copies here are small screen captures; the library record has the full image. Newspaper quotes are from Trove (National Library of Australia), free in full.</p>
+<p>Compiled 10 December 2026.</p>
+</section>
+</main>
+<script>
+{
+const SL='https://purl.slwa.wa.gov.au/slwa_';
+const T='https://trove.nla.gov.au/newspaper/article/';
+const A=[
+{id:'scrub',yr:'1907–1914',h:'Into the scrub',p:'Harry, Ben and Sam took up virgin land at Shackleton from about 1910. George and his parents followed from Palestine at the end of 1913 and took up the "worthless" light land south of Kwolyin.',items:[
+{q:'Messrs. Finkelstein, of Cokine Spring, drove horses seven miles to water night and morning — total, 28 miles.',src:'Sunday Times, 21 January 1912',link:T+'57725491'},
+{img:'1907-kwolyin-denby-camp.jpg',w:750,h:536,t:'A settler\'s camp at Kwolyin',when:'1907',alt:'A tent and slab hut in a paddock with bush behind',d:'A tent, a slab-and-iron hut, a horse and cart and the first cleared paddock, with the mallee and salmon gum still standing behind. This is what a new block looked like in the years before the brothers arrived.',fam:'The reporter who visited Harry and Ben in January 1912 spent a week in "bachelors\' camps" like this before reaching Ben and Clara\'s homestead.',rec:'b3469165',cap:'Camp and selection of J. Denby, Kwolyin. H. S. Ranford, glass negative 040094PD'},
+{q:'The brothers Finkelstein — Harry and Ben — have some very fine country, and are rapidly clearing and knocking it into shape. One feature that strikes one on first sighting the house is the very bright bit of garden in front of it.',src:'Northam Courier, 26 January 1912',link:T+'155841695'}
+]},
+{id:'district',yr:'1915',h:'The district in 1915',p:'In 1915 the Western Mail sent photographer E. L. Mitchell through the Bruce Rock district, the same summer the Eastern Recorder found Harry, Ben and Sam with 450 acres of crop each at Shackleton Siding. Bruce Rock was the brothers\' road board town.',items:[
+{img:'1915-bruce-rock-harvester.jpg',w:800,h:490,t:'Harvesting with a horse team',when:'1915',alt:'A man on a horse-drawn reaper-binder cutting wheat, sheaves lying in the stubble',d:'A three-horse binder cutting a crop into sheaves on H. Butler and Sons\' farm near Bruce Rock.',fam:'This is how the brothers\' crops were cut in their first years. "Looking a picture", the paper said of Harry\'s 450 acres in July 1915.',rec:'b2091095',cap:'Harvester at work on Messrs H. Butler and Sons farm, Bruce Rock'},
+{img:'1915-bruce-rock-caterpillar-tractor.jpg',w:800,h:588,t:'The first tractors',when:'1915',alt:'A caterpillar tractor hauling wagons stacked with bags along a bush track',d:'W. N. Hedges\' caterpillar tractor hauling 16 tons of bagged wheat through the bush to the railway.',fam:'George later went over from horses to four tractors, one turning 26 furrows round the clock in 1930. Their fuel bill to Shell helped bankrupt him in 1931.',rec:'b2946416',cap:'Mr W. N. Hedges\' caterpillar tractor drawing a load of 16 tons, near Bruce Rock'},
+{img:'1915-bruce-rock-clarke-homestead.jpg',w:800,h:588,t:'A homestead garden',when:'1915',alt:'A long iron-roofed farmhouse behind a big vegetable and flower garden, four people at the door',d:'James Clarke, his wife Mary and their daughters at Bungulluping, 10 miles from Bruce Rock. The Clarkes came out in 1910, the same year as the Finkelstein brothers.',fam:'A good picture of what Ben and Clara\'s place may have looked like: the 1912 reporter singled out the "very bright bit of garden" in front of their house.',rec:'b2514855',cap:'James Clarke with his wife and daughters at his homestead Bungulluping'},
+{img:'1915-bruce-rock-motor-car.jpg',w:800,h:596,t:'Motor cars arrive',when:'1915',alt:'Three men in suits and bowler hats with guns beside an early open motor car in scrubland',d:'A hunting party with their car in the scrub near Bruce Rock.',fam:'Harry bought a Hudson Super Six speedster in 1923, and Clara bought a car in 1927. When Harry left in 1929 the road board recalled he had joined it "before motor cars had been introduced to the district".',rec:'b2946416',cap:'Hunting party near Bruce Rock, 1915'},
+{img:'1915-bruce-rock-town.jpg',w:800,h:588,t:'Bruce Rock township',when:'1915',alt:'A wide dirt street with a two-storey verandahed hotel on the right and a row of small iron buildings',d:'The two-storey State Hotel and a thin line of iron shops across bare ground: the whole of Bruce Rock in 1915.',fam:'Harry sat on the Bruce Rock Road Board for the Shackleton ward from 1919 to 1929.',rec:'b2946416',cap:'Bruce Rock, 1915'}
+]},
+{id:'hall',yr:'1913–1920',h:'The hall',p:'Shackleton had no public building, so from 1913 the settlers held monthly concerts, dances and plays in their own homes to pay for a hall. Three of those evenings were at Finkelstein houses. No photograph of the first halls has been found online.',items:[
+{tl:[
+['Sep 1913','The third monthly concert for "the proposed hall", at Soutar\'s homestead. Harry chaired it and sang "The Quest of the Oof Bird" with Bobby Thompson; their guessing game made 23s for the fund. A Miss Cass of Perth played the overture and a Miss Finkelstein sang.','256464884'],
+['20 Sep 1913','Hall-fund picnic at Kukin Spring. Harry, Ben and Sam were on the committee. Harry made a Farmers and Settlers\' banner to fly over the ground, Ben brought fowls for the children to catch, and young W., J. and E. Finkelstein won places in the boys\' races. Miss Ethel Finkelstein won the single ladies\' race and Mrs S. Finkelstein came second in the married ladies\'.','256465236'],
+['Jul 1914','Concert at Sam and his wife\'s house: the new Dramatic Club\'s first play, with a stage and curtains Sam had rigged up. Dancing "till the wee sma\' hours".','189895285'],
+['Aug 1914','Concert at Ben\'s house with 70 to 80 adults: "Shackleton now able to hold a dance with a crowd approaching the century compares in a very startling manner with Shackleton of four years ago."','189896599'],
+['1 May 1920','The Agricultural Hall opened by the local MP, on land given by Dr Jermyn: 69 by 25 feet, 100 at dinner and 220 at the dance. The MP stayed with Harry and Rose.','211385688']]},
+{img:'2017-shackleton-memorial-hall.jpg',w:800,h:534,t:'The hall today',when:'Built 1955, photographed 2017',alt:'A red-brick hall with a stepped parapet front and a long iron roof',d:'The Shackleton Memorial Hall on Jermyn Street, with the WW1 and WW2 honour boards in its foyer.',fam:'This is not the building the family helped pay for. The State heritage record says the settlers put up a corrugated-iron hall in 1913, a new hall followed in 1920, and the road board built this brick one in 1955.',rec:'b5280703',cap:'Shackleton Memorial Hall, 20 November 2017. Philip Gostelow',extra:['inHerit record 08841','https://inherit.dplh.wa.gov.au/Public/Inventory/Details/a4985777-1377-4a96-a832-2bc3de1fcdca']}
+]},
+{id:'school',yr:'1913–1937',h:'School',p:'Ben and Clara\'s children walked or rode 4 or 5 miles to the East Kwolyin school. The Shackleton school opened in the hall in 1923.',items:[
+{img:'1913-kwolyin-east-school.jpg',w:798,h:593,t:'Kwolyin East State School',when:'catalogued as 1913',alt:'About twenty children in hats and their young teacher posed in front of a weatherboard school and water tank',d:'The pupils with their teacher, Miss Margaret Thompson. The children are not named.',fam:'Ben\'s children were at this school by 1916, so some of them may be in this group. The hats and dresses look more like the early 1920s than 1913, so the date may be off.',rec:'b3110777',cap:'Kwolyin East State School, teacher Miss Margaret Thompson (BA2279/9)'},
+{img:'1930-shackleton-state-school.jpg',w:800,h:598,t:'Shackleton State School',when:'about 1930',alt:'A crowd of children and adults in sun hats in front of a small weatherboard school',d:'A one-teacher school, with what looks like a parents\' day or Arbor Day gathering in the garden.',fam:'Grandchildren of the first brothers would have been pupils here in the 1920s and 1930s.',rec:'b3110777',cap:'Shackleton State School, a one teacher school (BA2279/2)'},
+{img:'1937-shackleton-school-pupils.jpg',w:800,h:598,t:'Pupils of Shackleton State School',when:'1937',alt:'About 25 school children in four rows in front of a weatherboard wall',d:'Joyce and Ray Finklestein are named on the back. Going by the order of names, Joyce is probably the girl at the right end of the standing row, and Ray the boy at the left end of the kneeling row.',fam:'They must be a third generation still at Shackleton in 1937, probably grandchildren of Ben and Clara through their son William or Joseph, who carried on Silver Grass Farm. That is a guess still to check.',rec:'b3110777',cap:'Pupils of Shackleton State School 1937 (BA2279/8)'},
+{img:'1937-shackleton-school-names.jpg',w:800,h:598,t:'The back of the photo',when:'1937',alt:'Handwritten list of pupils by row, including Joyce Finklestein and Ray Finklestein',d:'The names written on the back, row by row: Joyce Finklestein ends the second row, Ray Finklestein starts the third.',fam:'Spelled "Finklestein", as the local papers often did.',rec:'b3110777',cap:'Pupils of Shackleton State School 1937, reverse'},
+{q:'The first country boy to secure a Coombe Scholarship.',src:'Sunday Times, 5 February 1933, page 1, with his photograph. Benjamin Finkelstein, then of 6 Field Street, Mt Lawley, became dux of Christian Brothers\' College in 1934. Not Ben and Clara\'s son, whose sons were William and Joseph; which branch he belongs to is still to find.',link:T+'58673772'}
+]},
+{id:'town',yr:'about 1930',h:'The township',p:'Shackleton around the time Harry sold up and George went bankrupt. The store and post office were rebuilt about 1930 after the old ones burned down.',items:[
+{img:'1930-shackleton-post-office-store.jpg',w:800,h:598,t:'Jermyn Street',when:'about 1930',alt:'J. H. Plant post office and general store and F. E. Dawkins draper and newsagent across a wide dirt street',d:'J. H. Plant\'s post office and general store and F. E. Dawkins\' drapery and newsagency, with a kerosene bulk depot sign on the right.',fam:'Jermyn Street is named after Dr Jermyn, who gave the land for the hall. The family shopped and collected their mail here.',rec:'b3110777',cap:'Shackleton Post Office, general store, and draper and newsagent (BA2279/4)'},
+{img:'1930-shackleton-store-interior.jpg',w:800,h:596,t:'Inside the general store',when:'about 1930',alt:'Store shelves of tins and bottles, a stack of car tyres and a glass display case',d:'Tins, bottles, a glass counter case and a stack of motor tyres: everything a farm needed came through this one shop.',fam:'',rec:'b3110777',cap:'Interior of Shackleton post office and general store (BA2279/5)'},
+{img:'1930-shackleton-ladies-cricket.jpg',w:800,h:598,t:'Shackleton ladies\' cricket team',when:'about 1930',alt:'Ten women in white shirts and trousers posed in two rows in front of a brush fence',d:'Sport was the other half of district life: soccer, tennis, cricket and the Country Week carnivals in Perth.',fam:'Harry was a keen tennis player, and Shackleton sent soccer teams to Country Week in Perth in 1924, 1925 and 1926 (photos in the Western Mail).',rec:'b3110777',cap:'Shackleton ladies cricket team (BA2279/7)'}
+,
+{img:'2011-erikin-former-store.jpg',w:793,h:578,t:'Erikin',when:'photographed 2011',alt:'An old iron-roofed store with a verandah among trees, tyres stacked outside',d:'The former Erikin store and post office. Erikin was the next railway siding west of Shackleton on the Quairading to Bruce Rock line, opened in 1913, about 25 km west of Bruce Rock. It was named after Eric Harvey, the first settler child born there ("Eric" plus "inn", a camping place). The papers always spoke of "the Shackleton and Erikin districts" together.',fam:'The Finkelstein brothers\' farms were listed under "Shackleton and Erikin" in 1914, the family carted wheat to the Erikin bin, and Ben\'s son William sat on the road board in the 1930s and 40s when Erikin roads were a regular item. That is likely why Ralph spoke of Erikin.',rec:'b3110776',cap:'Former Erikin store and post office, and Shackleton main street. Ivor Davies, 2011'}
+]}];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const card=i=>{
+ if(i.q)return`<div class="quote"><blockquote>“${esc(i.q)}”</blockquote><p class="who">${esc(i.src)} · <a href="${i.link}" target="_blank" rel="noopener">Read on Trove</a></p></div>`;
+ if(i.tl)return`<ol class="tl">${i.tl.map(([d,t,id])=>`<li><b>${esc(d)}</b><span>${esc(t)} <a href="${T+id}" target="_blank" rel="noopener">Trove ${id}</a></span></li>`).join('')}</ol>`;
+ return`<article class="card"><figure class="print"><img src="img/${i.img}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy"></figure><h3>${esc(i.t)}</h3><div class="when">${esc(i.when)}</div><p>${esc(i.d)}</p>${i.fam?`<p class="fam">${esc(i.fam)}</p>`:''}<div class="src"><span>${esc(i.cap)}</span><a href="${SL+i.rec}" target="_blank" rel="noopener">State Library of WA record</a>${i.extra?`<a href="${i.extra[1]}" target="_blank" rel="noopener">${esc(i.extra[0])}</a>`:''}</div></article>`};
+const MORE=`<section id="more"><div class="ch"><div class="yr">Leads</div><h2>Still to find</h2><p>Newspaper photographs on Trove that are free to view but not yet copied here, and places a photo of the family farms might turn up.</p></div><ul class="tl" style="list-style:none">
+<li><b>1924</b><span>Western Mail, 4 Sep 1924, p. 21: the Shackleton soccer team at Country Week in Perth. Players not named in the caption; family sons could be among them. <a href="${T}37633091" target="_blank" rel="noopener">Trove 37633091</a></span></li>
+<li><b>1926</b><span>Western Mail, 21 Oct 1926, p. 43: Arbor Day at Shackleton, the MP planting the first tree of an avenue for the fallen soldiers. <a href="${T}38027546" target="_blank" rel="noopener">Trove 38027546</a></span></li>
+<li><b>1924</b><span>Western Mail, 11 Sep 1924, p. 24: a 7-foot wedge-tailed eagle caught in the rabbit-proof fence at Shackleton (photo by N. Butcher, who was on the 1913 picnic committee with the brothers). <a href="${T}37636535" target="_blank" rel="noopener">Trove 37636535</a></span></li>
+<li><b>1933</b><span>Sunday Times, 5 Feb 1933, p. 1: portrait of Benjamin Finkelstein, Coombe scholar. <a href="${T}58673772" target="_blank" rel="noopener">Trove 58673772</a></span></li>
+<li><b>Books</b><span>J. K. Ewers, <i>Bruce Rock: the story of a district</i> (1959), and A. Lovell, <i>Bruce Rock, a revised history</i> (1993), both with photo plates. The State Library also holds Ewers' own Bruce Rock papers (ACC 914A) and the Shackleton Memorial Hall conservation plan (1998).</span></li>
+<li><b>Silver Grass Farm</b><span>Ben and Clara\'s farm, 1,000 acres about 2½ miles south-east of Shackleton, with a four-room weatherboard house (1934 tender notice). It is named in 1925 and 1932 notices, but no photograph of it is in the State Library or on Trove. <a href="${T}32633836" target="_blank" rel="noopener">1932 notice, Trove 32633836</a></span></li>
+<li><b>Farm names</b><span>Notes from another source name "Young Australia" (Sam, later E. I. Finkelstein), "Costrina" (G. Finkelstein, 1924) and "Prospect" (R. W. and E. J. Finkelstein). None of these turns up on Trove; the WA Brands Directories they are said to come from are not online free. "Costrina" may be a spelling of Kastina, the family\'s Palestine village. Unconfirmed.</span></li>
+<li><b>Ask locally</b><span>The Shire of Bruce Rock and the Shackleton Progress Association keep local photo collections; a short email asking for anything showing the Finkelstein farms, Silver Grass Farm, or the 1913 and 1920 halls costs nothing.</span></li>
+</ul></section>`;
+document.getElementById('album').innerHTML=A.map(c=>`<section id="${c.id}"><div class="ch"><div class="yr">${esc(c.yr)}</div><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></div><div class="grid">${c.items.map(card).join('')}</div></section>`).join('')+MORE;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralph Finkelstein&#39;s family tree</title>
+<meta name="claude:search" content="A pedigree chart of Ralph Finkelstein's ancestry, from great-great-grandparents in Russian Ukraine and the Baltic down to his grandson, with brothers and sisters beside each line. Four colour-coded sides (Finkelstein, Rockman, Lachberg, Stull) show which people are proven from records and which are uncertain or family knowledge. Tapping a name opens the original records, boxed and transcribed. Below sit a source register, siblings, conflicts between records and next leads. Also known as an ancestor chart or family tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* Same design as Eve Lederer's family tree page: couple-card pedigree, four sides in four inks, record drill-down. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171b);--card:light-dark(#ffffff,#1d2026);--ink:light-dark(#1b1c20,#ebe8e2);--mut:light-dark(#5d5f66,#a4a6ad);--line:light-dark(#c9cbd1,#3b3f47);--wire:light-dark(#8c9098,#6c717b);--fk:light-dark(#1d4f91,#86b4ee);--rk:light-dark(#a8441f,#ef9a74);--lb:light-dark(#11726a,#6fd0c4);--st:light-dark(#76449a,#c39ae2);--x:light-dark(#55585f,#b5b7bd);--hl:light-dark(#fff3b0,#4a4220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.nm{font-family:"Source Serif 4",Georgia,serif}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px}
+a{color:var(--fk)}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.lede{font-size:17px;max-width:62ch;margin:0}
+.key{display:grid;gap:8px;font-size:14px}
+.sides{display:flex;flex-wrap:wrap;gap:6px 14px}
+.sw{display:inline-flex;align-items:center;gap:6px}
+.sw i{width:14px;height:14px;border-radius:3px;background:var(--c)}
+.sts{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;border:2px solid var(--c,var(--ink));background:var(--c,var(--ink))}
+.dot.u{background:transparent}
+.dot.f{background:transparent;border-style:dashed}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-top:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bar p{margin:0;color:var(--mut);font-size:14px}
+button.tg{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.tg:focus-visible,.p:focus-visible{outline:3px solid var(--fk);outline-offset:2px}
+.box{overflow-x:auto;border-block:1px solid var(--line);padding:18px 0 22px;-webkit-overflow-scrolling:touch}
+.tw{display:grid;grid-template-columns:118px max-content;column-gap:10px;width:max-content;margin:0 auto;padding:0 12px}
+.tree{padding:0 220px 0 150px}
+.rul{display:flex;flex-direction:column;justify-content:flex-end}
+.rg{height:150px;display:flex;flex-direction:column;justify-content:center;border-top:1px dashed var(--line);font-size:13px;line-height:1.25;color:var(--mut)}
+.rg b{color:var(--ink);font-size:14px}
+.rul.a .rg{height:150px;padding-bottom:26px}
+.rul.a .rg:last-child{height:124px;padding-bottom:0}
+.rul.d .rg{padding-top:26px}
+.n{display:flex;flex-direction:column;align-items:center}
+.par{display:flex;align-items:flex-end}
+.par>.n{position:relative;padding:0 5px 26px}
+.par>.n::after{content:"";position:absolute;left:calc(50% - 1px);bottom:0;height:26px;border-left:2px solid var(--wire)}
+.par>.n::before{content:"";position:absolute;left:0;right:0;bottom:13px;border-top:2px solid var(--wire)}
+.par>.n:first-child::before{left:50%}
+.par>.n:last-child::before{right:50%}
+.par>.n:only-child::before{display:none}
+.c{width:178px;height:124px;border:1px solid var(--line);border-radius:8px;background:var(--card);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.c.one{justify-content:center}
+.p{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:6px 9px 5px;background:color-mix(in srgb,var(--c) 11%,var(--card));border-bottom:1px solid color-mix(in srgb,var(--c) 22%,var(--card))}
+.c.one .p{flex:1;display:flex;flex-direction:column;justify-content:center;border:0}
+.p:hover{background:color-mix(in srgb,var(--c) 20%,var(--card))}
+.nm{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm span{overflow:hidden;text-overflow:ellipsis}
+.p.uu .nm span{font-style:italic;font-weight:500}
+.dt{display:block;font-size:13px;line-height:1.3;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:16px}
+.m{margin-top:auto;padding:3px 9px 5px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw{position:relative}
+.sb{position:absolute;top:0;height:124px;width:270px;border:1px dashed color-mix(in srgb,var(--c) 55%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--c) 6%,var(--card));padding:6px 10px;font-size:13px;line-height:1.3;overflow:hidden}
+.sb.L{right:calc(100% + 30px)}
+.sb.R{left:calc(100% + 30px)}
+.sb::before{content:"";position:absolute;top:var(--y);width:30px;border-top:2px dashed var(--wire)}
+.sb.L::before{left:100%}
+.sb.R::before{right:100%}
+.sb b{display:block;font:700 14px "Source Serif 4",Georgia,serif;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:1px 10px}
+.sb li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb li i{font-style:normal;color:var(--mut)}
+.sb small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.desc{display:flex;flex-direction:column;align-items:center}
+.stem{height:13px;border-left:2px solid var(--wire)}
+.kids{display:flex}
+.k{position:relative;padding:13px 5px 0;display:flex;flex-direction:column;align-items:center}
+.k::after{content:"";position:absolute;left:calc(50% - 1px);top:0;height:13px;border-left:2px solid var(--wire)}
+.k::before{content:"";position:absolute;top:0;left:0;right:0;border-top:2px solid var(--wire)}
+.k:first-child::before{left:50%}
+.k:last-child::before{right:50%}
+.k:only-child::before{display:none}
+.k .k{padding-top:26px}
+.k .k::after{height:26px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+#reg tbody tr[id]{cursor:pointer}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+tr.gen td{background:color-mix(in srgb,var(--ink) 5%,var(--bg));font:700 15px "Source Serif 4",serif;padding-top:14px}
+td.who{font-weight:600;width:24%}
+td.who .dot{margin-right:7px;vertical-align:-1px}
+td.st{white-space:nowrap;width:9em}
+td.sr{color:var(--mut);font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.fam{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--card)}
+.fam ul{margin:6px 0 0;padding-left:18px}
+.fam li{margin:3px 0}
+.fam p{margin:0;color:var(--mut);font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+ol.leads{padding-left:20px;margin:0}
+ol.leads li{margin:0 0 8px}
+.foot{color:var(--mut);font-size:14px}
+@media(max-width:900px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font:400 13px "Source Sans 3",sans-serif}.stack tr.gen td{padding-inline-start:0}.stack tr.gen td::before{display:none}}
+dialog.dr{padding:0;border:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(820px,100vw);max-width:100vw;background:var(--bg);color:var(--ink);box-shadow:-8px 0 32px rgb(0 0 0/.25)}
+dialog.dr::backdrop{background:rgb(0 0 0/.45)}
+.drh{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:16px 20px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.drh h2{margin:0;font-size:26px}
+.drh p{margin:0;color:var(--mut);font-size:15px;grid-column:1}
+.x{font:600 15px "Source Sans 3",sans-serif;min-height:44px;min-width:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;grid-row:1/span 2;grid-column:2}
+.drb{padding:16px 20px 40px}
+.drb .lf{margin:0 0 6px}
+.drb .sr{color:var(--mut);font-size:14px;margin:0 0 18px}
+.none{border:1px dashed var(--line);border-radius:8px;padding:14px 16px;color:var(--mut)}
+.rc{border-top:2px solid color-mix(in srgb,var(--c) 45%,var(--line));padding:18px 0 8px}
+.rc h3{font-size:20px;margin:0}
+.rc .rel{display:inline-block;margin:4px 0 10px;font-size:14px;font-weight:600;color:var(--c)}
+.rc .nt{font-size:15px;margin:0 0 10px}
+.fig{position:relative;margin:0 0 10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:zoom-in;background:#222}
+.fig img{display:block;width:100%;height:auto}
+.hb{position:absolute;border:3px solid #ffd60a;border-radius:4px;box-shadow:0 0 0 9999px rgb(0 0 0/.38);pointer-events:none}
+.fig .zm{position:absolute;right:8px;bottom:8px;background:rgb(0 0 0/.7);color:#fff;font-size:13px;padding:3px 9px;border-radius:12px;pointer-events:none}
+.tr{border-collapse:collapse;width:100%;font-size:15px;margin-top:4px}
+.tr caption{text-align:left;font-weight:700;font-family:"Source Serif 4",serif;font-size:16px;padding:6px 0}
+.tr th{width:8.5em;color:var(--mut);font-weight:600;font-size:14px}
+.tr th,.tr td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mt{font-size:13px;color:var(--mut);margin:6px 0 0}
+dialog.lb{padding:0;border:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;background:#111}
+dialog.lb::backdrop{background:#111}
+.lbw{position:absolute;inset:0;overflow:auto}
+.lbi{position:relative;display:inline-block}
+.lbi img{display:block;max-width:none}
+.lbx{position:fixed;top:12px;right:12px;z-index:3;display:flex;gap:8px}
+.lbx button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid #555;background:#222;color:#fff;cursor:pointer}
+.p .rcn{margin-left:auto;flex:none;font:600 11px "Source Sans 3",sans-serif;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,var(--card));border-radius:9px;padding:0 5px;line-height:16px}
+@media(max-width:600px){.drh h2{font-size:22px}.tr th{width:6.5em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Ralph Finkelstein's family tree</h1>
+    <p class="lede">All four sides of Ralph's ancestry: the Finkelsteins of Ananiev, Odessa and Kastina, the Rockmans, and his mother's Lachberg and Stull families from Riga and London's East End, down to Jay. Tap any name to see the original records, with the part about the family boxed in yellow and an English transcription. The small number on a name is how many records it has.</p>
+    <div class="links">
+      <a href="../home/">Family history home</a>
+      <a href="../eve-tree/">Eve Lederer's family tree</a>
+      <a href="../timelines/">Family line timelines</a>
+      <a href="../clippings/">Newspaper clippings</a>
+      <a href="../places-map/">Places map</a>
+    </div>
+  </div>
+  <div class="key">
+    <div class="sides">
+      <span class="sw" style="--c:var(--fk)"><i></i>Finkelstein and Burabash</span>
+      <span class="sw" style="--c:var(--rk)"><i></i>Rockman</span>
+      <span class="sw" style="--c:var(--lb)"><i></i>Lachberg</span>
+      <span class="sw" style="--c:var(--st)"><i></i>Stull (Stul)</span>
+    </div>
+    <div class="sts">
+      <span class="sw"><span class="dot"></span>Found in a record</span>
+      <span class="sw"><span class="dot u"></span>Uncertain reading or identity</span>
+      <span class="sw"><span class="dot f"></span>Family knowledge</span>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:0">
+  <div class="wrap bar">
+    <p id="hint">Earliest generation at the top. Scroll sideways to see every branch.</p>
+    <button class="tg" id="fitb" type="button">Show at full size</button>
+  </div>
+  <div class="box" id="box"><div class="tw" id="tw"></div></div>
+</section>
+
+<section class="band" id="register">
+  <div class="wrap">
+    <h2>Every person and where they were found</h2>
+    <table class="stack" id="reg"><thead><tr><th>Person</th><th>Life</th><th>Status</th><th>Source and notes</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Brothers and sisters found so far</h2>
+    <div class="grid2" id="sibs"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Where the records disagree</h2>
+      <table class="stack" id="conf"><thead><tr><th>Question</th><th>What the records say</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div>
+      <h2>Next records to look for</h2>
+      <ol class="leads" id="leads"></ol>
+    </div>
+  </div>
+</section>
+
+<dialog class="dr" id="dr" aria-labelledby="drt"><div class="drh"><h2 id="drt"></h2><p id="drd"></p><button class="x" id="drx" type="button" aria-label="Close">✕</button></div><div class="drb" id="drb"></div></dialog>
+<dialog class="lb" id="lb" aria-label="Record image, zoomed"><div class="lbx"><button type="button" id="lbz">Zoom out</button><button type="button" id="lbc" aria-label="Close">✕</button></div><div class="lbw" id="lbw"><div class="lbi" id="lbi"><img id="lbimg" alt=""><div class="hb" id="lbhb"></div></div></div></dialog>
+<footer class="band"><div class="wrap foot">
+  Sources: National Archives of Australia (WWI alien registrations PP14/3, naturalisation files A1, Fremantle passenger lists K269, WWII service files B883); WA births, deaths and marriages online index; AJHS Karrakatta burial records; Trove and British newspapers; the 1901 England census and FreeBMD; the 1913 Hebrew press (HaPoel HaTzair); the family video interviews with Ralph and Eve ("The Stein Connection", filmed by Paul). Built 11 December 2026; new finds will be added as the research continues.
+</div></footer>
+</main>
+
+<script>
+{
+const P={
+isr:{c:"Israel Esor",n:"Israel Esor Finkelstein",d:"named 1920 · father of Baruch",s:"fk",st:"r",life:"Dates and home not known. \"Esor\" may be a second name such as Ozer or Asher (a guess).",src:"Named as Benjamin Baruch's father in the WA death index (1920, reg. 100277) and the AJHS burial record (father Israel)."},
+isrw:{n:"Wife not known",d:"not recorded",s:"fk",st:"u",life:"Benjamin Baruch's mother is left blank in the WA death index.",src:"WA death index 1920."},
+wul:{n:"Wulfe Burabash",d:"named 1929 · father of Etti",s:"fk",st:"r",life:"Also Woolfe. Dates and home not known. A Borabash family lived at Kitaygorod, Podolia, in 1850 (possible link, unproven).",src:"Named as Etti's father in the WA death index (1929, reg. 102091) and the AJHS burial record."},
+hin:{n:"Hinda",d:"surname not known",s:"fk",st:"r",life:"Wife of Wulfe Burabash.",src:"WA death index 1929: mother Hinda, surname unknown. AJHS: Hinda."},
+zel:{n:"Zelman Rockman",d:"named 1962 · father of Stella",s:"rk",st:"r",life:"Dates and home not known.",src:"Named as Stella's father in her AJHS Karrakatta burial record (1962)."},
+zelw:{n:"Wife not known",d:"not yet found",s:"rk",st:"u",life:"Stella's mother has not been found in any record yet.",src:"Stella's WA death registration (1962) should name her."},
+plb:{n:"Peisach Lachberg?",d:"c.1843–1914 · not proven",s:"lb",st:"u",life:"A Peisach (Pasach) Lachberg, born about 1843, died 13 Jan 1914 in Whitechapel, buried at Edmonton like Raphael. Possibly Raphael's father.",src:"FreeBMD death index and the Edmonton (Federation) cemetery. The link to Raphael is a guess."},
+pmar:{n:"Mary Lachberg?",d:"c.1847–1905 · not proven",s:"lb",st:"u",life:"A Mary Lachberg, born about 1847–49, died 12 Jan 1905 in Mile End, also buried at Edmonton. Possibly Raphael's mother.",src:"FreeBMD death index. The link to Raphael is a guess."},
+isa:{n:"Isaac Stul",d:"named 1961 · father of Sarah",s:"st",st:"r",life:"Dates not known; presumably of Riga, where Sarah was born.",src:"Named as Sarah's father in her AJHS Karrakatta burial record (1961)."},
+isaw:{n:"Wife not known",d:"not yet found",s:"st",st:"u",life:"Sarah's mother has not been found yet.",src:"Sarah's WA death registration (1961) should name her."},
+bb:{c:"Baruch",n:"Benjamin Baruch Finkelstein",d:"Benjamin · 1846–1920",s:"fk",st:"r",life:"Hebrew name Baruch Tzvi; called Borouch or Barouch in records. Born 20 Sep 1846 at \"Kovalsk, Kamenitz Podolsk\" (his own 1916 card); the family has long said Ananiev. Farmer at Kastina (Be'er Tuvia), Ottoman Palestine. Reached Fremantle 30 Dec 1913 on the Seydlitz with Etti and George's family. Deaf, wore a beard, could not write. Lived at 179 Lord St, 8 Lincoln St and Robinson Ave, Perth. Died 28 Feb 1920, Perth, aged 74; buried Karrakatta.",src:"NAA PP14/3 alien registration (1916). Seydlitz list (NAA K269). George's naturalisation file. WA death index 1920 reg. 100277; AJHS; Sunday Times funeral notice 29 Feb 1920."},
+eti:{n:"Etti Burabash",d:"1849–1929 · born Odessa",s:"fk",st:"r",life:"Also Eta, Ethel, Hettie, Ida; Burubach in family papers. Born 1 Sep 1849, Odessa (her 1916 card). Came with Baruch on the Seydlitz in 1913. Ralph remembered his great-grandmother in her sheitel (wig). Died 13 Dec 1929, Perth, aged 83.",src:"NAA PP14/3 alien registration (1916). Seydlitz list. WA death index 1929 reg. 102091; AJHS."},
+geo:{c:"George (Getsa)",n:"George Finkelstein",d:"1876–1959 · Kwolyin farmer",s:"fk",st:"r",life:"Getsa, Getzi. Born 10 Aug 1876, Ananiev, Kherson gubernia. Farmer at Kastina until 1913, when he gave up his holding (named in a 1913 Zionist Congress speech). Fremantle 30 Dec 1913 on the Seydlitz. Light-land pioneer at Kwolyin; naturalised 1917; bankrupt 1931; clearing sale 1935. \"Grandpa Fink\" in Ralph's interview. Died 4 Jul 1959, Perth, aged 83.",src:"NAA A1 1916/29439 naturalisation. Seydlitz list. HaPoel HaTzair 1 Oct 1913. WA death index 1959 reg. 101813."},
+ste:{c:"Stella Rockman",n:"Sara Stella Rockman",d:"c.1876–1962 · midwife",s:"rk",st:"r",life:"Sarah on the 1913 ship list (aged 37). A midwife, 4 ft 8 in, by Ralph's account. Mother of eleven. Died 18 May 1962, aged 86.",src:"Seydlitz list 1913. AJHS burial record (father Zelman Rockman). Family video."},
+rap:{c:"Raphael",n:"Raphael Lachberg",d:"Lachberg · c.1869–1907",s:"lb",st:"r",life:"Rafel. Born Riga about 1869–71. Painter and paperhanger in 1901, confectioner of Commercial Road by 1907. Naturalised British 12 May 1905. Killed on Sunday 21 Apr 1907 when a piano being lowered from a neighbour's window fell on him. Buried Edmonton. Jean named her son Ralph after him.",src:"1901 census, St George in the East. FreeBMD death Jun qtr 1907. Naturalisation cert. A15297. Newspapers 22–27 Apr 1907."},
+sar:{n:"Sarah Stull",d:"c.1870–1961 · born Riga",s:"st",st:"r",life:"Stul. Born Riga about 1870–75. Widowed 1907; married Myer Jacobs, carpenter, at Mile End in 1909. Reached Fremantle 18 May 1912 on the Australind as Sarah Jacobs, with her children. Died 11 Mar 1961, aged 86; buried Karrakatta.",src:"1901 census. FreeBMD marriage Sep qtr 1909. NAA K269 Australind list 1912. AJHS 131637 (father Isaac Stul; partners Rafel Lachberg and Myer Jacobs)."},
+bil:{c:"Bill (William)",n:"Bill Finkelstein",d:"1898–1963 · cartage contractor",s:"fk",st:"r",life:"William George; Wolf or Woolf at his marriage. Born 14 Oct 1898, Kastina, Palestine. Not on the 1913 Seydlitz list, so he came separately (perhaps 1912, a guess). Married Jean 1919, Perth. Farmed at Marybrook 1933; cartage contractor, Mt Lawley. Served 2/28th Battalion 1940–44 (WX4008). Died 24 Mar 1963, aged 64.",src:"NAA B883 WX4008. WA marriage index 1919 reg. 100480; death 1963 reg. 100794. Daily News 14 Feb 1938."},
+jea:{n:"Jean Lachberg",d:"1897–1988 · \"Bubba\"",s:"lb",st:"r",life:"Jane in 1901 and 1912; Sheina at her marriage. Born 14 Feb 1897, Whitechapel, London (family date; no birth registration found). Came to Fremantle in 1912 with her mother and stepfather. Married Bill 1919. Died 26 Nov 1988, aged 91.",src:"1901 census. Australind list 1912. WA marriage 1919; death 1988 reg. 104940. AJHS. Ralph's army file."},
+ral:{c:"Ralph",n:"Ralph Finkelstein",d:"1920–1999 · boxer, commando",s:"fk",st:"r",life:"Born 2 Jun 1920 at home in Bulwer St, Perth. Cabinet-maker. WA amateur middleweight champion 1938; boxed in the east in 1940 as Ralph Stein. Army 1941–46: CMF 30 Sep 1941 (W13537), PT, unarmed combat and small-arms instructor in Western Command 1942; AIF 14 Sep 1942 (WX32713), sergeant 3 Dec 1942; to New Guinea May 1944, gave up his stripes on 8 Jul 1944 to join the 2/2nd Commando as a trooper at Bululo; New Britain 1945 with 7 Section, C Troop, boxing for the unit; 29/46th Battalion Dec 1945; discharged 20 Feb 1946. Married Eve Lederer 26 May 1948. Furniture factories at Tuart Hill and Bassendean. President, WA 2/2 Commando Association. Died 8 Aug 1999; buried Karrakatta.",src:"NAA B883 WX32713. WA birth 1920 reg. 101511. Trove clippings. 2/2 Commando Courier, Sept 1999."},
+eve:{n:"Eve Lederer",d:"1927–2017 · Lederer side",s:"x",st:"r",life:"Born 18 Feb 1927, Varnsdorf, Czechoslovakia. Came to Fremantle in 1939 on the Esquilino. Married Ralph 26 May 1948, Perth synagogue. Died 24 Aug 2017, aged 90.",src:"Her own ancestry is on Eve Lederer's family tree page."},
+pete:{n:"Peter Stein",d:"1950–2019 · songwriter",s:"x",st:"r",life:"Peter William, born October 1950, Perth. Singer-songwriter and guitarist: Perth bands The Cahoots (supported Roy Orbison) and the Pete Stein Band in the 1970s; won the Melbourne Songwriting Competition; Warner/Chappell writer in Sydney from about 1980; songs recorded by Col Joye, Barry Crocker, the Blind Boys of Alabama and Howling Bells; 2004 International Songwriting Competition blues winner. Married Linda. Moved to England, near his children; died suddenly in early 2019. His last recordings came out in 2023 as the album There Is A Light, finished by Juanita and Joel.",src:"Birth: Trove family notices. Career and death: The Forty-Five interview with Juanita Stein; The Midlands Rocks, 3 Mar 2023; Wikipedia, Juanita Stein; family knowledge (Jay)."},
+juan:{n:"Juanita Stein",d:"singer, Howling Bells",s:"x",st:"r",life:"Born in Melbourne; grew up in Sydney. Singer and songwriter: Waikiki, then Howling Bells, then solo.",src:"Wikipedia, Juanita Stein and Howling Bells."},
+ari:{n:"Ari Stein",d:"twin of Joel",s:"x",st:"r",life:"Juanita's younger brother, twin of Joel.",src:"Wikipedia, Juanita Stein; family knowledge (Jay)."},
+joel:{n:"Joel Stein",d:"guitarist, Howling Bells",s:"x",st:"r",life:"Twin of Ari. Guitarist with Juanita in Waikiki and Howling Bells.",src:"Wikipedia, Juanita Stein and Howling Bells."},
+paul:{n:"Paul Henry",d:"Ralph and Eve's son",s:"x",st:"f",life:"Ralph and Eve's younger son.",src:"Family knowledge (Jay)."},
+jay:{n:"Jay Stein",d:"Paul's child",s:"x",st:"f",life:"Gathered this family history.",src:"Family knowledge."},
+romy:{n:"Romy Stein",d:"Jay's sister",s:"x",st:"f",life:"Paul's daughter, Jay's sister.",src:"Family knowledge (Jay, 12 Dec 2026)."}
+};
+// Record images. b = yellow box in percent [x1,y1,x2,y2]; hb = per-person boxes; b2 = box on a second image.
+const R={
+a1916b:{t:"Benjamin Baruch's alien registration",y:"1916",img:["img/1916-borouch-alien-registration.jpg"],lang:"English, handwritten on a printed form",
+ src:"National Archives of Australia, PP14/3, RUSSIAN/FINKELSTEIN B (item 4277228), page 1",b:[5,38,99,97],
+ note:"In the First World War every \"enemy\" or foreign-born resident had to register with the police. This card is his own account of himself, filled in by an officer because he could not write.",
+ tr:[["Name","Borouch Finkelstein, male"],["Nationality","Russian Jew"],["Born","20 September 1846, at \"Kovalsk, Kamenitz Podolsk\", Russia (Kamenets-Podolsk district, Podolia; the village is not yet identified)"],["Occupation","Maintained by his sons"],["Address","179 Lord Street, Perth"],["Entered Australia","25 December 1911 (the ship list shows it was really 30 December 1913)"],["Description","5 ft 4½ in, dark brown hair, brown eyes, medium build; \"deaf, wears beard\""],["Signed","B. Finkelstein, his mark (a cross)"],["Dated","26 October 1916; certificate no. 02358"]]},
+a1916e:{t:"Etti's alien registration",y:"1916",img:["img/1916-eta-alien-registration.jpg"],lang:"English, handwritten on a printed form",
+ src:"National Archives of Australia, PP14/3, RUSSIAN/FINKELSTEIN E (item 4277229), page 1",b:[5,38,99,97],
+ tr:[["Name","Eta Finkelstein, female"],["Nationality","Russian Jewess"],["Born","1 September 1849, Odessa, Russia"],["Occupation","Domestic work"],["Address","179 Lord Street, Perth"],["Entered Australia","25 December 1911 (really 30 December 1913)"],["Description","5 ft 2 in, dark brown hair going grey, hazel eyes, stout"],["Signed","E. Finkelstein, her mark"],["Dated","26 October 1916; certificate no. 02357"]]},
+s1913:{t:"Seydlitz passenger list, Fremantle",y:"1913",img:["img/1913-seydlitz-finkelsteins.jpg"],lang:"English, handwritten",
+ src:"National Archives of Australia, K269, Seydlitz, arrived Fremantle 30 December 1913 (item 11616104); two parts of one page joined",
+ b:[0,45,86,100],hb:{bb:[0,44,86,52],eti:[0,50,86,58],geo:[0,67,86,75],ste:[0,73,86,81]},
+ note:"The whole family travelled third class from Port Said, after leaving Kastina. Bill, then 15, is not on this list.",
+ tr:[["Ship","Seydlitz (North German Lloyd), master F. Hagemeyer, from Bremen; agents L. Ratazzi & Co.; arrived Fremantle December 1913"],["Barouch Finkelstein","Russian, adult man, age given as 55, farmer, shipped at Port Said"],["Ida (Eta)","adult woman, 55, housewife"],["Jacob, \"Sef\", Israel","boys aged 9, 11 and 2, listed under Barouch (probably grandchildren)"],["Getsy","man, 39, farmer (George)"],["Sarah","woman, 37, housewife (Stella)"],["Children","Abraham 7, Judith 6, Rachel 4, \"Seiser\" 2"]]},
+g1916:{t:"George's statutory declaration for naturalisation",y:"1916",img:["img/1916-george-declaration.jpg"],lang:"English, handwritten on a printed form",
+ src:"National Archives of Australia, A1, 1916/29439 (item 35284), page 12",b:[4,30,99,77],
+ tr:[["Declarant","George Finkelstein"],["Born","10 August 1876, at \"Ananief\" in the \"Cherson Gubernie\" (Ananiev, Kherson province), Russia"],["Occupation","Farmer"],["Residence","Kwolyin, Western Australia"],["In Australia","three years; intends to settle permanently"],["Declared","Perth, 9 November 1916, before a Justice of the Peace; signed G. Finkelstein"],["Margin","\"40\", his age, pencilled by the clerk"]]},
+g1917:{t:"Police report on George's application",y:"1917",img:["img/1917-george-police-report.jpg"],lang:"English, typed",
+ src:"National Archives of Australia, A1, 1916/29439 (item 35284), page 5",b:[22,39,100,86],
+ note:"The police visited George's father in Perth to check where George was born.",
+ tr:[["Applicant","George Finkelstein, farmer, of Kwolyin"],["Brothers","\"three brothers at Shackleton, named Samuel, Harry, and Benjamin, but the latter died recently in the Wooroloo Sanitorium\""],["Father","lives at 8 Lincoln Street, Perth; \"cannot speak English and his daughter had to act as interpreter\""],["Birthplace","the father \"states that his son was born at Ananieff, Russia\""],["Passport","he produced a Russian passport \"for himself, wife and sons\""],["Route","\"He embarked at the Port of Odessa in the Black Sea\""],["Sent","18 January 1917, Secretary to the Premier of Western Australia"]]},
+f1920:{t:"Benjamin's funeral notice",y:"1920",img:[],lang:"English",
+ src:"Sunday Times (Perth), 29 February 1920, p. 1, funeral notices",
+ note:"No image saved yet; the wording is on the newspaper clippings page.",
+ tr:[["Name","the late Mr Benjamin Finkelstein, of Robinson Avenue, Perth"],["Children named","Samuel, George and Harry Finkelstein of Shackleton, and Mrs J. Steinberg of Perth"],["Burial","Jewish portion of Karrakatta Cemetery"]]},
+h1936:{t:"\"He came from Odessa\": his son Harry",y:"1936",img:["img/1936-harry-odessa.jpg"],lang:"English",
+ src:"Daily News (Perth), 16 January 1936, p. 4 (Trove 83650246)",
+ note:"A profile of George's younger brother Harry. It confirms the family's Odessa years.",
+ tr:[["Born","Odessa, Russia, \"more than 50 years ago\" (21 Oct 1882 by his naturalisation)"],["Came","to WA about the beginning of the century (Fremantle, March 1902); storekeeper at Lawlers and Leonora"],["Farm","took up virgin land at Shackleton in 1910; cropped up to 1,600 acres, ran 2,500 sheep; sold 2,000 acres in 1925 for £12,000"]]},
+a1912:{t:"Australind passenger list, Fremantle",y:"1912",img:["img/1912-australind-jacobs.jpg"],lang:"English, handwritten",
+ src:"National Archives of Australia, K269, Australind, arrived Fremantle 18 May 1912 (item 9870253), page 6",b:[0,8,72,93],hb:{jea:[0,49,72,64],sar:[0,21,72,36]},
+ note:"The family sailed from London under the stepfather's surname, Jacobs, so it was long missed. Family papers said 1910.",
+ tr:[["Meyer Jacobs","adult, carpenter (Jean's stepfather)"],["Sarah","his wife (Sarah Stull, widow of Raphael Lachberg)"],["Debrah","Dora, Jean's sister"],["Jane","Jean, aged 15"],["Rose","Jean's sister"],["Morry","Maurice, boy (first written Mary)"],["Hettie","girl under 12, not yet identified"]]},
+p1907:{t:"\"Killed by a piano\"",y:"1907",img:["img/1907-killed-by-a-piano.jpg"],lang:"English",
+ src:"Evening Express (Cardiff), 22 April 1907, p. 2 (Welsh Newspapers Online); the story ran in about 13 British papers",
+ note:"The papers print \"S.\", a misprint for R. (Raphael). He died on Sunday 21 April 1907, leaving Sarah with five children; Jean was ten.",
+ tr:[["Text","Mr S. Lachberg, confectioner, Commercial Road, London, was killed in a remarkable accident yesterday. He was assisting in the removal of a piano from the first-floor window of a boot shop near his house when the rope broke. The piano fell on Mr Lachberg's head and killed him."]]},
+b1940:{t:"Bill's army attestation form",y:"1940",img:["img/1940-bill-attestation.jpg"],lang:"English, handwritten on a printed form",
+ src:"National Archives of Australia, B883, WX4008 (item 6452975), page 1",b:[50,48,100,96],
+ tr:[["Army no.","WX4008"],["Name","Finkelstein, William George"],["Enlisted","Perth, WA, 30 May 1940"],["Born","in or near \"Koskna\" (Kastina), Palestine"],["Nationality","British, naturalised"],["Age","38 7/12 years; date of birth 14.10.1901 (a 1944 form in the same file gives 14.10.98)"],["Trade","Cartage contractor"],["Next of kin slip","20 June 1942: Mrs J. Finklestein, 2 Gerald Street, Mount Lawley, wife"]]},
+f1938:{t:"\"Made up books as house burned\"",y:"1938",img:["img/1938-house-fire.jpg"],lang:"English",
+ src:"Daily News (Perth), 14 February 1938, p. 1 (Trove 83418901)",b:[66,17,100,88],
+ note:"Bill and Jean's house fire, when Ralph was 17.",
+ tr:[["Where","39 Raglan Road, Mt Lawley"],["What","William George Finkelstein was in the front bedroom doing his business accounts when the back of the house caught fire"],["Jean","was doing the week's washing in the washhouse; she had left jam simmering on the stove"],["Damage","kitchen, living room and small rooms gutted; contents insured"]]},
+r1940:{t:"Ralph's army attestation form",y:"1940",img:["img/1940-ralph-attestation.jpg"],lang:"English, handwritten on a printed form",
+ src:"National Archives of Australia, B883, WX32713 (item 6373935), page 2",b:[50,37,100,100],
+ tr:[["Army no.","WX32713 (first number W13537)"],["Unit","24 Company, Australian Army Service Corps; attached to 3 Australian Corps PT School"],["Enlisted","Brunswick, Victoria. The date is hard to read; his service record gives militia (CMF) enlistment 30 Sep 1941 and transfer to the AIF 14 Sep 1942, which fits his age of 22"],["Born","Perth, West Australia; natural born British subject"],["Date of birth","2 June 1920"],["Trade","Cabinet-maker"],["Status","Single"],["Next of kin","Jean Finkelstein, 2 Gerald St, Mt Lawley, mother"]]},
+r1943:{t:"Change of next of kin on Ralph's form",y:"1943",img:["img/1943-ralph-next-of-kin-change.jpg"],lang:"English, typed",
+ src:"National Archives of Australia, B883, WX32713 (item 6373935), page 1",b:[3,5,100,31],
+ tr:[["Received","23 December 1943"],["Soldier","WX32713 Sergeant R. Finkelstein, 17 Australian Company AASC, 2nd Australian Division"],["Next of kin","Mary Finkelstein, 2 Gerald St, Mt Lawley WA, mother"],["Note","\"Mary\" is a clerk's error. His mother was Jean (Bubba), whom Jay knew; the address, 2 Gerald St, is hers."]]},
+rph:{t:"Ralph's army identity photographs",y:"c.1942",img:["img/c1942-ralph-identity-photo.jpg"],lang:"photographs",
+ src:"National Archives of Australia, B883, WX32713, identity photographs (items 205288591 and 205288592)",
+ tr:[["Shows","Ralph in uniform, front and profile, with height scale and the board 16Y17 / 32713 WX"]]},
+dr22:{t:"Ralph's war service, 2/2 Commando Association",y:"1941–46",img:[],lang:"English",
+ src:"2/2 Commando Association of Australia, Men of the 2/2: Ralph Finkelstein (doublereds.org.au), compiled from his service record",
+ note:"The association's page has his army identity photo (the same as the one above) and pictures of the medals he was entitled to.",
+ tr:[["Boxing","pre-war middleweight champion; 10 bouts, won 7, lost 2, drew 1"],["Militia","enlisted in the CMF 30 Sep 1941, no. W13537, Australian Army Service Corps"],["1942","instructor in physical training, unarmed combat and small arms, Western Command; AIF 14 Sep 1942; sergeant 3 Dec 1942"],["New Guinea","embarked 19 May 1944; reverted to private at his own request 8 Jul 1944 and joined the 2/2 Commando Squadron at Bululo as a trooper; home on the Taroona 3 Sep 1944"],["New Britain","sailed on the Taroona 9 Apr 1945, trooper in No. 7 Section, C Troop; boxed for the unit in New Guinea and New Britain"],["End of war","29/46th Infantry Battalion 26 Dec 1945; home on the Vito 16 Jan 1946; discharged 20 Feb 1946"],["Medals","1939–45 Star, Pacific Star, War Medal, Australian Service Medal 1939–45; also entitled to the Australian Service Medal 1945–75 with clasp SW Pacific"]]},
+m1948:{t:"Ralph and Eve's wedding",y:"1948",img:[],lang:"English",
+ src:"Mirror (Perth), 29 May 1948, p. 14 (Trove 75775238)",
+ note:"No image saved yet; the cutting is on the newspaper clippings page.",
+ tr:[["Report","a radiant bride married \"former well-known boxer Ralph Finkelstein\" on Wednesday (26 May 1948): Eve Lederer, who designed and made her own wedding gown"],["Where","the Perth synagogue; reception at the Mt Lawley Masonic Hall"]]},
+b1949:{t:"\"Boxer beat him into a trade\"",y:"1949",img:["img/1949-ralph-boxer.jpg"],lang:"English",
+ src:"Daily News (Perth), 12 September 1949, p. 9, \"Sportfolio\" (Trove 78286907)",b:[3,37,39,98],
+ tr:[["Who","\"former State middle and light-heavyweight boxing champion Ralph Finkelstein\", aged 27 at his last fight"],["Last fight","beaten on points by Don Luff, making a comeback after serious illness"],["Trade","turned to cabinet-making and joinery; now has his own factory at Tuart Hill"],["Family","follows \"the trade which has occupied the men on his mother's side of the family in England for many generations\""]]},
+v1999:{t:"\"Vale Ralph Finkelstein\"",y:"1999",img:["img/1999-vale-ralph.jpg"],lang:"English",
+ src:"2/2 Commando Courier, September 1999, p. 2 (doublereds.org.au)",b:[10,12,47,100],
+ tr:[["Born","first son of William and Jean, at home in Bulwer Street, Perth, 2 June 1920; brother Lionel, sisters Beatrice and Lilly"],["Childhood","13 schools by age 12; left school at 10 for six months to help his father; milked cows at Marybrook before school"],["War","2nd AIF, sergeant-major in the Army Service Corps; gave up his rank to join the 2/2nd in New Guinea and New Britain"],["Death","8 August 1999, Hollywood Hospice; buried 9 August, Jewish section, Karrakatta"]]}
+};
+// Which records to show for each person, with a short note on how the record relates to them.
+const PR={
+bb:[["a1916b","His own registration card"],["s1913","His arrival with Etti and George's family"],["g1917","He told the police where George was born"],["f1920","His funeral notice"],["h1936","His son Harry's profile"]],
+eti:[["a1916e","Her own registration card"],["s1913","Her arrival (as Ida)"],["g1917","Her husband's passport covered \"himself, wife and sons\""]],
+isr:[],wul:[],
+geo:[["g1916","His statutory declaration"],["g1917","Police report naming his brothers and father"],["s1913","His arrival (as Getsy)"],["f1920","Named in his father's funeral notice"]],
+ste:[["s1913","Her arrival (as Sarah)"]],
+rap:[["p1907","News of his death"],["a1912","His widow and children leave London"]],
+sar:[["a1912","Her arrival as Sarah Jacobs"],["p1907","Her first husband's death"]],
+bil:[["b1940","His army enlistment"],["f1938","His house fire"],["v1999","Named as Ralph's father"]],
+jea:[["a1912","Her arrival (as Jane Jacobs)"],["r1940","Named as Ralph's next of kin"],["r1943","Ralph's next of kin, as \"Mary\""],["f1938","Her house fire"],["b1940","Named as Bill's wife"]],
+ral:[["rph","His army identity photographs"],["r1940","His army attestation"],["dr22","His war service, from his unit association"],["r1943","Change of next of kin"],["b1949","His boxing career and trade"],["m1948","His wedding"],["v1999","His obituary"]],
+eve:[["m1948","Her wedding"],["v1999","Her thanks to Ralph's unit"]]
+};
+
+const C={
+isr:{h:"isr",w:"isrw",m:"",up:[]},
+wul:{h:"wul",w:"hin",m:"",up:[]},
+bb:{h:"bb",w:"eti",m:"married by c.1875",up:["isr","wul"]},
+zel:{h:"zel",w:"zelw",m:"",up:[]},
+plb:{h:"plb",w:"pmar",m:"London East End",up:[]},
+isa:{h:"isa",w:"isaw",m:"Riga?",up:[]},
+geo:{h:"geo",w:"ste",m:"married by c.1898",up:["bb","zel"]},
+rap:{h:"rap",w:"sar",m:"m. c.1889, prob. Riga",up:["plb","isa"]},
+bil:{h:"bil",w:"jea",m:"m. 1919 Perth",up:["geo","rap"]},
+ral:{h:"ral",w:"eve",m:"m. 26 May 1948 Perth",up:["bil"]}
+};
+const GEN=[
+["4× great-grandparents","born c.1800s–1820s"],
+["3× great-grandparents","born c.1840–1850"],
+["2× great-grandparents","born c.1869–1876"],
+["Great-grandparents","born 1897–1898"],
+["Grandparents","Ralph born 1920"]];
+const LV={isr:4,isrw:4,wul:4,hin:4,bb:3,eti:3,zel:3,zelw:3,plb:3,pmar:3,isa:3,isaw:3,geo:2,ste:2,rap:2,sar:2,bil:1,jea:1,ral:0,eve:0,pete:-1,paul:-1,juan:-2,ari:-2,joel:-2,jay:-2,romy:-2};
+const TOP=4;
+const STN={r:"Found in a record",u:"Uncertain reading or identity",f:"Family knowledge"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=s=>`var(--${s})`;
+const per=id=>{const p=P[id],k=(PR[id]||[]).length;return `<button class="p${p.st==="u"?" uu":""}" style="--c:${col(p.s)}" data-id="${id}" type="button" title="${esc(p.n)}"><span class="nm"><span class="dot ${p.st==="r"?"":p.st}" style="--c:${col(p.s)}"></span><span>${esc(p.c||p.n)}</span>${k?`<span class="rcn" title="${k} records">${k}</span>`:""}</span><span class="dt">${esc(p.d)}</span></button>`};
+const SB={
+geo:[{d:"L",y:22,t:"George's brothers and sister",s:"fk",n:2,li:[["Shimon (Sam)","c.1874–1936"],["Benjamin","c.1878–1916"],["Harry","1882–1962"],["Etti (Ethel)","1888–1964"]],x:"Children of Baruch and Etti"}],
+rap:[{d:"R",y:62,t:"Jean's brothers and sisters",s:"lb",n:2,li:[["Wolf","b. c.1891"],["Abraham","1893–1899"],["Dora","b. 1895"],["Rose","b. 1899"],["Maurice","1905–1981"]],x:"Children of Raphael and Sarah"}],
+bil:[{d:"L",y:22,t:"Bill's brothers and sisters",s:"fk",n:2,li:[["Jacob","b. Jerusalem"],["Edith","c.1907–1995"],["Abraham","c.1907–1996"],["Judith","b. c.1907"],["Rachel","b. c.1909"],["Ernest Isaac","b. 1911"],["Leslie","b. 1911"],["John (Jack)","c.1913–1956"]],x:"George and Stella had eleven"}],
+ral:[{d:"R",y:22,t:"Ralph's brother and sisters",s:"fk",n:1,li:[["Beatrice","1921–2001"],["Lionel","1923–1985"],["Lilly","1924–2016"]],x:"Children of Bill and Jean"}]
+};
+const sb=id=>(SB[id]||[]).map(b=>`<div class="sb ${b.d}" style="--c:${col(b.s)};--y:${b.y}px;--n:${b.n}"><b>${esc(b.t)}</b><ul>${b.li.map(l=>`<li>${esc(l[0])}${l[1]?` <i>${esc(l[1])}</i>`:""}</li>`).join("")}</ul>${b.x?`<small>${esc(b.x)}</small>`:""}</div>`).join("");
+const card=(c,id)=>`<div class="cw"><div class="c">${per(c.h)}${per(c.w)}${c.m?`<div class="m">${esc(c.m)}</div>`:""}</div>${sb(id)}</div>`;
+const node=id=>{const c=C[id];return `<div class="n">${c.up.length?`<div class="par">${c.up.map(node).join("")}</div>`:""}${card(c,id)}</div>`};
+const one=id=>`<div class="c one">${per(id)}</div>`;
+const tw=document.getElementById("tw");
+tw.innerHTML=
+`<div class="rul a">${GEN.map(g=>`<div class="rg"><b>${esc(g[0])}</b>${esc(g[1])}</div>`).join("")}</div>`+
+`<div class="tree">${node("ral")}</div>`+
+`<div class="rul d"><div class="rg"><b>Parent</b>born 1950s</div><div class="rg"><b>Jay, Romy and cousins</b></div></div>`+
+`<div class="desc"><div class="stem"></div><div class="kids"><div class="k">${one("pete")}<div class="kids"><div class="k">${one("juan")}</div><div class="k">${one("ari")}</div><div class="k">${one("joel")}</div></div></div><div class="k">${one("paul")}<div class="kids"><div class="k">${one("jay")}</div><div class="k">${one("romy")}</div></div></div></div></div>`;
+
+const ORDER=[4,3,2,1,0,-1,-2];
+const GL={"-1":"Ralph and Eve's sons","-2":"Jay, Romy and their cousins"};
+document.querySelector("#reg tbody").innerHTML=ORDER.map(l=>{const ids=Object.keys(LV).filter(k=>LV[k]===l);const g=l>=0?GEN[TOP-l][0]:GL[l];
+return `<tr class="gen"><td colspan="4">${esc(g)}</td></tr>`+ids.map(id=>{const p=P[id];return `<tr id="r-${id}"><td class="who"><span class="dot ${p.st==="r"?"":p.st}" style="--c:${col(p.s)}"></span>${esc(p.n)}</td><td>${esc(p.life)}</td><td class="st">${esc(STN[p.st])}</td><td class="sr">${esc(p.src)}</td></tr>`}).join("")}).join("");
+
+const SIB=[
+{t:"Benjamin Baruch and Etti's children",s:"fk",p:"George's brothers and sister. All five were in Western Australia by 1914; three farmed at Shackleton.",li:["George (Getsa), born 10 Aug 1876, Ananiev; Ralph's grandfather","Shimon (Sam), about 1874–26 Jan 1936; born \"Bessarabia\" by family papers; married Hannah Popich, then Mary Miriam Selig","Benjamin, about 1878–3 Jul 1916, died at Wooroloo Sanatorium; married Clara Holman; farmed Silver Grass Farm, Shackleton","Harry, born 21 Oct 1882, Odessa; Fremantle March 1902 on the Koenigin Luise; Shackleton farmer and Road Board member; married Rose Cass 1912; died 6 Apr 1962","Etti (Ethel), 1888–1964; married Jack Steinberg; probably the daughter who interpreted for her father in 1916"]},
+{t:"George and Stella's children",s:"fk",p:"Bill's brothers and sisters. Family papers say eleven; George's 1916 file says eight then living. Those found so far:",li:["Jacob, born Jerusalem; died 1986","Edith (Mrs Harry Leighton), born Jerusalem about 1907; died 1995","Abraham, about 1907–1996 (7 on the 1913 list)","Judith (6 in 1913) and Rachel (4 in 1913)","William George (Bill), born 14 Oct 1898, Kastina","Ernest Isaac, born 16 May 1911, Kastina; died 1991","Leslie, born 1911 (10 Sep 1911 in one record, a clash with Ernest), Kastina; died 1996","John (Jack), about 1913–1956"]},
+{t:"Raphael and Sarah's children",s:"lb",p:"Jean's brothers and sisters, all born in London's East End (1901 census, FreeBMD).",li:["Wolf (Woolf), born about 1891; charged in 1907 with damaging his mother's property; sailed to New York 1911","Abraham, born 1893; scalded to death by a kettle, December 1899, aged 6","Deborah (Dora), born 1895, Mile End; married Morris Chester, Perth 1917","Jane (Jean), born 1897","Rose, born 1899, Mile End; married George Green, Perth 1928","Maurice Derek, born 9 Sep 1905, Mile End; trade unionist and cabinet-maker in Perth; died 1981"]},
+{t:"Bill and Jean's children",s:"fk",p:"Ralph's brother and sisters (AJHS, WA index).",li:["Ralph, 2 Jun 1920–8 Aug 1999","Beatrice, 8 Jun 1921–24 Mar 2001; married Avon Samuel Cohen, then William Thomas Shaw","Lionel, 4 Jul 1923, Bruce Rock–31 Oct 1985","Lilly (Konning), born 1924, Bruce Rock; died 17 Jul 2016"]}
+];
+document.getElementById("sibs").innerHTML=SIB.map(f=>`<div class="fam"><h3><span class="dot" style="--c:${col(f.s)};margin-right:8px"></span>${esc(f.t)}</h3><p>${esc(f.p)}</p>${f.li.length?`<ul>${f.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`).join("");
+
+const CONF=[
+["Where Benjamin Baruch was born","His own 1916 card says Kovalsk, Kamenets-Podolsk (Podolia). The family has said Ananiev, which is where George was born in 1876 by both George and his father."],
+["When Baruch and Etti arrived","Their 1916 cards say 25 Dec 1911. The Seydlitz list shows them landing 30 Dec 1913 with George's family; George's file says 17 Dec 1913. The ship list stands."],
+["Baruch and Etti's ages","Born 1846 and 1849 by their cards and death ages, but both are put at 55 on the 1913 ship list (really 67 and 64)."],
+["George's birth year","1876 in his declaration and by his death age (83 in 1959). Family papers say 1872; the ship list's 39 suggests about 1874."],
+["Bill's birth","14 Oct 1898, Kastina, in family papers and a 1944 army form; 14 Oct 1901 on his 1940 attestation, probably to look young enough to enlist. One AJHS record says Metulla."],
+["Jean's names","Jane in 1901 and 1912, Sheina at her 1919 marriage, Jean in later life. Ralph's 1943 next-of-kin change calls her \"Mary\", a clerk's error: Jay knew her as Jean (Bubba). No London birth entry found for her yet."],
+["Jean's death date","26 Nov 1988 (AJHS) or 27 Nov 1988 (family papers)."],
+["When the Lachbergs came to Perth","Family papers say 1910. The Australind list shows May 1912, as Jacobs. Ralph's mother was said to have been booked on the Titanic, which sailed in April 1912."],
+["Raphael's initial","The 1907 papers print \"Mr S. Lachberg\"; every other record has Raphael. The date, street and trade fit him."],
+["When Ralph joined up","His service record (via the 2/2 Commando Association) gives militia enlistment 30 Sep 1941. Newspapers in 1948 said he gave up his title \"in 1940 to join the army\", and he was still boxing in Hobart in May 1940."],
+["Ralph's boxing record","The 2/2 Commando Association says 10 pre-war bouts (7 won, 2 lost, 1 drawn); the West Australian in Dec 1948 gave 36 wins in 40 fights, which may count amateur bouts too."],
+["Ralph's WA title","Trove shows him winning the amateur middleweight title on 23 Sep 1938; a 1945 article says about 1941."]
+];
+document.querySelector("#conf tbody").innerHTML=CONF.map(r=>`<tr><td class="who">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");
+
+const LEADS=[
+"Benjamin Baruch's Karrakatta headstone (Find a Grave memorial 213602892, photo requested): the Hebrew should name his father in full.",
+"Which village \"Kovalsk\" is, and the Kamenets-Podolsk rabbinate books at the Khmelnytskyi archive (request letter drafted).",
+"Odessa 1882 birth record no. 1102 (Avrum Finkelshteyn), possibly Harry.",
+"Bill's own arrival: the Oceanien, 9 Feb 1912, has a Finkelstein boy of 12 from Port Said (a guess), and his naturalisation file at the NAA.",
+"Stella Rockman's family: Zelman Rockman's home, and Stella's mother on her 1962 WA death record.",
+"Raphael Lachberg's 1905 naturalisation file (UK National Archives HO 144/768/121591), which should give his birthplace and parents.",
+"Riga Jewish registers (Latvian State Historical Archives) for Raphael and Sarah's marriage about 1889, and the Lachberg and Stul families.",
+"The rest of Ralph's 24-page army file (NAA B883 WX32713), to check the dates on the 2/2 Commando Association's page.",
+"Kastina in the Ottoman population registers (FamilySearch, viewable only at a FamilySearch centre)."
+];
+document.getElementById("leads").innerHTML=LEADS.map(x=>`<li>${esc(x)}</li>`).join("");
+
+const box=document.getElementById("box"),fitb=document.getElementById("fitb"),hint=document.getElementById("hint");
+let mode="fit";
+const centre=()=>{const e=tw.querySelector('[data-id="ral"]');if(e){const r=e.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollLeft+=r.left+r.width/2-(b.left+b.width/2)}};
+const apply=()=>{tw.style.zoom=1;const w=tw.offsetWidth,a=box.clientWidth-4;let z=Math.min(1,a/w);
+if(mode==="fit"&&z>=0.55){tw.style.zoom=z;fitb.textContent=z<1?"Show at full size":"";fitb.hidden=z>=1;hint.textContent="Earliest generation at the top. Tap any name for its original records. Dashed boxes are brothers and sisters."}
+else{tw.style.zoom=1;fitb.hidden=z>=1;fitb.textContent=z>=0.55?"Fit to width":"";if(z<0.55)fitb.hidden=true;hint.textContent="Earliest generation at the top. Scroll sideways to see every branch; tap any name for its original records. Dashed boxes are brothers and sisters.";centre()}};
+fitb.addEventListener("click",()=>{mode=mode==="fit"?"full":"fit";apply()});
+let lw=0;const ro=new ResizeObserver(()=>{if(box.clientWidth!==lw){lw=box.clientWidth;apply()}});ro.observe(box);
+
+const dr=document.getElementById("dr"),drb=document.getElementById("drb"),lb=document.getElementById("lb");
+const hbox=b=>b?`<div class="hb" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]-b[0]}%;height:${b[3]-b[1]}%"></div>`:"";
+const recBox=(r,i,id)=>i===0?((r.hb&&r.hb[id])||r.b):r.b2;
+const openP=id=>{const p=P[id];if(!p)return;document.getElementById("drt").textContent=p.n;document.getElementById("drd").textContent=p.d;
+ const list=PR[id]||[];
+ drb.innerHTML=`<p class="lf">${esc(p.life)}</p><p class="sr">${esc(STN[p.st])}. ${esc(p.src)}</p>`+(list.length?list.map(([k,rel])=>{const r=R[k];return `<section class="rc" style="--c:${col(p.s)}"><h3>${esc(r.t)}, ${esc(r.y)}</h3><span class="rel">${esc(rel)}</span>${r.note?`<p class="nt">${esc(r.note)}</p>`:""}${r.img.map((src,i)=>{const b=recBox(r,i,id);return `<div class="fig" role="button" tabindex="0" data-src="${src}" data-b="${b?b.join(","):""}" aria-label="Zoom into ${esc(r.t)}"><img src="${src}" alt="${esc(r.t)}" loading="lazy">${hbox(b)}<span class="zm">Tap to zoom</span></div>`}).join("")}<table class="tr"><caption>${r.lang.startsWith("English")||r.lang==="photographs"?"What it says":"In English"}</caption>${r.tr.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table><p class="mt">Original in ${esc(r.lang)}. ${r.img.some((_,i)=>recBox(r,i,id))?"The yellow box marks the part about this family. ":""}Source: ${esc(r.src)}.</p></section>`}).join(""):`<div class="none">No record image for ${esc(p.n.split(" ")[0])} yet. The facts above come from the source named; an image will be added when one is found.</div>`);
+ drb.scrollTop=0;dr.scrollTop=0;if(!dr.open)dr.showModal();};
+document.getElementById("drx").onclick=()=>dr.close();
+dr.addEventListener("click",e=>{if(e.target===dr)dr.close()});
+let zoomed=true,curB=null;
+const lbimg=document.getElementById("lbimg"),lbhb=document.getElementById("lbhb"),lbw=document.getElementById("lbw"),lbz=document.getElementById("lbz");
+const fitLB=()=>{const W=lbw.clientWidth,H=lbw.clientHeight,nw=lbimg.naturalWidth,nh=lbimg.naturalHeight;if(!nw)return;
+ const fit=Math.min(W/nw,H/nh);const sc=zoomed?Math.max(fit,Math.min(1.4,Math.max(W/nw,1))):fit;lbimg.style.width=nw*sc+"px";
+ lbz.textContent=zoomed?"Zoom out":"Zoom in";
+ if(curB){Object.assign(lbhb.style,{display:"block",left:curB[0]+"%",top:curB[1]+"%",width:(curB[2]-curB[0])+"%",height:(curB[3]-curB[1])+"%"});
+  requestAnimationFrame(()=>{const iw=nw*sc,ih=nh*sc;lbw.scrollLeft=Math.max(0,(curB[0]+curB[2])/200*iw-W/2);lbw.scrollTop=Math.max(0,(curB[1]+curB[3])/200*ih-H/2)})}
+ else lbhb.style.display="none";};
+const openLB=f=>{curB=f.dataset.b?f.dataset.b.split(",").map(Number):null;zoomed=true;lbimg.onload=fitLB;lbimg.alt=f.querySelector("img").alt;lbimg.src=f.dataset.src;lb.showModal();if(lbimg.complete)fitLB();};
+drb.addEventListener("click",e=>{const f=e.target.closest(".fig");if(f)openLB(f)});
+drb.addEventListener("keydown",e=>{const f=e.target.closest(".fig");if(f&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openLB(f)}});
+lbz.onclick=()=>{zoomed=!zoomed;fitLB()};
+document.getElementById("lbc").onclick=()=>lb.close();
+addEventListener("resize",()=>{if(lb.open)fitLB()});
+tw.addEventListener("click",e=>{const b=e.target.closest(".p");if(b)openP(b.dataset.id)});
+document.querySelector("#reg tbody").addEventListener("click",e=>{const r=e.target.closest("tr[id^=r-]");if(r)openP(r.id.slice(2))});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eve&#39;s life story</title>
+<meta name="claude:search" content="A family life story of a woman born in Czechoslovakia in 1927 who escaped to Western Australia in 1939, told in chapters from her own oral history and archive records. Opens with her childhood passport photograph and a drawn route of the 1939 journey, then chapters with photographs, including a 1938 street photo of refugees on their way to Canada, a family tree panel and a list of sources and open questions. Looks like a hand-bound memoir in plum and white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE tender family memoir, quiet and exact; every fact sourced
+   IDEA a dressmaker's keepsake book: plum cloth cover, white pages, a red tacking thread joining the places of her life
+   PICTURE her 1939 passport photo on the cover, then the route of the escape stitched across a band from Rumburk to Perth
+   COLOUR white pages, plum #4f2442 cover fields, blush #f4e6ee panels, thread red #c8384f for the route and marks
+   TYPE Fraunces for titles, Source Sans 3 for text
+   LAYOUT cover band: portrait beside title and dates; route band full width; chapters as text beside photographs; sources last. Phone: title, portrait, route, chapters stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#17121a);--ink:light-dark(#1d1820,#efe8ee);--mute:light-dark(#5d5262,#b7aab5);
+--plum:light-dark(#4f2442,#2c1426);--plum2:light-dark(#6a3459,#3d1d35);--onplum:#f8eef4;--onplum2:#dcc3d3;
+--blush:light-dark(#f4e6ee,#261c25);--line:light-dark(#e2cfdb,#3b2d39);--red:light-dark(#c8384f,#ef6a7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--red)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.015em;line-height:1.08;text-wrap:balance;margin:0}
+.cover{background:var(--plum);color:var(--onplum)}
+.cv{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.photo{background:#f6efe3;padding:12px 12px 10px;transform:rotate(-1.5deg);box-shadow:0 14px 30px #0007}
+.photo figcaption{color:#5c5048;font-size:13px;margin-top:8px;line-height:1.35}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:650}
+.dates{font:500 clamp(20px,2.4vw,26px)/1.2 Fraunces,serif;color:var(--onplum2);margin:12px 0 18px}
+.lede{max-width:62ch;margin:0;color:var(--onplum)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:14px 24px;margin-top:26px;padding-top:18px;border-top:1px solid #ffffff33}
+.facts div{font-size:15px;color:var(--onplum2)}
+.facts b{display:block;color:var(--onplum);font:600 18px/1.25 Fraunces,serif}
+.route{background:var(--plum2);color:var(--onplum);padding-top:28px;padding-bottom:30px}
+.route h2{font-size:22px;margin-bottom:6px}
+.route p{margin:0 0 18px;color:var(--onplum2);font-size:15px}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));position:relative}
+.stops::before{content:"";position:absolute;left:5%;right:5%;top:15px;border-top:3px dashed var(--red);opacity:.95}
+.stops li{position:relative;text-align:center;padding:0 4px}
+.stops i{display:block;width:18px;height:18px;margin:7px auto 10px;border-radius:50%;background:var(--onplum);border:4px solid var(--red);position:relative}
+.stops li.big i{width:26px;height:26px;margin:3px auto 6px;background:var(--red);border-color:var(--onplum)}
+.stops b{display:block;font:600 16px/1.2 Fraunces,serif}
+.stops span{display:block;font-size:13.5px;color:var(--onplum2);line-height:1.3;margin-top:3px}
+.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px 18px;overflow-x:auto;padding:12px max(5vw,16px);font-size:15px;white-space:nowrap}
+.toc a{color:var(--ink);text-decoration:none;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{color:var(--red);text-decoration:underline}
+.ch{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(32px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+.ch:nth-of-type(even) .pics{order:-1}
+.ch h2{font-size:clamp(28px,3.4vw,38px);font-weight:650;margin-bottom:4px}
+.when{font:500 18px Fraunces,serif;color:var(--red);margin:0 0 14px}
+.ch p{margin:0 0 14px;max-width:66ch}
+.pics{display:grid;gap:18px;align-content:start}
+.pics figure{margin:0}
+.pics figcaption{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.4}
+.pics img{border:1px solid var(--line)}
+.panel{background:var(--blush);padding:20px 22px;border-radius:4px}
+.panel h3{font-size:20px;margin-bottom:10px}
+.tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:15px}
+.tree div{border-left:3px solid var(--red);padding-left:10px}
+.tree b{display:block;font-size:16px}
+.tree .me{grid-column:1/-1;border-left-color:var(--plum2)}
+.say{margin:18px 0;padding:14px 0 14px 18px;border-left:4px solid var(--red);font:500 clamp(20px,2.4vw,24px)/1.35 Fraunces,serif;max-width:40ch}
+.say small{display:block;font:15px "Source Sans 3",sans-serif;color:var(--mute);margin-top:6px}
+.src{font-size:14px;color:var(--mute)}
+.fam{font-size:13px;font-weight:700;background:var(--blush);color:var(--ink);padding:1px 7px;border-radius:3px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+.end{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(32px,5vw,64px) 0}
+.end h2{font-size:30px;margin-bottom:14px}
+.end ul{padding-left:18px;margin:0}
+.end li{margin-bottom:8px;font-size:15.5px}
+footer{background:var(--plum);color:var(--onplum2);font-size:14px}
+@media(max-width:860px){.stops{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.stops::before{display:none}}
+@media(max-width:760px){.cv{grid-template-columns:minmax(0,1fr)}.photo{max-width:260px}.ch,.end{grid-template-columns:minmax(0,1fr)}.ch:nth-of-type(even) .pics{order:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:700;font-size:12.5px;color:var(--mute)}.tree{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.photo{transition:transform .4s}.photo:hover{transform:rotate(0)}}
+</style>
+</head>
+<body>
+<header class="cover band"><div class="wrap cv">
+<figure class="photo" style="margin:0"><img src="img/eva-1939-portrait.jpg" alt="Eva Lederer aged 12, passport photograph, Prague 1939" width="466" height="562"><figcaption>Eva Ledererová, aged 12. Her Czechoslovak passport, issued in Prague on 8 May 1939.</figcaption></figure>
+<div>
+<p style="margin:0 0 12px;font-size:15px"><a href="../home/" style="color:var(--onplum)">Family history home</a></p>
+<h1>Eve Finkelstein, née Lederer</h1>
+<p class="dates">Varnsdorf 1927 – Perth 2017</p>
+<p class="lede">Eva Charlotte Lederer was an only child from the German-speaking north of Bohemia. At 12 she watched the German army roll into Prague, and months later she crossed the world with her parents, landing at Fremantle in November 1939. In Perth she learned English in a year, ran a dress factory at 18, danced at the Embassy Ballroom, and married the boxer and commando Ralph Finkelstein. This is her story, told from her own 2006 oral history, a family video interview filmed by her son Paul, and the records the family research has found.</p>
+<div class="facts">
+<div><b>18 February 1927</b>born in Varnsdorf, Czechoslovakia</div>
+<div><b>30 November 1939</b>landed at Fremantle, ship Esquilino</div>
+<div><b>26 May 1948</b>married Ralph Finkelstein, Perth</div>
+<div><b>24 August 2017</b>died in Perth, aged 90</div>
+</div>
+</div>
+</div></header>
+
+<section class="route band" aria-labelledby="rt"><div class="wrap">
+<h2 id="rt">The way out, 1938–1939</h2>
+<p>Dates from the stamps in the family's passports, now in the National Archives of Australia.</p>
+<ol class="stops">
+<li class="big"><i></i><b>Rumburk</b><span>home and tailor shop, to 1938</span></li>
+<li><i></i><b>Prague</b><span>a flat, 1938 to Aug 1939</span></li>
+<li><i></i><b>Kaplice</b><span>leave the Protectorate, 27 Aug</span></li>
+<li><i></i><b>Arnoldstein</b><span>into Italy, 27 Aug</span></li>
+<li><i></i><b>Nervi</b><span>stranded near Genoa, Sep–Oct</span></li>
+<li><i></i><b>Genoa</b><span>sail on the Esquilino, 21 Oct</span></li>
+<li><i></i><b>Colombo</b><span>17 Nov</span></li>
+<li><i></i><b>Fremantle</b><span>30 Nov 1939</span></li>
+<li class="big"><i></i><b>Perth</b><span>home for 78 years</span></li>
+</ol>
+</div></section>
+
+<nav class="toc" aria-label="Chapters"><div class="wrap">
+<a href="#bohemia">Bohemia</a><a href="#prague">Prague</a><a href="#voyage">The voyage</a><a href="#behind">Those left behind</a><a href="#perth">A girl in Perth</a><a href="#ralph">Ralph</a><a href="#family">Family years</a><a href="#later">Later years</a><a href="#sources">Sources and questions</a>
+</div></nav>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+
+<section class="ch" id="bohemia"><div>
+<h2>Bohemia</h2><p class="when">1927–1938</p>
+<p>Eva Charlotte Lederer was born on 18 February 1927 in Varnsdorf (Warnsdorf), a textile town in the Sudetenland on the border with Saxony. Her father, Ernst (Ernie) Lederer, born there on 20 May 1901, was a tailor. Her mother, Gertrud (Trudy) Samuel, was born on 26 July 1903 in Chomutov (Komotau), a merchant's daughter. They had married in Chomutov on 25 July 1926, with both fathers signing as witnesses. Eva was their only child.</p>
+<p>By 1932 the family lived in nearby Rumburk (Rumburg), which Eve remembered as home. They had a shop making men's suits and ladies' coats, with the family flat upstairs. The family spoke German, not Czech, and Eve finished grade five at the local school. Religion sat lightly: there was a rabbi, but Sunday Hebrew school had just two pupils, Eve and one boy, and no synagogue nearby for the holidays. Her mother's side was more observant; her father's side was liberal and artistic. She was told that her Lederer grandmother wrote books and raised a houseful of sons, and that one uncle became a notable artist in Canada.</p>
+<p>In the family video Eve filled in the picture. She was brought up mostly by maids, because Trudy worked in the shop, which stood opposite the railway station. Eve was her father's girl: he took her to his coffee houses to show off "my daughter Evie", bought all her clothes and shoes himself, and called at the school so often that she hid under her desk when she saw him coming. Trudy, like her own mother, was highly strung and never a confidante: "I'm the mother and you're the daughter." Ernie's parents lived half an hour away by bus in Varnsdorf, and his brothers Otto and Fritz lived close by. Her cousin Carl Stevens, who later lived in Perth, came from there too. He was born Karl Spitzkopf in 1923, the son of Ernie's sister Hildegard and her husband Jakob Spitzkopf of Varnsdorf, so he was Eve's first cousin. Winters meant skiing and skating in the hills; in summer she learned to swim in a pool, towed along on a line. Trudy's parents in Chomutov were three or four hours away by train and were visited once a year. That grandmother was quite religious; Ernie's parents were not religious at all.</p>
+<p>The houseful of sons was real. Her grandparents Wilhelm Lederer and Pauline Klein married at Gablonz (Jablonec nad Nisou) on 13 January 1888, both aged 24, and first lived in Česká Lípa (Böhmisch Leipa). Ten children are now on record: Friedrich (1888), Josef (1889), Paul (1891), Hildegard (1892), Otto (1894), Elsa (1895), Karl (1896), Hans (1898), Ernst (1901) and Emil (1905). That is eight sons, close to the nine Eve remembered.</p>
+</div><div class="pics">
+<div class="panel"><h3>Her family</h3>
+<div class="tree">
+<div><b>Wilhelm Lederer</b>b. 29 Oct 1863 Neuwallisdorf No. 28, by Kuzová (Wallisgrün); merchant, Varnsdorf. Son of the hawker Juda Lederer (b. about 1803, son of Josua and Maria) and Franziska Bleier (b. about 1825, daughter of Abraham Bleier and Barbara), married 17 Apr 1853</div>
+<div><b>Heinrich Samuel</b>b. 1867 Chomutov, merchant; d. Prague 5 Aug 1939</div>
+<div><b>Pauline Klein</b>b. about 1864, Jičín; daughter of Moses Klein and Franziska Winternitz; married Wilhelm 13 Jan 1888, Gablonz</div>
+<div><b>Rosa Freund</b>b. 1874 Nový Bydžov; d. Auschwitz</div>
+<div><b>Ernst (Ernie) Lederer</b>1901–1959, tailor; seven brothers and two sisters</div>
+<div><b>Gertrud (Trudy) Samuel</b>1903–1974; one brother, Otto (1907–1943)</div>
+<div class="me"><b>Eva Charlotte (Eve)</b>1927–2017, only child</div>
+</div>
+<p class="src" style="margin:12px 0 0">From the Jewish birth and marriage registers of Čistá (for Wallisgrün, 1840–67), Rumburk, Chomutov and Nový Bydžov (National Archives, Prague). The Freund line goes back to Bernard Freund, licensed to marry in Nový Bydžov in 1760, and his son Moses, who married Rebeka Spitz there in 1789.</p>
+</div>
+<figure><img src="img/1932-gertrud-lederer-passport.jpg" alt="Gertrud Lederer's passport, issued Rumburk 1932, listing her daughter Eva Charlotte" loading="lazy" width="1103" height="869"><figcaption>Trudy's passport, issued by the Rumburk district office on 11 May 1932. Eva Charlotte is entered under "children". National Archives of Australia, PP9/4.</figcaption></figure>
+</div></section>
+
+<section class="ch" id="prague"><div>
+<h2>Prague</h2><p class="when">1938 – August 1939</p>
+<p>In 1938, as Hitler's demands on the Sudetenland grew, Ernie came home one day and told Trudy to pack a case: they were leaving. They took a taxi to Prague with that one suitcase. Looking back, Eve thought she would never have had the nerve to do it herself, and that her father's foresight saved them. Trudy's parents, Heinrich and Rosa Samuel, followed them to Prague from Chomutov in November 1938 and shared their flat. Many other relatives did the same. Nobody around them wanted to hear German spoken.</p>
+<p>On 15 March 1939 Eve was in the city with her father when tanks came down the street. She always said Hitler was standing on the first one, a few metres away, and that the Czech people on the pavement were crying. After that, she said, everything changed.</p>
+<p>Australia was then taking a small number of skilled tradesmen, and as a tailor Ernie was given a permit. Getting out of Prague still took months of queues and papers. One form asked where he had been on a given day years before; because Ernie always stayed in hotels rather than with relatives, he took the train back to the hotel and found his signature in its register to prove it. Eve rode the tram to find him in the queues and hand him the latest summons from the letterbox. Her own passport was issued on 8 May 1939 and the Australian visa on 14 July. Her grandfather Heinrich died in the flat on 5 August 1939, three weeks before they left.</p>
+<p>The family video adds detail. They lived on the outskirts of Prague, and Eve's room was so small, with no window, that only a bed fitted in it. Jewish children were soon barred from ordinary schools, so she went to a Jewish school she found "very haphazard". Her best friend there was Lilly Pollock, "the most gorgeous girl", who stayed behind; Eve believed she was killed. Ernie's permit was one of ten for tradesmen, and he queued every day through the winter snow. A man who was to travel with them hid jewellery, was found out and was shot on the spot; after that Ernie never tried to take anything that was not allowed. While they packed, Trudy put in the feather doonas her mother had plucked in the yard at home. Ernie threw them out ("you're going to a tropical climate"); she put them back, and won. Eve still had them sixty years later. Her grandfather Heinrich, she said, was heartbroken at leaving his shop in Chomutov and kept wanting to go back, and she thought it killed him.</p>
+</div><div class="pics">
+<figure><img src="img/1939-eva-lederer-passport.jpg" alt="Eva Lederer's 1939 Czechoslovak passport, showing her photograph and birth details" loading="lazy" width="1145" height="869"><figcaption>Eva's passport: born Varnsdorf 18.2.1927, living in Praha, schoolgirl, oval face, brown eyes and hair. Signed "Eva Ledererová". National Archives of Australia, PP9/4, LEDERER, ERNST.</figcaption></figure>
+</div></section>
+
+<section class="ch" id="voyage"><div>
+<h2>The voyage</h2><p class="when">August – November 1939</p>
+<p>The family's relatives came to the station to see them off. In the video Eve names "my uncle Emil, who lives in Canada now", with his wife and daughter. As it stands that cannot be right, because Emil, Edith and Doris had left with the Abeles group in the autumn of 1938; perhaps another relative, or an earlier farewell, has merged with this one. Their passports were stamped out of the Protectorate at Kaplice on 27 August 1939, and they crossed into Italy at Arnoldstein the same day. Eve remembered that war broke out while they were travelling; Germany invaded Poland on 1 September.</p>
+<p>At Genoa the Lloyd Triestino line cancelled their sailing. They were not allowed to bring money out, so they took a tram to the seaside village of Nervi, where they could afford a room. Eve remembered it all her life as the most beautiful place, though it was a frightening time: if they did not get a ship, they would be sent back to Prague. Ernie took the tram to the shipping office every day. In the end the line offered places for half as much again. Trudy telegraphed her brother in Prague, and he sent the money. The British visa was stamped in Milan on 9 October.</p>
+<p>The video gives more of those six weeks: a first night in a Genoa hotel, then a guest house kept by a Mrs Grassi, a name Eve never forgot, with markets every day heaped with peaches and grapes. At the Lloyd Triestino office Ernie met the Eisensteins, a newly married couple from Prague who later became the Anstons. They sailed together and both couples got off at Fremantle; decades later Eve said they were "almost like parents" to her. The extra fare also meant travelling third class, not the first class they had booked.</p>
+<p>They sailed from Genoa on the Esquilino on 21 October 1939, a ship of about 10,000 tons. Eve and her mother shared a cabin deep below decks with another woman and a little girl. Ernie was so seasick he spent the voyage in a lounge amidships. Eve had never seen an olive before; now there were olives and wine on every table. After Colombo (17 November) they reached Fremantle on 30 November 1939. In the video Eve called the voyage "absolutely unbelievably terrible", and said the ship was sunk on its way back to Italy. A ship record matching the Esquilino (built 1925, 8,657 tons) says she was in fact broken up at Dalmuir, on the Clyde, in March 1946.</p>
+<p>Their tickets were for Sydney. The passengers were taken ashore for the day, and the Lederers ended up in the Lattice Tea Room in St George's Terrace. Over a cup of tea Ernie told Trudy he was going back to the ship for their things: he would not go a step further. They stayed.</p>
+</div><div class="pics">
+<div class="panel"><h3>Arrival record</h3>
+<p style="margin:0 0 8px">Ernst Lederer, Gertrud and Eva Charlotte, Czechoslovak, arrived Fremantle 30 November 1939 per Esquilino (Lloyd Triestino).</p>
+<p class="src" style="margin:0">NAA A12508, 13/175. Route stamps from the passports in NAA PP9/4.</p>
+</div>
+<p class="say">She remembered Nervi as the most beautiful place, like a dream of Italy.<small>Paraphrased from Eve's 2006 interview.</small></p>
+</div></section>
+
+<section class="ch" id="behind"><div>
+<h2>Those left behind</h2><p class="when">1942–1944</p>
+<p>Trudy's brother, Otto Samuel, who had paid for their passage, worked with the underground that took young Jews out to Palestine on illegal boats. Eve said he could have gone himself, but he would not leave his widowed mother. They stayed in Prague together. In the family video she called him "the most generous and beautiful guy", about 30 at the time (he was 31), and added that he had severe diabetes: she did not think he would have lasted long in a camp without his diet. His own police file shows him applying for a passport for South America or Palestine in December 1938 and asking for a good-conduct certificate "for emigration" in June 1939.</p>
+<p>The records confirm what happened to Rosa Samuel, Eve's grandmother. She was deported from Prague to the Terezín ghetto on 22 December 1942, and from there to Auschwitz on 15 December 1943, where she was murdered. Eve said her uncle went with his mother, and the records agree: Otto was deported with Rosa on 22 December 1942, from the flat they shared at Rybná 12, and sent on from Terezín to Auschwitz on 23 January 1943, where he was murdered.</p>
+<p>Eve's aunt Hildegard did not escape. She was Ernie's sister, born on 8 March 1892, and had married Jakob Spitzkopf, born on 3 March 1887; they lived in Varnsdorf and had two sons, Paul (born 1921) and Karl (born 1923), who both reached England before the war. Karl's Karrakatta burial record names his parents as Jacob and Hilda née Lederer. Jakub and Hildegarda Spitzkopf were deported together from Tábor, in south Bohemia, to Terezín on 12 November 1942, numbers 1 and 2 on their transport, and on 20 January 1943 from Terezín to Auschwitz, where they were murdered. Her birth date in the Terezín Memorial Book matches the Lederer family record exactly. Karl remembered a little brother still at school in 1938. He was almost certainly Erich Spitzkopf, born 29 March 1926, who was deported from Prague to Terezín in August 1942. On 20 January 1943 he left Terezín for Auschwitz on the same train as Jakub and Hildegarda, listed immediately before them, and was murdered at sixteen.</p>
+<p>Asked late in the interview about relatives sent to Auschwitz, Eve said of her father's brothers: "everybody gone. Nobody there." Earlier in the same interview, though, she spoke of an uncle in Canada, her father's brother, who was "a very great artist". So "gone" may have meant scattered, not killed. There were seven: Friedrich (Fritz, born 1888), Josef (1889), Paul (1891), Otto (1894), Karl (1896), Hans (1898) and Emil (1905), with two sisters, Hildegard (1892) and Elsa (1895). Karl died in Rumburk in May 1914, aged 17. Fritz, of Warnsdorf, married Valerie Frank at Gablonz in 1920; a Fritz Lederer of Varnsdorf with his wife Valerie née Frank is among the Holocaust victims, so he was surely one of those "gone". In December 2026 none of Karl, Hans and Emil could be found in the Czech Holocaust victims database, in Yad Vashem's Central Database of Shoah Victims' Names, or among the roughly 1,000 Lederer Karl, Karel, Hans, Johann and Emil entries in the Arolsen Archives (camp registers, the Prague Jewish community card file and post-war displaced-person lists), searched by name and by exact birth date. Emil, at least, seems to have escaped. An Emil Lederer born on exactly the same day, 4 November 1905, is buried in the Temple Anshe Sholom Cemetery in Hamilton, Ontario. He died on 15 May 1991, and his wife Edith (1905–1999) lies with him (Find a Grave 228698139). The 1950 United States census finds the same family in Upper Pittsgrove, New Jersey, running a grocery truck: Emil, 44, and Edith, 43, both born in Czechoslovakia; Doris, 14, born in Czechoslovakia; and sons Peter and Paul, 8, born in Canada. His family's letters are at the Leo Baeck Institute in New York (Lederer Family Collection, AR 25911). The finding aid says Emil, his wife and their daughter left Czechoslovakia in 1938 with a group of 39 Bohemian Jews led by Karl Abeles, who had farming permits for Canada. They farmed in Nova Scotia for about a year and later settled in Ontario. Wilma Iggers, Karl Abeles's daughter, describes Emil in her memoir <i>Two Lives in Uncertain Times</i> as "a friend who lived in northern Bohemia". In June 1938 he told the Abeles family about a Sudeten German Social Democrat friend who had settled in Nova Scotia and was urging him to follow. That conversation set the whole group's emigration in motion. Emil's own letters, now translated, give the Lederers' dates: he wrote from Antwerp on 31 October 1938, sailed by way of Liverpool to Montreal with a Canadian Pacific Railway party of refugee farmers, cabled from Montreal on 11 November, and wrote from Clarence, Nova Scotia, on 14 November, staying with his friend Adolf ("Sep") Schmidt. By April 1939 he and Edith had bought a 134-acre apple farm with about 400 trees between Paradise and Lawrencetown. His letters went round the family, and Trudy, still in Prague, received them in spring 1939. In April 1939 he names his brothers and sister Hans, Fritz, Ernst, Otto and Hilde, and writes that "dear Father is now alone", which suggests his mother Paula had died before late 1938. The Canada Gazette confirms it: Emil Lederer, born in Czechoslovakia, a farmer at Lawrencetown, Nova Scotia, was naturalised on 1 May 1944 with his minor child Doris Ruth. The collection also holds the writing of Emil's mother Paula: about 40 German poems (one dated 1915) and seven plays, among them a Samson drama and several plays about the First World War and its hunger and grief. Her title pages show the typed name "von Paul Klein" struck out and her own signature, "Paula Lederer"; she also used "Paul Lederer". So she wrote under men's names made from her maiden and married names. She is surely the grandmother who "wrote books" in Eve's memory. The archive labels a photograph "Paula Lederer & her husband Otto", while every register says Wilhelm; Otto was one of her sons, and his Rumburg address is pencilled on her scripts, which may explain the slip. A 1987 letter from Emil says his parents were Zionists before he was born and that his brother Hans went to Palestine about 1929 and had three children. So Hans survived too. And the artist was Emil himself: in 2023 Wilma Iggers, then 102 and the last of the 39, wrote in the Hamilton Jewish News that "Emil Lederer, an artist by inclination, his wife Edith Lederer and their daughter Doris" left the group in Montreal to try farming in Nova Scotia. Doris Ruth Popper died in Hamilton on 15 January 2023, survived by three children and their families. Because the family's home district ended up under Soviet control after the war, Eve said, they never received the restitution money paid to others.</p>
+</div><div class="pics">
+<div class="panel"><h3>Rosa Samuel, née Freund</h3>
+<p style="margin:0 0 8px">Born 14 November 1874 in Nový Bydžov, the daughter of the glazier Moritz Freund and Charlotte Pollak. Married Heinrich Samuel in 1895. Widowed in Prague in August 1939. Deported to Terezín 22 Dec 1942 (transport Ck), to Auschwitz 15 Dec 1943 (transport Dr).</p>
+<p class="src" style="margin:0">holocaust.cz victim database and Prague police registration file.</p>
+</div>
+<figure><img src="img/1938-abeles-popper-antwerp.jpg" alt="Wilma Iggers, her father Karl Abeles, her sister Marianne, cousin Hannah Popper and Hugo Popper walking in Antwerp, November 1938" loading="lazy" width="855" height="723"><figcaption>The group Emil travelled with. Wilma Iggers (far left), her father Karl Abeles, her sister Marianne, cousin Hannah Popper and her father Hugo Popper, in Antwerp, November 1938, on their way to Canada. Photo courtesy of Daniel Iggers, Hamilton Jewish News.</figcaption></figure>
+<div class="panel"><h3>Living history: the 1938 flight from Nazi Czechoslovakia</h3>
+<p style="margin:0 0 8px">Wilma Iggers's eyewitness account of how 39 Czech Jews were allowed safe entry into Canada on the eve of the Holocaust. Her father Karl Abeles negotiated with Canadian immigration and the Canadian Pacific Railway; each family had to bring at least $1,000. The first group reached the Wren Farm at Caledonia, near Hamilton, in November 1938. She names "Emil Lederer, an artist by inclination", with Edith and Doris.</p>
+<p class="src" style="margin:0">Hamilton Jewish News, September 2023, p. 6 (<a href="https://cdn-assets.fedwebplatform.org/fed-18/48/HJN%2520Sept%25202023.pdf">PDF</a>). Doris Ruth Popper obituary: <a href="https://uhmc.ca/popper-doris-ruth/">United Hebrew Memorial Chapel, Hamilton</a>.</p>
+</div>
+</div></section>
+
+<section class="ch" id="perth"><div>
+<h2>A girl in Perth</h2><p class="when">1939–1947</p>
+<p>A Mrs Rosenwax, who met the migrant ships for the Jewish community, came on board, found them a room and found Ernie a job. They spent their first, mosquito-netted night in the Forest Hotel in St George's Terrace. Eve felt that much of the settled community did not want newcomers then, and that German-speaking and Polish Jews kept apart for years, until, as she put it, their children married each other.</p>
+<p>Ernie worked as a presser for a boss who often did not pay him. Eve, who by then spoke English better than her father, went with him one Saturday night to the boss's house in Bulwer Street to ask for his wages. For a time Ernie was held in a camp near Rockingham, like other migrants from Germany and its territories, and then he joined the army. In the video Eve calls it a labour camp for refugees, "quite not a bad labour camp" and not for very long; the place name in the recording is unclear and has not been identified. Back in Perth he worked all day with a heavy iron in the summer heat, with no air conditioning. He became batman and tailor to the colonel at the Hollywood Hospital barracks, altering uniforms, and loved it. He was naturalised on 19 July 1945. Trudy sold Watkins household products door to door, frightened of the dogs that bit her, and on weekends Eve delivered them in a pram as far as Beatty Park.</p>
+<p>Eve said she never once felt a foreigner: she picked up the language fast and "spoke like an Aussie". The refugees who came with them stuck together. "There were bank managers' wives that went and scrubbed floors," she said, but everyone shared one feeling: "I survived, I made it, I'm lucky." Of leaving school early she said, "I know Ralph is sorry, but I'm not."</p>
+<p>Eve did grade five for the third time, in her third language, at North Perth school, and came top of the class in spelling after a year. She tried Perth Girls' School for a couple of weeks, then went looking for work. She became an embroiderer at Spargo's, then worked at Lanes, an exclusive frock shop run by Max Oberman, who would go to the pictures at night and then straight to the workroom to cut out a gown he had just seen Joan Crawford wearing. At 18 she left to run a new dress factory for her father and a partner in Munster House in town, as designer and cutter with up to 18 women working for her. In wartime they switched to shirts and uniforms. The family lived in Chelmsford Road, North Perth.</p>
+<p>On Saturday nights she went dancing at the Embassy Ballroom at the foot of William Street. She never cared for the other dance hall, Prince's Hall.</p>
+<p class="say">“It was like you were transferred into an American night club.”<small>Eve on her first night at the Embassy, 2006 interview.</small></p>
+</div><div class="pics">
+<figure><img src="img/1930s-embassy-cabaret-entrance.jpg" alt="Entrance and staircase of the Embassy Cabaret and Tea Rooms, Perth" loading="lazy" width="460" height="600"><figcaption>The way in to the Embassy, about 1934. State Library of WA, b2762778 (personal use only).</figcaption></figure>
+<figure><img src="img/1941-embassy-ballroom-crowd.jpg" alt="A large crowd in the Embassy Ballroom, Perth, 1941" loading="lazy" width="798" height="600"><figcaption>A full Embassy Ballroom, 8 October 1941. State Library of WA, b7366939.</figcaption></figure>
+</div></section>
+
+<section class="ch" id="ralph"><div>
+<h2>Ralph</h2><p class="when">1946–1948</p>
+<p>Ralph Finkelstein, seven years older, was a former WA middleweight boxing champion and a cabinetmaker, home from the war with the 2/2nd Commando Squadron after service in New Guinea and New Britain. They met at the Embassy, as the family always said, and in the family video filmed about 1990 they told the story together. Eve went dancing there every Friday night. One evening Mr Touse, a friend of her parents who played chess with her father, told her as she went out the door, "you'll do well tonight", and that night she met Ralph. For an instant Ralph took her for one of the Breckler girls. He asked her to dance, introduced himself, and took her out for a cool drink at half time. He only realised she was "foreign" on their second outing, a Sunday picnic, when her father greeted him at the door in broken English: "that really is when I really started to fall for her." Ernie and Trudy liked him; Ernie remembered him as a sportsman who once turned up in white shorts. Ralph took Eve home to his parents' farm, and she loved his mother straight away, though Jean always called her a foreigner.</p>
+<p>In his own video interview Ralph said that marrying a Jewish girl was always his main desire, "to do the right thing by my parents", though he had gone out with plenty of girls who were not Jewish during the war. His mother had refused to return to the farm after the war for the same reason: her four children were of marrying age and would stay in the city to marry Jewish partners.</p>
+<p>Ralph proposed in his utility, parked at the top end of Hyde Park. She said she would think about it, which upset him, as he "generally did alright with girls", and she kept him "on the tenterhooks for a few months" before saying yes. On Christmas Eve 1947 Ernie and Trudy announced the engagement of "their only daughter, Eve" to Ralph, eldest son of Mr and Mrs W. G. Finkelstein of Wyatt Road, Bayswater. The Westralian Judean's social column spotted the couple at the beach that summer.</p>
+<p>They married on Wednesday 26 May 1948 at the Perth synagogue, with the reception at the Mount Lawley Masonic Hall. Eve was 21. The Mirror's social page called her a radiant bride, and noted that she had designed and made her own wedding gown. Soon afterwards, she said, the dress factory wound down and closed.</p>
+<p>Bill had not wanted a big wedding, but in the end about 150 Finkelsteins came, ninety-odd of them close family, besides friends. All four of Ralph's grandparents were there: George and Stella Finkelstein and Sarah and Myer Jacobs, who were all still living in 1948. Ralph made every speech on the Finkelstein side, replying for his parents and his grandparents, because Bill was so nervous of speaking that he went outside and was sick. Eve had only her parents: "I had no one there of my family, just the three of us." Some months later her first cousin Karl arrived with his wife Mella (the transcript has "Carla Mellor"). In his own interview, recorded in May 1992, Karl gives the date: 17 January 1949, a 106-degree day, when he "felt like taking my stuff and go straight back on the next boat". Ernie had sponsored them, and they stayed first with Ernie and Trudy. Karl Spitzkopf, son of Ernie's sister Hildegard, had left Czechoslovakia on 9 March 1939, six days before the Germans marched in, and served with the Czechoslovak forces in the RAF during the war, from 1943 as a wireless operator and air gunner. In England he became engaged to Hella (Mella) Waga, and as a couple they took the name Stevens. They settled in Perth; Mella died in 1987 and Karl in 1995, and both are buried at Karrakatta. They honeymooned for a week at Caves House, Yallingup, going down by train, and flew back in a little six-seater plane that hit a storm over Rockingham. Eve was airsick, and Ralph held the bag for her, "the only time that I've ever done that", before they landed at Belmont.</p>
+<p>Karl's interview fills in the cousins' side of the story. He grew up in Varnsdorf in a house more than a hundred years old, with an old prison underneath, "just above the poverty line" through the Depression. His father was a commercial traveller and his mother worked part-time in her father's shop, Wilhelm Lederer's. When the Sudetenland was handed to Germany in 1938, he and his older brother Paul rode their bicycles through the new frontier before it was properly guarded. A refugee camp inside Czechoslovakia followed, then visas found by the British Labour Party, and they left through Poland on 9 March 1939. In Britain he worked in forestry at Culloden House, joined the Merchant Navy at 17 and the RAF at 18, met Mella in 1943 at his brother's, and was posted to the Bahamas in 1945. In Perth he cooked at Royal Perth and Lemnos hospitals, worked in a tannery, then spent 30 years with the Post Office, riding his bicycle everywhere. "We were always part of the festivities," he said of the Lederers, "and we were very happy to be related to them."</p>
+</div><div class="pics">
+<figure><img src="img/1946-boans-welcome-home-dance.jpg" alt="A crowded welcome home dance at the Embassy Ballroom, 1946" loading="lazy" width="800" height="584"><figcaption>The Embassy in 1946, crowded with returned servicemen, the year Ralph came home. Boans staff dance, 29 June 1946. State Library of WA, b6703071.</figcaption></figure>
+<div class="panel"><h3>In the papers</h3>
+<p style="margin:0 0 6px">Engagement: The West Australian, 24 Dec 1947, p. 18 (Trove 46826989). Beach sighting: Westralian Judean, 1 Feb 1948 (260820677). Wedding: Mirror, 29 May 1948, p. 14 (75775238).</p>
+<p class="src" style="margin:0">All in the Finkelstein Family Clippings scrapbook.</p>
+</div>
+</div></section>
+
+<section class="ch" id="family"><div>
+<h2>Family years</h2><p class="when">1948–1999</p>
+<p>In 1949 the newlyweds lived at 232 Charles Street, North Perth, and Ralph had his own furniture factory at Tuart Hill. His bedroom suites sold through the big stores for hundreds of pounds. Ralph dated the start of the business to about 1948: he began with a band saw he built on two bicycle wheels, then rented a place with a couple of machines. A second, modern factory followed at Bassendean in 1962. Their first son's birth took 24 hours. Ralph was sent home by the formidable Sister Gertrude and listened to the WA football grand final on their big console wireless, ringing every quarter of an hour until she told him the baby would not come that day. An hour later it did. Their sons were born at St John of God: Peter William in October 1950 and then Paul Henry.</p>
+<p>Ernie died on 18 October 1959, aged 58, and is buried at Karrakatta. Trudy later lived in a flat in Adair Parade, then asked to move into the new Jewish aged home, remembering the comfortable sanatoriums of Europe. She died on 8 September 1974, aged 71.</p>
+<p>The family spread east, and later overseas. Peter and Linda's children, Juanita and the twins Ari and Joel, grew up in Melbourne and Sydney. Eve and Ralph travelled to Europe, but she would go no nearer Germany than Vienna, where she said she felt she was walking on blood. Ralph won lawn bowls gold at the 1985 Maccabiah Games in Israel and led his commando association from 1997 to 1999. After his lung operation in 1998 the association's newsletter reported that Eve was "spoiling him rotten". Ralph died on 8 August 1999.</p>
+<p>When the family video was made, about 1990, Eve was 63 and Ralph 70, both retired and about to move house. Ralph said his ambition had always been to provide for a happy, healthy family: "I always made family first." Eve's was "to be a good mother and a good wife"; she said she had never once been bored or lonely, only short of time. Ralph would change nothing, he said, except perhaps the education he never had, and he was well, "Baruch Hashem", apart from his chest.</p>
+</div><div class="pics">
+<div class="panel"><h3>Dates</h3>
+<table class="stack"><thead><tr><th>Date</th><th>Event</th></tr></thead><tbody>
+<tr><td data-l="Date">1949</td><td data-l="Event">232 Charles St, North Perth; Tuart Hill factory</td></tr>
+<tr><td data-l="Date">Oct 1950</td><td data-l="Event">Peter William born</td></tr>
+<tr><td data-l="Date">18 Oct 1959</td><td data-l="Event">Ernie dies, aged 58</td></tr>
+<tr><td data-l="Date">1962</td><td data-l="Event">Bassendean factory opens</td></tr>
+<tr><td data-l="Date">8 Sep 1974</td><td data-l="Event">Trudy dies, aged 71</td></tr>
+<tr><td data-l="Date">8 Aug 1999</td><td data-l="Event">Ralph dies</td></tr>
+</tbody></table>
+</div>
+</div></section>
+
+<section class="ch" id="later"><div>
+<h2>Later years</h2><p class="when">1999–2017</p>
+<p>Eve went back to Prague only once. Her son sent her a ticket to meet him and his family there; Ralph, already ill with lung cancer, stayed home. She found the city run-down after the long Soviet years, though she heard it had since been restored to its beauty.</p>
+<p>She once wrote a piece for The West Australian about what Australia had meant to her, and said she had calls from many old soldiers afterwards (the article itself is still to be found). On 1 November 2006, aged 79, she recorded an hour-long interview with John Bannister at her home in the Jewish community's retirement village in Dianella, for the State Library of WA and the Jewish Historical and Genealogical Society of WA. She called the village "like a kibbutz", praised the South African newcomers who built up Carmel School, and summed up her advice in a word: friends.</p>
+<p>Eve Finkelstein died on 24 August 2017, aged 90.</p>
+</div><div class="pics">
+<div class="panel"><h3>Listen to Eve</h3>
+<p style="margin:0 0 10px">The full interview, audio and 27-page transcript, is free online.</p>
+<p style="margin:0 0 6px"><a href="https://encore.slwa.wa.gov.au/iii/encore/record/C__Rb2648027">State Library of WA record, OH3566/4</a></p>
+<p style="margin:0"><a href="https://purl.slwa.wa.gov.au/slwa_b2648027_3.pdf">Transcript (PDF)</a></p>
+</div>
+</div></section>
+
+<section class="end" id="sources"><div>
+<h2>Where the records and the memories differ</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>What we have</th></tr></thead><tbody>
+<tr><td data-l="Question">Birthplace</td><td data-l="What we have">Her passport says Varnsdorf; she spoke of coming from Rumburg. The family lived in Rumburk by 1932, and both towns used the Rumburk Jewish register.</td></tr>
+<tr><td data-l="Question">Birth date</td><td data-l="What we have">Her own passport reads 18.2.1927; the child line in Trudy's passport looks like 28.II.1927. The 18th is the clearer reading.</td></tr>
+<tr><td data-l="Question">Meeting Ralph</td><td data-l="What we have">At the Embassy Ballroom. The 2006 interview does not mention it, but in the family video (about 1990) Eve and Ralph both describe meeting there on a Friday night.</td></tr>
+<tr><td data-l="Question">Lederer uncles</td><td data-l="What we have">She recalled a grandmother with nine sons; the registers now show eight sons and two daughters (1888–1905). She said her father's brothers were "everybody gone", but she also spoke of one in Canada. Emil reached Canada in 1938 and Hans reached Israel; Fritz appears among Holocaust victims. Her artist uncle in Canada was Emil: Wilma Iggers called him "an artist by inclination", though he earned his living farming and in a grocery.</td></tr><tr><td data-l="Question">Grandfather's name</td><td data-l="What we have">Every register, including the 1888 marriage at Gablonz, gives Wilhelm Lederer, married to Pauline Klein. The Leo Baeck Institute finding aid calls Emil's parents Otto and Paula; Otto was really one of Emil's brothers. Wilhelm's own 1863 birth entry (Čistá register, No. 240) confirms the name Wilhelm.</td></tr><tr><td data-l="Question">Great-grandmother's name</td><td data-l="What we have">Ernie's and Hans's birth entries call Wilhelm's mother Anna née Bleier; Karl's and Emil's call her Franziska. Wilhelm's own birth and his parents' 1853 marriage both say Franziska.</td></tr>
+<tr><td data-l="Question">The ship</td><td data-l="What we have">The Flaminia story belongs to a later trip: that ship sailed Genoa to Australia only from 1955. In 1939 it was the Esquilino. Eve said it was the last ship Mrs Rosenwax met and that it was lost on the way back, and she says it again in the family video. A ship record matching the Esquilino says she was broken up at Dalmuir in March 1946, so she was not sunk then.</td></tr>
+<tr><td data-l="Question">Farewell at Prague station</td><td data-l="What we have">In the video Eve names her uncle Emil, with his wife and daughter, at the station in August 1939. Emil's family had left for Canada at the end of October 1938 (his letter from Antwerp is dated 31 October), so this is another relative or a merged memory.</td></tr>
+<tr><td data-l="Question">War on the train</td><td data-l="What we have">She remembered news of the war reaching them on the train to Italy. The passports were stamped into Italy on 27 August; the war began on 1 September, so the news probably reached them in Genoa or on the local train to Nervi.</td></tr>
+</tbody></table></div>
+</div><div>
+<h2>Sources</h2>
+<ul>
+<li>Interview with Eva Charlotte Finkelstein by John Bannister, 1 Nov 2006, State Library of WA OH3566/4, with the Jewish Historical and Genealogical Society of WA.</li>
+<li>"The Stein Connection", family video interviews with Ralph and Eve filmed by their son Paul about 1990, when Eve was 63 and Ralph 70 (transcripts made by Jay, 2026; audio-transcription slips such as "Barnsdorf" for Varnsdorf and "Komotow" for Chomutov corrected here).</li>
+<li>National Archives of Australia: PP9/4 Lederer Ernst (1939 passports); A12508 13/175 (arrival); A715 6/2338 (naturalisation).</li>
+<li>National Archives, Prague, Jewish registers: Čistá–Wallisgrün 1840–67 (inv. 257: Wilhelm's birth, scan 89, no. 240; Juda Lederer and Franziska Bleier's marriage, scan 119, 1853 no. 38); Rumburk births 1894–1917; Chomutov births and marriages; Nový Bydžov births and marriages.</li>
+<li>Jablonec nad Nisou marriages (inv. 652) and Česká Lípa births (inv. 239, 245), via the JewishGen Czech indexes.</li>
+<li>Leo Baeck Institute, New York, Lederer Family Collection AR 25911, box 1, folders 1–3: Emil's letters 1938–40 and 1987, and Paula's poems and plays (English translation made for the family, December 2026).</li>
+<li>Hamilton Jewish News, September 2023: Wilma Iggers, "Living History: The 1938 flight from Nazi Czechoslovakia".</li>
+<li>holocaust.cz, Rosa (Růžena) Samuelová. Yad Vashem Central Database of Shoah Victims' Names (Terezín Memorial Book), Jakub and Hildegarda Spitzkopf.</li>
+<li>Karl Stevens, family interview recorded in Perth, May 1992 (transcript made by Jay, 2026).</li>
+<li>Czech Military Archive (VÚA Praha) card of Karel Spitzkopf, ev. no. 788236; Czech refugee index (CRTF) entries for Karl and Mella Spitzkopf (Stevens).</li>
+<li>Trove newspapers: engagement, wedding, family notices.</li>
+<li>AJHS Karrakatta burial records; 2/2 Commando Courier.</li>
+</ul>
+<p class="src" style="margin-top:14px">Next leads: what became of Josef, Paul and Elsa; why Hildegard and Jakob were in Tábor in 1942; when Paula and Wilhelm died; Hans Lederer in Palestine; Otto Smrczek, whose First World War death Paula mourned in a poem; and the Otto/Wilhelm conflict over Emil's father (Austro-Hungarian WWI casualty lists, Warnsdorf address books, Ernie's naturalisation file NAA A435 1945/4/885), and Eve's article in The West Australian.</p>
+</div></section>
+
+</div></main>
+<footer class="band"><div class="wrap">Compiled for the family from the Finkelstein research project, December 2026. Photographs: State Library of Western Australia (personal use only) and National Archives of Australia.</div></footer>
+</body>
+</html>

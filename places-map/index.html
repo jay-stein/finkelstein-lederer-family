@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finkelstein family places</title>
+<meta name="claude:search" content="An interactive map of the places in one family's history, from villages in the old Russian Empire through Palestine to Western Australia. Markers show which places are confirmed by records, which come from family papers and which are still only leads, with a table of the records behind each place. It works like an atlas page or a migration route map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: quiet, careful, a family atlas; every place states how sure we are.
+IDEA: a ship's passage chart with an atlas plate of the old country.
+PICTURE: the route map itself, Podolia to Perth, with an inset of the Russian Empire towns.
+COLOUR and TYPE: white paper, sea in pale slate, land in warm grey, one deep red route; Libre Franklin + Source Serif.
+LAYOUT: title, the old-country plate large, the whole journey beneath, then a ruled table of places and records.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#1b1f24,#e8eaed);--mute:light-dark(#5b636d,#9aa3ad);--rule:light-dark(#d9dce0,#2c333b);--sea:light-dark(#dfe8ee,#16222c);--land:light-dark(#ece8e0,#262b31);--edge:light-dark(#c9c2b5,#3a424b);--route:light-dark(#b3261e,#ff6b5e);--rec:light-dark(#1b1f24,#f2f3f5);--fam:light-dark(#8a6d1f,#e0b84f);--lead:light-dark(#6b7480,#8f98a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,5vw,50px)/1.05 "Libre Franklin",system-ui,sans-serif;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+h2{font:600 22px/1.2 "Libre Franklin",system-ui,sans-serif;margin:0 0 6px}
+.lede{max-width:66ch;margin:0;color:var(--mute);font-size:17px}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;font:14px/1.3 "Libre Franklin",system-ui,sans-serif}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:13px;height:13px;border-radius:50%;display:inline-block;flex:none}
+.d-rec{background:var(--rec)}.d-fam{background:var(--fam)}.d-lead{background:transparent;border:2px dashed var(--lead)}
+.ln{width:26px;height:0;border-top:2.5px solid var(--route);display:inline-block}.ln.dash{border-top-style:dashed}
+.plate{border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--sea)}
+.fig{position:relative;height:clamp(380px,58vh,600px)}
+.fig.world{height:clamp(320px,44vh,460px)}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;background:var(--bg);border-top:1px solid var(--rule);font:13px/1.4 "Libre Franklin",system-ui,sans-serif;color:var(--mute)}
+.grid{display:grid;gap:28px}
+.sub{margin:0 0 12px;color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:600 13px/1.3 "Libre Franklin",system-ui,sans-serif;text-align:left;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.st{font:600 12px/1 "Libre Franklin",system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+tr.hit td{background:light-dark(#fbf3f2,#241a19)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.err{padding:40px;font:15px "Libre Franklin",sans-serif;color:var(--mute)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font:600 12px "Libre Franklin",sans-serif}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band" style="padding-bottom:12px">
+  <p style="margin:0 0 12px;font-size:15px"><a href="../home/">Family history home</a></p>
+  <h1>From Podolia to Perth</h1>
+  <p class="lede">Where the Finkelsteins were born, lived and travelled, from the Russian Empire through Palestine to Western Australia, with Ralph's mother's family, the Lachbergs, from Riga by way of London, and Ralph's wife Eve's family, the Lederers, from Bohemia. Each place shows how sure we are, and the table below gives the record behind it. Drag or scroll to zoom the maps.</p>
+  <div class="key" aria-label="Map key">
+    <span><i class="dot d-rec"></i>Confirmed by a record</span>
+    <span><i class="dot d-fam"></i>Family papers only</span>
+    <span><i class="dot d-lead"></i>Possible lead, unconfirmed</span>
+    <span><i class="ln"></i>Known journey</span>
+    <span><i class="ln dash"></i>Likely path, not recorded</span>
+  </div>
+</header>
+<main class="band grid" style="padding-top:12px">
+  <section>
+    <h2>The old country</h2>
+    <p class="sub">Podolia, Kherson province and Bessarabia, in today's Ukraine and Moldova.</p>
+    <div class="plate"><div class="fig" id="mapOld" role="img" aria-label="Map of family places in Ukraine and Moldova"></div>
+      <div class="cap"><span>Kamenets-Podolsk is now Kamianets-Podilskyi; Ananiev is Ananyiv; Odessa is Odesa.</span><span>Borders shown are today's.</span></div></div>
+  </section>
+  <section>
+    <h2>Eve's family in Bohemia, and the escape in 1939</h2>
+    <p class="sub">The Lederers, Samuels, Kleins and Freunds of northern Bohemia, and the route Ernst, Trudy and Eve took out of the Protectorate on 27 August 1939, through Austria to Genoa.</p>
+    <div class="plate"><div class="fig" id="mapCz" role="img" aria-label="Map of the Lederer family's places in Bohemia and their 1939 route to Genoa"></div>
+      <div class="cap"><span>German place names in brackets are those used in the records. Kuzová and Vintířov are placed approximately; Heinrich Samuel's home village is uncertain (Vintířov or Údlice).</span><span>Route through Prague, Kaplice, Arnoldstein and Milan to Genoa.</span></div></div>
+  </section>
+  <section>
+    <h2>The whole journey</h2>
+    <p class="sub">Odessa to Kastina in the 1890s, then Palestine to Fremantle between 1902 and 1913. Jean Lachberg's parents came from Riga to London's East End by 1891, and the family sailed from London to Fremantle on the Australind in May 1912. Eve Lederer and her parents sailed from Genoa by way of Colombo, reaching Fremantle on 30 November 1939.</p>
+    <div class="plate"><div class="fig world" id="mapWorld" role="img" aria-label="Map of the route from Ukraine through Palestine to Western Australia"></div>
+      <div class="cap"><span>Sea routes are drawn through Istanbul, Gibraltar and the Suez Canal, the usual passages then. Harry came on the Koenigin Luise in 1902 and the family on the Seydlitz in 1913.</span></div></div>
+  </section>
+  <section>
+    <h2>Places and the records behind them</h2>
+    <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Place</th><th>Today</th><th>Who and when</th><th>Source</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Updated 9 December 2026 from the project's research. Selecting a map marker highlights its row.</p>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+<script>
+{
+const P=[
+ {id:'kam',n:'Kamenets-Podolsk ("Kovalsk")',now:'Kamianets-Podilskyi, Ukraine',c:[26.585,48.678],s:'rec',who:'Benjamin Baruch born 20 Sep 1846, in a village his 1916 form spells "Kovalsk" (not yet identified)',src:'NAA PP14/3, item 4277228 (WA alien registration, 1916)',pos:'left'},
+ {id:'kit',n:'Kitaygorod',now:'Kytaihorod, Ukraine (approx.)',c:[26.80,48.64],s:'lead',who:'A Borabash household in 1850 (Aron and Isaya, sons of Srul). Etti\'s maiden name was Burabash; any link is unproven',src:'JewishGen Ukraine Revision Lists, Group 2 (DAKhmO 226/80/966)',pos:'bottom'},
+ {id:'bes',n:'Bessarabia',now:'Moldova (Chișinău shown)',c:[28.863,47.010],s:'fam',who:'Shimon (Sam) born about 1874, according to the family papers',src:'Finkelsteins.docx',pos:'left'},
+ {id:'ana',n:'Ananiev',now:'Ananyiv, Ukraine',c:[29.969,47.722],s:'rec',who:'George (Getsa) born 10 Aug 1876; the family\'s home town in the papers',src:'NAA A1 1916/29439 (George\'s naturalisation)',pos:'top'},
+ {id:'ode',n:'Odessa',now:'Odesa, Ukraine',c:[30.723,46.482],s:'rec',who:'Etti born 1 Sep 1849; Harry born 21 Oct 1882; Benjamin Baruch sailed from here. Possible: birth record 1102 of 1882 (Avrum)',src:'NAA PP14/3 item 4277229; NAA A1 1907/5152; JewishGen Odessa Birth Index',pos:'right'},
+ {id:'jer',n:'Jerusalem',now:'Jerusalem',c:[35.235,31.778],s:'rec',who:'Edith and Jacob (George\'s children) born here',src:'AJHS burial records',pos:'right'},
+ {id:'pet',n:'Petah Tikva (Mulabbis)',now:'Petah Tikva, Israel',c:[34.887,32.087],s:'lead',who:'Sara (about 1890) and Isaac (about 1893) Finkelshtein, children of a "Rukh"; may not be this family',src:'FamilySearch, Ottoman population registers',pos:'top'},
+ {id:'kas',n:'Kastina (Be\'er Tuvia)',now:'Be\'er Tuvia, Israel',c:[34.721,31.733],s:'rec',who:'William George born 14 Oct 1898; George farmed here until he sold up for £250 in 1913, when the settlement was in financial crisis and the Jewish National Fund was paying departing farmers to leave',src:'NAA B883 (William\'s WWII file); 1932 bankruptcy report',pos:'left'},
+ {id:'rig',n:'Riga',now:'Riga, Latvia',c:[24.105,56.949],s:'rec',who:'Jean\'s parents Raphael (born about 1869) and Sarah (about 1870) Lachberg were both born here; so was a Wolf Lachberg (about 1883) living with them in 1901',src:'1901 England census, St George in the East (FamilySearch, household 552442)',pos:'right'},
+ {id:'lon',n:'London (East End)',now:'Tower Hamlets, London',c:[-0.055,51.512],s:'rec',who:'Jean (Bubba) born about 1897-98 in Whitechapel; listed as "Jane", age 3, in the 1901 census with parents Raphael (painter and paperhanger) and Sarah, and siblings Wolf (10), Dora (5) and Rose (2), in St George in the East. Brother Maurice born at Mile End 1905. Raphael died April 1907, aged 35-36, buried Edmonton (H-5). Sarah married Myer Jacobs (probably) at Mile End in 1909 and took the family to Perth in 1910',src:'1901 census (FamilySearch); FreeBMD indexes; Australian Dictionary of Biography; Federation of Synagogues burial index',pos:'left'},
+ {id:'var',n:'Varnsdorf (Warnsdorf)',now:'Varnsdorf, Czech Republic',c:[14.618,50.911],s:'rec',who:'Eve\'s father Ernst Lederer born 20 May 1901; Eve (Eva Charlotte) born 18 Feb 1927. Ernst was a tailor here, and the couple were domiciled here after their 1926 marriage',src:'Rumburk Jewish births register (National Archives Prague); Eva\'s 1939 passport, NAA PP9/4 (1332374)',pos:'right'},
+ {id:'rum',n:'Rumburk (Rumburg)',now:'Rumburk, Czech Republic',c:[14.557,50.952],s:'rec',who:'The Jewish congregation Varnsdorf belonged to; Ernst\'s birth was registered here. Trudy\'s 1932 passport was issued here, and the family lived here before Prague',src:'Rumburk Jewish births register; Gertrud\'s passport, NAA PP9/4',pos:'top'},
+ {id:'cho',n:'Chomutov (Komotau)',now:'Chomutov, Czech Republic',c:[13.418,50.461],s:'rec',who:'Eve\'s mother Gertrud (Trudy) Samuel born 26 Jul 1903 (her passport says 26 Aug); Ernst and Trudy married here 25 Jul 1926. Her father Heinrich Samuel, a merchant here, was born here 5 Dec 1867',src:'Chomutov Jewish births and marriages registers (National Archives Prague)',pos:'left'},
+ {id:'kuz',n:'Kuzová (Wallisgrün)',now:'Kuzová, Podbořany area, Czech Republic (approx.)',c:[13.33,50.20],s:'rec',who:'Home of Eve\'s great-grandparents Juda Lederer and Anna née Bleier, parents of Wilhelm Lederer; Ernst\'s legal home (domicile) in 1901. It has no Jewish registers of its own online; the nearest are Čistá and Kolešovice, Rakovník district (a lead only)',src:'Rumburk Jewish births register, 1901',pos:'left'},
+ {id:'vin',n:'Vintířov (Winteritz)?',now:'Vintířov, Kadaň district, Czech Republic (approx.)',c:[13.27,50.32],s:'lead',who:'Uncertain, possibly Údlice instead. Trudy\'s 1903 birth entry seems to give Heinrich Samuel\'s legal home (domicile) as Winteritz, but his 1895 marriage record reads Eidlitz (Údlice). He died in Prague on 5 Aug 1939',src:'Chomutov Jewish births register, 1903; Prague police file (holocaust.cz)',pos:'bottom'},
+ {id:'udl',n:'Údlice (Eidlitz)?',now:'Údlice, near Chomutov, Czech Republic',c:[13.457,50.441],s:'lead',who:'Possibly Heinrich Samuel\'s legal home (domicile), as his 1895 marriage record reads; the 1903 record seems to say Winteritz',src:'Nový Bydžov Jewish marriage register, 1895',pos:'bottom'},
+ {id:'jic',n:'Jičín (Gitschin)',now:'Jičín, Czech Republic',c:[15.352,50.437],s:'rec',who:'Home of Ernst\'s mother Paula (Pauline) Klein\'s parents, Moses Klein and Franziska née Winternitz; Eve\'s passport seems to give her domicile as Jičín',src:'Rumburk Jewish births register; Eva\'s passport, NAA PP9/4',pos:'right'},
+ {id:'nby',n:'Nový Bydžov',now:'Nový Bydžov, Czech Republic',c:[15.491,50.241],s:'rec',who:'Recorded ancestral home going back to about 1780: Rosa\'s Freund, Pollak and Schick forebears lived in the Judengasse (Jewish street), at houses 5, 9, 15, 22 and 24, and her parents Moritz Freund (born 1841) and Charlotte Pollak (born 1846) were both born here. Trudy\'s mother Rosa Samuel née Freund born 15 Nov 1874 (daughter of Moritz Freund and Charlotte née Pollak); she married Heinrich Samuel in the synagogue here about 27 Aug 1895. Widowed in Prague, Rosa was deported to Terezín in Dec 1942 and murdered at Auschwitz after Dec 1943',src:'Nový Bydžov Jewish registers (births and marriages); Prague police file and victims database (holocaust.cz)',pos:'right'},
+ {id:'pra',n:'Prague',now:'Praha, Czech Republic',c:[14.421,50.088],s:'rec',who:'The Lederers lived here by 1939. Eve\'s passport issued 8 May 1939; Australian visa granted 14 Jul 1939. Trudy\'s parents moved here in Nov 1938',src:'NAA PP9/4 (1939 passports); holocaust.cz',pos:'bottom'},
+ {id:'kap',n:'Kaplice (Kaplitz)',now:'Kaplice, Czech Republic',c:[14.496,48.738],s:'rec',who:'The Lederers left the Protectorate here on 27 Aug 1939, days before the war began',src:'Exit stamps in the 1939 passports, NAA PP9/4',pos:'right'},
+ {id:'arn',n:'Arnoldstein',now:'Arnoldstein, Austria',c:[13.707,46.548],s:'rec',who:'Crossed from the German Reich into Italy, 27 Aug 1939',src:'Passport stamps, NAA PP9/4',pos:'right'},
+ {id:'gen',n:'Genoa',now:'Genova, Italy',c:[8.934,44.407],s:'rec',who:'British visa from Milan 9 Oct 1939; Ernst, Trudy and Eve sailed from Genoa on the Lloyd Triestino liner Esquilino on 21 Oct 1939',src:'NAA PP9/4; NAA A12508 13/175 (arrival list)',pos:'left'},
+ {id:'col',n:'Colombo',now:'Colombo, Sri Lanka',c:[79.85,6.93],s:'rec',who:'The Esquilino called here 17 Nov 1939 on the way to Fremantle',src:'Passport stamps, NAA PP9/4',pos:'top'},
+ {id:'fre',n:'Fremantle',now:'Fremantle, WA',c:[115.745,-32.056],s:'rec',who:'Harry arrived 15 Mar 1902 on the Koenigin Luise; Benjamin Baruch ("Barouch", 55) and Etti came with George ("Getsy", 39), Sarah (37) and eight children on the North German Lloyd SS Seydlitz, boarding at Port Said and arriving 30 Dec 1913 (their 1916 forms say 25 Dec 1911); a Finkelstein boy aged 12, a Russian Jew, landed from Port Said on the Oceanien, 9 Feb 1912; the Lachbergs from London about 1910 (ship not found), and Jean\'s brother William (Wolf) Lachberg on the Orama in 1914; Ernst, Trudy and Eve Lederer on 30 Nov 1939 on the Esquilino',src:'NAA naturalisation and alien files; NAA A12508 13/175; NAA K269 passenger lists (Seydlitz 30 Dec 1913, item 11616104; Oceanien 9 Feb 1912, item 11561766); UK outgoing passenger lists, 21 May 1914 (Orama)',pos:'left'},
+ {id:'per',n:'Perth',now:'Perth, WA',c:[115.861,-31.952],s:'rec',who:'Benjamin Baruch died 1920 and Etti 1929, both buried at Karrakatta; Ralph born 1920 in Bulwer St; Ernst, Trudy and Eve Lederer living at 53 Chelmsford Rd, Mount Lawley, in Dec 1947',src:'WA death index; AJHS; Ralph\'s papers; West Australian, Dec 1947 engagement notice (Trove 46826989)',pos:'right'},
+ {id:'woo',n:'Wooroloo',now:'Wooroloo, WA',c:[116.31,-31.80],s:'rec',who:'Benjamin (junior) died at the sanatorium, 3 Jul 1916',src:'WA death index (Northam 4900128/1916)',pos:'top'},
+ {id:'kwo',n:'Kwolyin',now:'near Bruce Rock, WA',c:[117.75,-31.93],s:'rec',who:'George\'s farm; the Youndegin meteorite was found on "Finkelstein\'s farm" in 1929',src:'Mineralogical Magazine, 1938',pos:'right'},
+ {id:'sha',n:'Shackleton',now:'near Bruce Rock, WA',c:[117.85,-31.87],s:'rec',who:'Benjamin (junior) and Harry farmed here from about 1912, each with about 450 acres under crop in 1915; Harry sat on the East Avon (1917) and Bruce Rock (1919) road boards. After Benjamin died in 1916, his executors Harry and Samuel held his 1,000-acre farm until it was sold by tender in 1934',src:'Trove: Eastern Recorder 1913-1917; Daily News 14 Dec 1916 (probate); Bruce Rock Post 1919; Sunday Times 11 Nov 1934',pos:'top'},
+ {id:'law',n:'Lawlers and Mulline',now:'Goldfields, WA',c:[120.54,-28.09],s:'rec',who:'Harry worked as a miner before 1907',src:'NAA A1 1907/5152',pos:'right'}
+];
+const LABEL={rec:'Confirmed',fam:'Family papers',lead:'Possible lead'};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const tb=document.querySelector('#tbl tbody');
+tb.innerHTML=P.map(p=>`<tr id="row-${p.id}"><td>${esc(p.n)}</td><td>${esc(p.now)}</td><td>${esc(p.who)}</td><td>${esc(p.src)}</td><td><span class="st"><i class="dot d-${p.s}"></i>${LABEL[p.s]}</span></td></tr>`).join('');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const byId=Object.fromEntries(P.map(p=>[p.id,p.c]));
+const land=[byId.kam,byId.ana,byId.ode];
+const sea1=[byId.ode,[29.05,41.15],[26.4,40.1],[26.0,37.5],[29.5,34.2],[34.6,31.95],byId.kas];
+const land2=[[24.105,56.949],[13.4,54.5],[8.0,53.6],[-0.055,51.512]];
+const sea3=[[0.6,51.4],[-5.0,49.6],[-9.6,43.0],[-9.4,37.0],[-5.6,36.0],[3.0,37.2],[12.0,37.3],[25.0,33.5],[32.35,31.25],[32.55,29.95],[34.6,26.5],[43.4,12.6],[45.2,12.0],[79.85,6.93],[100,-12],[115.745,-32.056]];
+const sea2=[byId.kas,[32.35,31.25],[32.55,29.95],[34.6,26.5],[43.4,12.6],[45.2,12.0],[79.85,6.93],[100,-12],byId.fre];
+const flee=[byId.pra,byId.kap,[14.0,47.8],byId.arn,[12.3,45.6],[9.2,45.46],byId.gen];
+const sea4=[byId.gen,[9.8,41.5],[12.2,38.6],[15.65,38.2],[20.5,35.5],[32.35,31.25],[32.55,29.95],[34.6,26.5],[43.4,12.6],[45.2,12.0],byId.col,[100,-12],byId.fre];
+const charts=[];
+function colors(){return{sea:css('--sea'),land:css('--land'),edge:css('--edge'),route:css('--route'),rec:css('--rec'),fam:css('--fam'),lead:css('--lead'),ink:css('--ink'),bg:css('--bg')}}
+function pts(list,k,showLabel){return list.map(p=>({name:p.n,id:p.id,value:p.c,symbolSize:p.s==='lead'?11:12,
+ itemStyle:p.s==='lead'?{color:'rgba(0,0,0,0)',borderColor:k.lead,borderWidth:2,borderType:'dashed'}:{color:p.s==='rec'?k.rec:k.fam,borderColor:k.bg,borderWidth:1.5},
+ label:{show:showLabel,position:p.pos,formatter:p.n.replace(/ \(.*\)$/,''),color:k.ink,fontFamily:'Libre Franklin, sans-serif',fontSize:12,fontWeight:600,textBorderColor:k.bg,textBorderWidth:3}}))}
+function opt(view,k){
+ const old=view==='old',cz=view==='cz';
+ if(cz)return czOpt(k);
+ const list=old?P.filter(p=>p.c[1]>45&&p.c[0]>24):P.filter(p=>['ode','kas','fre','per','kwo','law','ana','kam','lon','rig','sha','pra','gen','col'].includes(p.id));
+ const lines=old?[{coords:land,dash:true}]:[{coords:land,dash:true},{coords:sea1},{coords:sea2},{coords:sea3,dash:true},{coords:land2,dash:true},{coords:flee},{coords:sea4}];
+ return{backgroundColor:k.sea,animation:false,
+  tooltip:{trigger:'item',confine:true,backgroundColor:k.bg,borderColor:k.edge,textStyle:{color:k.ink,fontSize:13},extraCssText:'max-width:280px;white-space:normal',
+   formatter:x=>{const p=P.find(q=>q.id===x.data?.id);return p?`<b>${esc(p.n)}</b><br>${esc(p.who)}<br><span style="opacity:.7">${LABEL[p.s]}</span>`:''}},
+  geo:{map:'world',roam:true,center:old?[28.6,47.6]:[72,12],zoom:old?40:1.25,scaleLimit:{min:1,max:120},
+   itemStyle:{areaColor:k.land,borderColor:k.edge,borderWidth:.6},emphasis:{itemStyle:{areaColor:k.land},label:{show:false}},label:{show:false},silent:true},
+  series:[
+   ...lines.map(l=>({type:'lines',coordinateSystem:'geo',polyline:true,silent:true,data:[{coords:l.coords}],lineStyle:{color:k.route,width:2.5,type:l.dash?'dashed':'solid',opacity:.9,curveness:0},zlevel:1})),
+   {type:'scatter',coordinateSystem:'geo',data:pts(list,k,old),zlevel:2},
+   ...(old?[]:[{type:'scatter',coordinateSystem:'geo',data:pts(P.filter(p=>['ode','kas','fre','lon','rig'].includes(p.id)),k,true),zlevel:3}])
+  ]};
+}
+function czOpt(k){
+ const ids=['var','rum','cho','kuz','vin','udl','jic','nby','pra','kap','arn','gen'];
+ return{backgroundColor:k.sea,animation:false,
+  tooltip:{trigger:'item',confine:true,backgroundColor:k.bg,borderColor:k.edge,textStyle:{color:k.ink,fontSize:13},extraCssText:'max-width:280px;white-space:normal',
+   formatter:x=>{const p=P.find(q=>q.id===x.data?.id);return p?`<b>${esc(p.n)}</b><br>${esc(p.who)}<br><span style="opacity:.7">${LABEL[p.s]}</span>`:''}},
+  geo:{map:'world',roam:true,center:[12.4,47.7],zoom:20,scaleLimit:{min:1,max:120},
+   itemStyle:{areaColor:k.land,borderColor:k.edge,borderWidth:.6},emphasis:{itemStyle:{areaColor:k.land},label:{show:false}},label:{show:false},silent:true},
+  series:[{type:'lines',coordinateSystem:'geo',polyline:true,silent:true,data:[{coords:flee},{coords:[byId.gen,[9.8,41.5],[10.6,40.0]]}],lineStyle:{color:k.route,width:2.5,type:'solid',opacity:.9},zlevel:1},
+   {type:'scatter',coordinateSystem:'geo',data:pts(P.filter(p=>ids.includes(p.id)),k,true),zlevel:2}]};
+}
+function draw(){
+ if(!window.echarts||!echarts.getMap||!echarts.getMap('world')){document.getElementById('mapOld').innerHTML='<p class="err">The map could not load. The table below lists every place.</p>';return}
+ const k=colors();
+ [['mapOld','old'],['mapCz','cz'],['mapWorld','world']].forEach(([el,v],i)=>{
+  if(!charts[i]){charts[i]=echarts.init(document.getElementById(el),null,{renderer:'canvas'});
+   charts[i].on('click',x=>{const id=x.data&&x.data.id;if(!id)return;document.querySelectorAll('tr.hit').forEach(r=>r.classList.remove('hit'));const r=document.getElementById('row-'+id);if(r){r.classList.add('hit');r.scrollIntoView({behavior:'smooth',block:'nearest'})}});}
+  charts[i].setOption(opt(v,k),true);
+ });
+}
+draw();
+const ro=new ResizeObserver(()=>charts.forEach(c=>c&&c.resize()));
+ro.observe(document.body);
+const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',draw);
+}
+</script>
+</body>
+</html>

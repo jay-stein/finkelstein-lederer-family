@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eve Lederer&#39;s family tree</title>
+<meta name="claude:search" content="A pedigree chart of Eve Lederer's Bohemian Jewish ancestry, with the earliest generations at the top and descent down to her grandson, with brothers and sisters beside each line. Four colour-coded sides (Lederer, Bleier, Klein/Winternitz, Samuel/Freund) show which people are proven from registers and which readings are uncertain. Below the tree sit a source register for every person, known brothers and sisters, conflicts between records and next leads. Also known as an ancestor chart or family tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday family history, calm and exact, made to be studied and shared
+   IDEA a genealogist's pedigree sheet drawn from the Bohemian Jewish registers: couples as entries, every name sourced
+   PICTURE the ancestor tree itself, earliest generation at the top, four sides in four inks, running down to Jay
+   COLOUR white paper; ink; Lederer blue, Bleier violet, Klein brick, Samuel/Freund teal; night is the same on charcoal
+   TYPE Source Serif 4 for names and titles, Source Sans 3 for text
+   LAYOUT title and legend across the top, the tree full width with a generation ruler at its left, then register, siblings, conflicts, leads */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171b);--card:light-dark(#ffffff,#1d2026);--ink:light-dark(#1b1c20,#ebe8e2);--mut:light-dark(#5d5f66,#a4a6ad);--line:light-dark(#c9cbd1,#3b3f47);--wire:light-dark(#8c9098,#6c717b);--l:light-dark(#22578a,#7fb3e6);--b:light-dark(#76449a,#c39ae2);--k:light-dark(#a8441f,#ef9a74);--f:light-dark(#11726a,#6fd0c4);--x:light-dark(#55585f,#b5b7bd);--hl:light-dark(#fff3b0,#4a4220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.nm{font-family:"Source Serif 4",Georgia,serif}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px}
+a{color:var(--l)}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.lede{font-size:17px;max-width:62ch;margin:0}
+.key{display:grid;gap:8px;font-size:14px}
+.sides{display:flex;flex-wrap:wrap;gap:6px 14px}
+.sw{display:inline-flex;align-items:center;gap:6px}
+.sw i{width:14px;height:14px;border-radius:3px;background:var(--c)}
+.sts{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;border:2px solid var(--c,var(--ink));background:var(--c,var(--ink))}
+.dot.u{background:transparent}
+.dot.f{background:transparent;border-style:dashed}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-top:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bar p{margin:0;color:var(--mut);font-size:14px}
+button.tg{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.tg:focus-visible,.p:focus-visible{outline:3px solid var(--l);outline-offset:2px}
+.box{overflow-x:auto;border-block:1px solid var(--line);padding:18px 0 22px;-webkit-overflow-scrolling:touch}
+.tw{display:grid;grid-template-columns:118px max-content;column-gap:10px;width:max-content;margin:0 auto;padding:0 12px}
+.rul{display:flex;flex-direction:column;justify-content:flex-end}
+.rg{height:150px;display:flex;flex-direction:column;justify-content:center;border-top:1px dashed var(--line);font-size:13px;line-height:1.25;color:var(--mut)}
+.rg b{color:var(--ink);font-size:14px}
+.rul.a .rg{height:150px;padding-bottom:26px}
+.rul.a .rg:last-child{height:124px;padding-bottom:0}
+.rul.d .rg{padding-top:26px}
+.n{display:flex;flex-direction:column;align-items:center}
+.par{display:flex;align-items:flex-end}
+.par>.n{position:relative;padding:0 5px 26px}
+.par>.n::after{content:"";position:absolute;left:calc(50% - 1px);bottom:0;height:26px;border-left:2px solid var(--wire)}
+.par>.n::before{content:"";position:absolute;left:0;right:0;bottom:13px;border-top:2px solid var(--wire)}
+.par>.n:first-child::before{left:50%}
+.par>.n:last-child::before{right:50%}
+.par>.n:only-child::before{display:none}
+.c{width:178px;height:124px;border:1px solid var(--line);border-radius:8px;background:var(--card);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.c.one{justify-content:center}
+.p{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:6px 9px 5px;background:color-mix(in srgb,var(--c) 11%,var(--card));border-bottom:1px solid color-mix(in srgb,var(--c) 22%,var(--card))}
+.c.one .p{flex:1;display:flex;flex-direction:column;justify-content:center;border:0}
+.p:hover{background:color-mix(in srgb,var(--c) 20%,var(--card))}
+.nm{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm span{overflow:hidden;text-overflow:ellipsis}
+.p.uu .nm span{font-style:italic;font-weight:500}
+.dt{display:block;font-size:13px;line-height:1.3;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:16px}
+.m{margin-top:auto;padding:3px 9px 5px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw{position:relative}
+.sb{position:absolute;top:0;height:124px;width:270px;border:1px dashed color-mix(in srgb,var(--c) 55%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--c) 6%,var(--card));padding:6px 10px;font-size:13px;line-height:1.3;overflow:hidden}
+.sb.L{right:calc(100% + 30px)}
+.sb.R{left:calc(100% + 30px)}
+.sb::before{content:"";position:absolute;top:var(--y);width:30px;border-top:2px dashed var(--wire)}
+.sb.L::before{left:100%}
+.sb.R::before{right:100%}
+.sb b{display:block;font:700 14px "Source Serif 4",Georgia,serif;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:1px 10px}
+.sb li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb li i{font-style:normal;color:var(--mut)}
+.sb small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.desc{display:flex;flex-direction:column;align-items:center}
+.stem{height:13px;border-left:2px solid var(--wire)}
+.kids{display:flex}
+.k{position:relative;padding:13px 5px 0;display:flex;flex-direction:column;align-items:center}
+.k::after{content:"";position:absolute;left:calc(50% - 1px);top:0;height:13px;border-left:2px solid var(--wire)}
+.k::before{content:"";position:absolute;top:0;left:0;right:0;border-top:2px solid var(--wire)}
+.k:first-child::before{left:50%}
+.k:last-child::before{right:50%}
+.k:only-child::before{display:none}
+.k .k{padding-top:26px}
+.k .k::after{height:26px}
+.ghost{width:178px;height:150px}
+.hl{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--hl)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.hl{animation:none;background:var(--hl)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+#reg tbody tr[id]{cursor:pointer}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+tr.gen td{background:color-mix(in srgb,var(--ink) 5%,var(--bg));font:700 15px "Source Serif 4",serif;padding-top:14px}
+td.who{font-weight:600;width:24%}
+td.who .dot{margin-right:7px;vertical-align:-1px}
+td.st{white-space:nowrap;width:9em}
+td.sr{color:var(--mut);font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.fam{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--card)}
+.fam ul{margin:6px 0 0;padding-left:18px}
+.fam li{margin:3px 0}
+.fam p{margin:0;color:var(--mut);font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+ol.leads{padding-left:20px;margin:0}
+ol.leads li{margin:0 0 8px}
+.foot{color:var(--mut);font-size:14px}
+@media(max-width:900px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font:400 13px "Source Sans 3",sans-serif}.stack tr.gen td{padding-inline-start:0}.stack tr.gen td::before{display:none}}
+
+/* record drill-down */
+dialog.dr{padding:0;border:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(820px,100vw);max-width:100vw;background:var(--bg);color:var(--ink);box-shadow:-8px 0 32px rgb(0 0 0/.25)}
+dialog.dr::backdrop{background:rgb(0 0 0/.45)}
+.drh{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:16px 20px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.drh h2{margin:0;font-size:26px}
+.drh p{margin:0;color:var(--mut);font-size:15px;grid-column:1}
+.x{font:600 15px "Source Sans 3",sans-serif;min-height:44px;min-width:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;grid-row:1/span 2;grid-column:2}
+.drb{padding:16px 20px 40px}
+.drb .lf{margin:0 0 6px}
+.drb .sr{color:var(--mut);font-size:14px;margin:0 0 18px}
+.none{border:1px dashed var(--line);border-radius:8px;padding:14px 16px;color:var(--mut)}
+.rc{border-top:2px solid color-mix(in srgb,var(--c) 45%,var(--line));padding:18px 0 8px}
+.rc h3{font-size:20px;margin:0}
+.rc .rel{display:inline-block;margin:4px 0 10px;font-size:14px;font-weight:600;color:var(--c)}
+.rc .nt{font-size:15px;margin:0 0 10px}
+.fig{position:relative;margin:0 0 10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:zoom-in;background:#222}
+.fig img{display:block;width:100%;height:auto}
+.hb{position:absolute;border:3px solid #ffd60a;border-radius:4px;box-shadow:0 0 0 9999px rgb(0 0 0/.38);pointer-events:none}
+.fig .zm{position:absolute;right:8px;bottom:8px;background:rgb(0 0 0/.7);color:#fff;font-size:13px;padding:3px 9px;border-radius:12px;pointer-events:none}
+.tr{border-collapse:collapse;width:100%;font-size:15px;margin-top:4px}
+.tr caption{text-align:left;font-weight:700;font-family:"Source Serif 4",serif;font-size:16px;padding:6px 0}
+.tr th{width:8.5em;color:var(--mut);font-weight:600;font-size:14px}
+.tr th,.tr td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mt{font-size:13px;color:var(--mut);margin:6px 0 0}
+dialog.lb{padding:0;border:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;background:#111}
+dialog.lb::backdrop{background:#111}
+.lbw{position:absolute;inset:0;overflow:auto}
+.lbi{position:relative;display:inline-block}
+.lbi img{display:block;max-width:none}
+.lbx{position:fixed;top:12px;right:12px;z-index:3;display:flex;gap:8px}
+.lbx button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid #555;background:#222;color:#fff;cursor:pointer}
+.p .rcn{margin-left:auto;flex:none;font:600 11px "Source Sans 3",sans-serif;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,var(--card));border-radius:9px;padding:0 5px;line-height:16px}
+@media(max-width:600px){.drh h2{font-size:22px}.tr th{width:6.5em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Eve Lederer's family tree</h1>
+    <p class="lede">All four sides of Eve's Bohemian ancestry, from Bernard Freund's 1760 marriage licence in Nový Bydžov down to Jay. Every person is drawn from a register entry unless marked otherwise; tap any name to see the original records, with the part about the family boxed in yellow and an English translation. The small number on a name is how many record images it has.</p>
+    <div class="links">
+      <a href="../home/">Family history home</a>
+      <a href="../freund-line/">Jay's Freund line, with record images</a>
+      <a href="../timelines/">Family line timelines</a>
+      <a href="../eve-life-story/">Eve's life story</a>
+      <a href="../memorial/">Family Holocaust memorial</a>
+    </div>
+  </div>
+  <div class="key">
+    <div class="sides">
+      <span class="sw" style="--c:var(--l)"><i></i>Lederer</span>
+      <span class="sw" style="--c:var(--b)"><i></i>Bleier</span>
+      <span class="sw" style="--c:var(--k)"><i></i>Klein and Winternitz</span>
+      <span class="sw" style="--c:var(--f)"><i></i>Samuel, Freund, Pollak, Schick</span>
+    </div>
+    <div class="sts">
+      <span class="sw"><span class="dot"></span>Found in a record</span>
+      <span class="sw"><span class="dot u"></span>Uncertain reading or identity</span>
+      <span class="sw"><span class="dot f"></span>Family knowledge</span>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:0">
+  <div class="wrap bar">
+    <p id="hint">Earliest generation at the top. Scroll sideways to see every branch.</p>
+    <button class="tg" id="fitb" type="button">Show at full size</button>
+  </div>
+  <div class="box" id="box"><div class="tw" id="tw"></div></div>
+</section>
+
+<section class="band" id="register">
+  <div class="wrap">
+    <h2>Every person and where they were found</h2>
+    <table class="stack" id="reg"><thead><tr><th>Person</th><th>Life</th><th>Status</th><th>Source and notes</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Brothers and sisters found so far</h2>
+    <div class="grid2" id="sibs"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Where the records disagree</h2>
+      <table class="stack" id="conf"><thead><tr><th>Question</th><th>What the records say</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div>
+      <h2>Next records to look for</h2>
+      <ol class="leads" id="leads"></ol>
+    </div>
+  </div>
+</section>
+
+<dialog class="dr" id="dr" aria-labelledby="drt"><div class="drh"><h2 id="drt"></h2><p id="drd"></p><button class="x" id="drx" type="button" aria-label="Close">✕</button></div><div class="drb" id="drb"></div></dialog>
+<dialog class="lb" id="lb" aria-label="Record image, zoomed"><div class="lbx"><button type="button" id="lbz">Zoom out</button><button type="button" id="lbc" aria-label="Close">✕</button></div><div class="lbw" id="lbw"><div class="lbi" id="lbi"><img id="lbimg" alt=""><div class="hb" id="lbhb"></div></div></div></dialog>
+<footer class="band"><div class="wrap foot">
+  Registers: National Archives Prague, Jewish registers (HBMa, fond NAD 167) via VadeMeCum; Familiant books (Bohemian Gubernium); JewishGen Czech indexes; NAA files on the 1939 migration; AJHS Karrakatta burials; holocaust.cz; Yad Vashem; the Czech military archive (VÚA) card of Karel Spitzkopf; Eve's 2006 State Library of WA oral history; the family video interviews with Ralph and Eve ("The Stein Connection", filmed by Paul). Built 11 December 2026; new finds will be added as the research continues.
+</div></footer>
+</main>
+
+<script>
+{
+const P={
+bern:{n:"Bernard Freund",d:"c.1739–1821 · Nový Bydžov",s:"f",st:"r",life:"Born about 1739; died 2 Dec 1821, Nový Bydžov house 16, aged 82. Synagogue servant (Schuldiener) in the 1793 census.",src:"Familiant book inv. 33, Landesnr. 2347: first holder, marriage licence 1760. Nový Bydžov death index (JewishGen). 1793 census, family 38."},
+bernw:{n:"Wife not known",d:"Ludmilla? Barbara?",s:"f",st:"u",life:"Not named in any record found.",src:"A Ludmilla lived in Bernard's household in 1793. A Barbara Freund who died 1796 at house 16, aged 48, may be a later wife. Bernard had no births after 1788 to name her."},
+mos:{n:"Moses Freund",d:"1760–1834 · feather dealer",s:"f",st:"r",life:"Born 1760; feather dealer (1793), later glazier; died 16 Nov 1834 (14 Cheshvan 5595). His gravestone survives in the old cemetery.",src:"Nový Bydžov marriages inv. 1409, scan 4 (1789). Familiant 2347, second holder, licence 1791. Gravestone 1b 07 (Ondráčková 2011)."},
+reb:{n:"Rebeka Spitz",d:"c.1765–1826",s:"f",st:"r",life:"Born about 1765 (24 at marriage); died 4 Aug 1826, house 22, aged 56.",src:"Married Moses 1789, house 19. Maiden name Spitz per the JewishGen index; first read as Geitz from the image."},
+jpol:{n:"Josef Pollak",d:"merchant · NB No. 5",s:"f",st:"r",life:"Merchant in Nový Bydžov, house No. 5.",src:"Named as Sara's father in Moritz Freund's 1841 birth entry (inv. 1406, p. 14 no. 6)."},
+ros:{n:"Rosalie Schönmann",d:"NB No. 21 · name hard to read",s:"f",st:"u",life:"Of Nový Bydžov house No. 21.",src:"Same 1841 entry. The surname reads Schön?mann and is not certain."},
+spol:{n:"Simon Pollak",d:"Familiant · NB No. 24",s:"f",st:"r",life:"Familiant in Nový Bydžov, house No. 24; dead by 1841.",src:"Nathan Pollak's 1841 marriage (inv. 1411, p. 5 no. 4) and Salomon Pollak's 1839 marriage (inv. 1410)."},
+jud:{n:"Judith Pick",d:"Nový Bydžov",s:"f",st:"r",life:"Wife of Simon Pollak.",src:"Nathan's 1841 marriage (read Pick?) and Salomon Pollak's 1839 marriage (Pick)."},
+jsch:{n:"Jakob Schick",d:"pedlar · NB No. 9",s:"f",st:"r",life:"Pedlar and Familiant, Nový Bydžov house No. 9.",src:"Nathan Pollak's 1841 marriage, inv. 1411."},
+mar:{n:"Maria Lanzak",d:"also Mirjam · name unclear",s:"f",st:"u",life:"Wife of Jakob Schick.",src:"Nathan's 1841 marriage. Both the first name (Maria or Mirjam) and surname (Lanzak?) are uncertain readings."},
+pet:{n:"Peter Freund",d:"c.1800 · master glazier",s:"f",st:"r",life:"Born about 1800 (29 at marriage). Familiant and master glazier, Nový Bydžov No. 22, Judengasse.",src:"Familiant 2347 lists him among Moses's sons. Married 12 Jul 1829 (JewishGen index). Named in Moritz's 1841 birth as son of the late glazier Moses Freund."},
+sar:{n:"Sara Pollak",d:"c.1807",s:"f",st:"r",life:"Born about 1807 (22 at marriage).",src:"1829 marriage index; Moritz's 1841 birth names her parents."},
+nat:{n:"Nathan Pollak",d:"c.1809 · synagogue servant",s:"f",st:"r",life:"Born about 1809 (32 in 1841). Synagogue servant and Familiant, Nový Bydžov.",src:"Married 29 Aug 1841, Nový Bydžov marriages inv. 1411, p. 5 no. 4. Godfather to Otto Freund 1866."},
+fsch:{n:"Franziska Schick",d:"c.1812",s:"f",st:"r",life:"Born about 1812 (29 in 1841).",src:"1841 marriage, inv. 1411."},
+jos:{n:"Josua Lederer",d:"named 1853",s:"l",st:"r",life:"Dates and home not known.",src:"Named as Juda's father in Juda's 1853 marriage, Čistá register inv. 257, scan 118."},
+jmar:{n:"Maria",d:"surname not given",s:"l",st:"r",life:"Wife of Josua Lederer.",src:"Juda's 1853 marriage."},
+abl:{n:"Abraham Bleier",d:"of Aujezd? · Pilsen district",s:"b",st:"r",life:"Of Aujezd (reading uncertain), Plzeň district.",src:"Named in Franziska's 1853 marriage and Wilhelm's 1863 birth, Čistá register inv. 257."},
+bko:{n:"Barbara Kohn",d:"surname unclear",s:"b",st:"u",life:"Wife of Abraham Bleier.",src:"Juda and Franziska's 1853 marriage; surname reads Kohn?"},
+juda:{n:"Juda Lederer",d:"c.1803 · hawker",s:"l",st:"r",life:"Born about 1803 (50 in 1853, 46 in 1849). Hawker and trader at Neuwallisdorf No. 28, Wallisgrün. Widowed after a first marriage in 1849. Alive 1871.",src:"Čistá register inv. 257: second marriage 17 Apr 1853 (fol. 120, no. 38), first marriage fol. 108. Godfather at Wallisgrün in 1871 (Jesenice births inv. 669, scan 20)."},
+fbl:{n:"Franziska Bleier",d:"c.1825",s:"b",st:"r",life:"Born about 1825 (28 in 1853).",src:"1853 marriage and Wilhelm's 1863 birth. Called Anna in Hans's 1898 and Ernst's 1901 entries; that looks like a mistake."},
+mkl:{n:"Moses Klein",d:"of Jičín",s:"k",st:"r",life:"Of Jičín (Gitschin).",src:"Named as Pauline's father in Ernst's 1901 birth, Rumburk births inv. 1831, scan 19."},
+fwi:{n:"Franziska Winternitz",d:"of Jičín",s:"k",st:"r",life:"Of Jičín.",src:"Ernst's 1901 birth entry."},
+ssa:{n:"Simon Samuel",d:"of Komotau",s:"f",st:"r",life:"Of Komotau (Chomutov).",src:"Heinrich Samuel's 1895 marriage, Nový Bydžov marriages inv. 1412, scan 64."},
+flo:{n:"Flora Herschauf",d:"surname hard to read",s:"f",st:"u",life:"Wife of Simon Samuel, of Komotau.",src:"1895 marriage; maiden name reads Herschauf? and is uncertain."},
+mor:{n:"Moritz Freund",d:"b. 1841 · glazier",s:"f",st:"r",life:"Born 11 Mar 1841, Nový Bydžov No. 22, Judengasse. Glazier in Nový Bydžov.",src:"Births inv. 1406, p. 14 no. 6. Marriage 1 Nov 1865 noted in his son Otto's birth entry."},
+cha:{n:"Charlotte Pollak",d:"b. 1846 · NB No. 15",s:"f",st:"r",life:"Born 4 Jun 1846, Nový Bydžov No. 15.",src:"Births inv. 1406, p. 74 no. 17."},
+wil:{n:"Wilhelm Lederer",d:"b. 1863 · merchant",s:"l",st:"r",life:"Born 29 Oct 1863, Neuwallisdorf No. 28 (Nová Ves u Kůzové), named 5 Nov. Married 13 Jan 1888 at Gablonz (Jablonec nad Nisou). Lived in Česká Lípa (Böhmisch Leipa) 1888–95, then Nieder-Einsiedel, then Warnsdorf. In the 1921 census he lived at Hauptstrasse 472, Varnsdorf, in the clothing trade (konfekce), with Pauline, Ernst and Emil; his birthplace is given there as 'Jechnice'. Alive in April 1939 in Prague, when Fritz asked to move in with him; not among Holocaust victims. A Geni tree gives his death as 1940 (no source shown).",src:"1921 census of Varnsdorf, as tabulated in J. Tröschelová's thesis on the Jews of Rumburk (TU Liberec 2026, theses.cz 8il6d9). Čistá register inv. 257, scan 88, entry 240. 1888 marriage names his parents Juda Lederer and Franziska Bleier. Witness at Friedrich's 1920 and Ernst's 1926 weddings."},
+pau:{n:"Pauline Klein",d:"1864 · Jičín · writer",s:"k",st:"r",life:"Known as Paula. Born 30 Jan 1864 in Jičín (1921 Varnsdorf census, Hauptstrasse 472; aged 24 in Jan 1888 fits). A Geni tree gives her dates as 1863–1935 (no source shown). A writer of German poems and plays, typed under the pen names Paul Klein and Paul Lederer and signed Paula Lederer (Leo Baeck papers: about 40 poems, one dated 1915, and seven plays, several about the First World War). Probably died before late 1938: in April 1939 her son Emil wrote that 'dear Father is now alone' (not proven).",src:"Marriage 13 Jan 1888, Jablonec nad Nisou (Gablonz) marriages inv. 652, scan 14, p. 19 (JewishGen index): born Jičín, parents Moses Klein and Franziska Winter[nitz]; witnesses Gustav Klein and Julius Lederer. Named in her children's Česká Lípa and Rumburk birth entries. Writing: Leo Baeck Institute Lederer Family Collection (AR 25911), box 1 folders 2 and 3; the title pages show 'von Paul Klein' struck out and her signature 'Paula Lederer', with a pencil note 'Otto Lederer, Rumburg, Bahnhofstr.' (her son). Eve remembered her as an authoress with nine sons."},
+hei:{n:"Heinrich Samuel",d:"1867–1939 · merchant",s:"f",st:"r",life:"Also Jindřich. Born 5 Dec 1867, Komotau. Merchant, Komotau C.123. Died 5 Aug 1939, Prague. Eve said he was heartbroken at leaving his Chomutov shop and that it killed him (family video).",src:"1895 marriage, inv. 1412 scan 64. Gertrud's 1903 birth. Rosa's Prague police file (holocaust.cz)."},
+rosa:{n:"Rosa Freund",d:"1874 · murdered 1943–44",s:"f",st:"r",life:"Also Růžena. Born 14 Nov 1874, Nový Bydžov No. 197. Deported from Prague to Terezín 22 Dec 1942, to Auschwitz 15 Dec 1943, and murdered. Eve remembered her as quite religious, plucking goose feathers in the yard for the doonas Trudy took to Australia (family video).",src:"Births inv. 1407, scan 117 no. 13. Married about 27 Aug 1895, Nový Bydžov. holocaust.cz victim record 120276 and police file."},
+ern:{n:"Ernst Lederer",d:"1901–1959 · tailor",s:"l",st:"r",life:"Ernie, Arnošt. Born 20 May 1901, Warnsdorf. Tailor in Warnsdorf and Rumburk; Prague 1938; reached Fremantle 30 Nov 1939 on the Esquilino. Naturalised 1945. Died 18 Oct 1959, buried Karrakatta.",src:"Rumburk births inv. 1831, scan 19 no. 40. NAA A12508 13/175, PP9/4, A715 6/2338. AJHS burial."},
+ger:{n:"Gertrud Samuel",d:"1903–1974",s:"f",st:"r",life:"Trudy. Born 26 Jul 1903, Komotau C.123. Died 8 Sep 1974, aged 71.",src:"Chomutov births inv. 597, scan 32 no. 117. Her 1932 passport says 26 Aug. AJHS burial."},
+eve:{n:"Eve Lederer",d:"1927–2017",s:"l",st:"r",life:"Eva Charlotte. Born 18 Feb 1927, Varnsdorf. Married 26 May 1948, Perth synagogue. Died 24 Aug 2017, aged 90.",src:"1939 passport, NAA PP9/4. AJHS burial. 2006 SLWA oral history OH3566/4."},
+ral:{n:"Ralph Finkelstein",d:"1920–1999 · Finkelstein side",s:"x",st:"r",life:"Born 2 Jun 1920, Perth; died 8 Aug 1999, buried Karrakatta. Son of Bill Finkelstein and Jean Lachberg. Boxer and 2/2 Commando veteran.",src:"His own ancestry is on the timelines page and the Finkelstein pages."},
+pete:{n:"Peter Stein",d:"1950–2019 · songwriter",s:"x",st:"r",life:"Peter William, born October 1950, Perth. Singer-songwriter and guitarist: Perth bands The Cahoots (supported Roy Orbison) and the Pete Stein Band in the 1970s; won the Melbourne Songwriting Competition; Warner/Chappell writer in Sydney from about 1980; songs recorded by Col Joye, Barry Crocker, the Blind Boys of Alabama and Howling Bells; 2004 International Songwriting Competition blues winner. Married Linda. Moved to England, near his children; died suddenly in early 2019. His last recordings came out in 2023 as the album There Is A Light, finished by Juanita and Joel.",src:"Birth: Trove family notices. Career and death: The Forty-Five interview with Juanita Stein; The Midlands Rocks, 3 Mar 2023; Wikipedia, Juanita Stein; family knowledge (Jay)."},
+juan:{n:"Juanita Stein",d:"singer, Howling Bells",s:"x",st:"r",life:"Born in Melbourne; grew up in Sydney. Singer and songwriter: Waikiki, then Howling Bells, then solo.",src:"Wikipedia, Juanita Stein and Howling Bells."},
+ari:{n:"Ari Stein",d:"twin of Joel",s:"x",st:"r",life:"Juanita's younger brother, twin of Joel.",src:"Wikipedia, Juanita Stein; family knowledge (Jay)."},
+joel:{n:"Joel Stein",d:"guitarist, Howling Bells",s:"x",st:"r",life:"Twin of Ari. Guitarist with Juanita in Waikiki and Howling Bells.",src:"Wikipedia, Juanita Stein and Howling Bells."},
+paul:{n:"Paul Henry",d:"Ralph and Eve's son",s:"x",st:"f",life:"Ralph and Eve's younger son.",src:"Family knowledge (Jay)."},
+jay:{n:"Jay Stein",d:"Paul's child",s:"x",st:"f",life:"Gathered this family history.",src:"Family knowledge."},
+romy:{n:"Romy Stein",d:"Jay's sister",s:"x",st:"f",life:"Paul's daughter, Jay's sister.",src:"Family knowledge (Jay, 12 Dec 2026)."}
+};
+// Record images for the drill-down viewer. b = highlight box in percent [x1,y1,x2,y2]; hb = per-person boxes.
+const R={
+fam1760:{t:"Familiant book, licence no. 2347",y:"1760–1834",img:["img/1760-familiant-book-freund.jpg"],lang:"German, old German handwriting (Kurrent) in a printed form",
+ src:"Czech National Archives, Bohemian Governor's Office, Books of Jewish Familiants, inv. 33 (HBF IV/VI), scan 3",
+ b:[0,38,100,64],hb:{bern:[0,16,100,31],pet:[55,57,67,94]},
+ note:"Under Habsburg law only a fixed number of Jewish families could exist in Bohemia. This book records who held each family licence and who inherited it.",
+ tr:[["Licence","Land no. 2347, Dominion no. 32, Nový Bydžov (Neubidschow)"],["First holder","Freund, Bernard. Parents: not stated. Wife: not stated. Licensed to marry 1760. Died 2 December 1821."],["Second holder","\"And first son\": Freund, Moises (Moses), born 1760. Parents: Bernard Freund and a mother not stated. Wife: Rebeka, surname not stated. Licensed 1791. Died 15 November 1834."],["Moses's sons","Emanuel, Salomon, Peter, Bernard"],["Third holder","\"And first son\": Freund, Emanuel, son of Moses and Rebeka; wife Maria (or Sara) Steiner. Died 29 August 1834."]]},
+m1789:{t:"Marriage of Moses Freund and Rebeka Spitz",y:"1789",img:["img/1789-freund-spitz-marriage.jpg"],lang:"German, faded old German handwriting",
+ src:"Nový Bydžov Jewish marriages 1788–1835, NA Prague HBMa inv. 1409, scan 4",b:[0,80.5,95.5,87.5],
+ note:"Each line is one wedding. Your family's line is highlighted; the others are other couples of the town.",
+ tr:[["Date","15th of the month, May or June 1789"],["House no.","19"],["Groom","Moses Freund, aged 29, never married"],["Bride","Rebeka Spitz, aged 24, never married (in this script the S looks like a G, so it was first read as Geitz)"],["Witness","the name in the witness column may read Bernd (Bernard) Freund, Moses's father; faded and uncertain"]]},
+b1793:{t:"Birth of Emanuel Freund, Peter's brother",y:"1793",img:["img/1793-emanuel-freund-birth.jpg"],lang:"German, old German handwriting",
+ src:"Nový Bydžov Jewish births 1788–1798, NA Prague HBMa inv. 1403, scan 10",b:[4,62,94.5,68.5],
+ note:"Emanuel was the eldest son of Moses and Rebeka and the older brother of Peter, Jay's ancestor.",
+ tr:[["Date","24 March 1793"],["House no.","11"],["Child","Emanuel Freund, boy, born in wedlock"],["Father","Moyses (Moses)"],["Mother","Rebeka"],["Godfather","Tobias Lewit, rabbi"]]},
+m1841:{t:"Marriage of Nathan Pollak and Franziska Schick",y:"1841",img:["img/1841-pollak-schick-marriage.jpg"],lang:"German, old German handwriting",
+ src:"Nový Bydžov Jewish marriages 1839–1855, NA Prague HBMa inv. 1411, page 5, no. 4",b:[11.5,75,85.5,97.5],
+ tr:[["Date","29 August 1841, Nový Bydžov"],["Groom","Nathan Pollak, synagogue servant and Familiant, aged 32, unmarried; son of the late Familiant Simon Pollak and Judith née Pick(?), house no. 24"],["Bride","Franziska Schick, aged 29, unmarried; daughter of Jakob Schick, pedlar and Familiant, house no. 9, and Maria (Mirjam?) née Lanzak(?)"],["Note","Surnames with ? are hard to read."]]},
+b1841:{t:"Birth of Moritz Freund",y:"1841",img:["img/1841-moritz-freund-birth.jpg"],lang:"German, old German handwriting",
+ src:"Nový Bydžov Jewish births 1839–1855, NA Prague HBMa inv. 1406, page 14, no. 6",b:[14,53,88.8,96.5],
+ tr:[["Date","11 March 1841"],["House","Nový Bydžov No. 22, Judengasse (Jewish street)"],["Child","Moritz, boy, born in wedlock"],["Father","Peter Freund, Familiant and master glazier, son of the late glazier Moses Freund and Rebekka of No. 22"],["Mother","Sara, daughter of Josef Pollak, merchant (house no. 5), and Rosalie née Schön?mann (house no. 21)"],["Godfather","Josef Pollak (the grandfather)"]]},
+b1846:{t:"Birth of Charlotte Pollak",y:"1846",img:["img/1846-charlotte-pollak-birth.jpg"],lang:"German, old German handwriting",
+ src:"Nový Bydžov Jewish births 1839–1855, NA Prague HBMa inv. 1406, page 74, no. 17",b:[12,22,85.5,33.5],
+ tr:[["Date","4 June 1846"],["House","Nový Bydžov No. 15"],["Child","Charlotte, girl, born in wedlock"],["Father","Nathan Pollak, synagogue servant and Familiant"],["Mother","Franziska, daughter of Jakob Schick, Familiant, house no. 9, and Maria née Lanzak(?)"],["Margin","the parents' marriage of 29 August 1841 is noted"]]},
+m1853:{t:"Second marriage of Juda Lederer and Franziska Bleier",y:"1853",img:["img/1853-juda-lederer-marriage.jpg"],lang:"German, old German handwriting",
+ src:"Čistá (Tschistai) Jewish register, NA Prague HBMa inv. 257, folio 120, no. 38 (scan 119)",b:[13,52.5,88.3,80],
+ note:"The Jews of Wallisgrün (Kůzová) were registered under Čistá before 1866. The long note on the right is the official marriage permit.",
+ tr:[["Date","17 April 1853"],["Groom","Juda Lederer of Wallisgrün, aged 50, widower, trader (Handelsmann); son of Josua Lederer and Maria"],["Bride","Franziska Bleier, aged 28, unmarried; daughter of Abraham Bleier and Barbara née Kohn(?)"],["Note","Juda's first marriage, in 1849 aged 46, is on folio 108 of the same book."]]},
+b1863:{t:"Birth of Wilhelm Lederer",y:"1863",img:["img/1863-wilhelm-lederer-birth-left.jpg","img/1863-wilhelm-lederer-birth-right.jpg"],lang:"German, old German handwriting; the entry runs across two pages",
+ src:"Čistá Jewish register, NA Prague HBMa inv. 257, scan 88, entry 240",b:[15.5,15,92.5,78],b2:[2,14.5,97,77],
+ tr:[["Entry","no. 240"],["Born","29 October 1863, Neuwallisdorf (Nová Ves u Kůzové) house no. 28, Saaz district"],["Named","5 November 1863"],["Child","Wilhelm, boy, born in wedlock"],["Father","Juda Lederer, hawker (Hausierer), of Neuwallisdorf no. 28"],["Mother","Franziska, born Bleier, daughter of Abraham Bleier of Aujezd(?), Pilsen district"]]},
+b1874:{t:"Birth of Rosa Freund",y:"1874",img:["img/1874-rosa-freund-birth.jpg"],lang:"German, old German handwriting",
+ src:"Nový Bydžov Jewish births 1856–1880, NA Prague HBMa inv. 1407, page 113, entry 13 (scan 117)",b:[15.4,81.5,81.5,92],
+ note:"Rosa's entry is the last one on the page.",
+ tr:[["Born","14 November 1874, Nový Bydžov No. 197"],["Named","21 November 1874"],["Child","Rosa, girl, born in wedlock"],["Father","Moritz Freund, glazier (Glaser), Nový Bydžov"],["Mother","Charlotte, daughter of Natan Pollak and Franziska née Schick, of Nový Bydžov No. 15"]]},
+m1894:{t:"Marriage of Gustav Klein, Pauline's brother",y:"1894",img:["img/1894-gustav-klein-marriage.jpg"],lang:"German handwriting; one line of the register",
+ src:"Jičín Jewish marriages, NA Prague HBMa inv. 684, scan 60, no. 261",
+ note:"This is Pauline Klein's brother's wedding. It names their parents, Moses Klein and Franziska Winternitz.",
+ tr:[["Date","28 October 1894, Jičín temple, rabbi Max Reiss"],["Groom","Gustav Klein, aged 33 years 10 months, son of Moses Klein and Franziska née Winternitz of Jičín"],["Bride","Hermine Abeles, aged 27, daughter of Josef Abeles and Karoline née Fischer(?) of Činěves(?)"],["Witnesses","Josef and Leopold Abeles"]]},
+m1895:{t:"Marriage of Heinrich Samuel and Rosa Freund",y:"1895",img:["img/1895-samuel-freund-marriage.jpg"],lang:"German handwriting",
+ src:"Nový Bydžov Jewish marriages 1868–1908, NA Prague HBMa inv. 1412, page 17, no. 2 (scan 64)",b:[15,20.5,80.5,46.5],
+ tr:[["Groom","Heinrich Samuel, born in Komotau (Chomutov) 5 December 1867, living in Nový Bydžov; son of Simon and Flora Samuel of Komotau, Flora née Herschauf(?); home parish Eidlitz (Údlice)"],["Bride","Rosa Freund, born in Nový Bydžov 14 November 1874; daughter of the glazier Moritz Freund and Charlotte née Pollak of Nový Bydžov"],["Banns","10, 17 and 24 August 1895, synagogue of Nový Bydžov"],["Wedding","late August 1895, synagogue of Nový Bydžov"],["Witnesses","Felix Kantor(?) and Alois Freund, cantor, both of Nový Bydžov"]]},
+b1901:{t:"Birth of Ernst Lederer",y:"1901",img:["img/1901-ernst-lederer-birth.jpg"],lang:"German, clear handwriting",
+ src:"Rumburk Jewish births 1894–1917, NA Prague HBMa inv. 1831, page 16, entry 40 (scan 19)",b:[16.3,18.5,86.5,41.5],
+ tr:[["Born","20 May 1901, Warnsdorf (Varnsdorf)"],["Circumcised","27 May 1901"],["Child","Ernst, boy, born in wedlock"],["Father","Wilhelm Lederer, merchant; son of the late Juda Lederer and Anna Lederer née Bleier, of Wallisgrün"],["Mother","Pauline Lederer, daughter of the late Moses Klein and Franziska Klein née Winternitz, of Jičín (Jitschin)"],["Home parish","the child belongs, with his parents, to Neuwallisdorf, Podersam district"],["Godfathers","Ignaz Popper, rabbi in Rumburg; Julius Lederer, merchant in Rumburg"],["Note","Juda's wife is called Anna here but Franziska in the earlier records."]]},
+b1903:{t:"Birth of Gertrud (Trudy) Samuel",y:"1903",img:["img/1903-gertrud-samuel-birth.jpg"],lang:"German handwriting",
+ src:"Chomutov Jewish births 1896–1938, NA Prague HBMa inv. 597, page 30, entry 117 (scan 32)",b:[9.2,34,96,48.5],
+ tr:[["Born","26 July 1903, Komotau (Chomutov) house C.123, Bohemia"],["Named","8 August 1903, in the synagogue of Komotau"],["Child","Gertrud, first-born child, girl, born in wedlock"],["Father","Heinrich Samuel, merchant in Komotau C.123, belonging to Winteritz(?), Kaaden district"],["Mother","Rosa, merchant's wife, Komotau C.123, daughter of Moritz Freund and his wife Charlotte née Pollak; married name Samuel"],["Witnesses","two men of Komotau, one of them belonging to Eidlitz (Údlice)"],["Note","Her 1932 passport gives 26 August, but this register says 26 July."]]},
+m1926:{t:"Marriage of Ernst Lederer and Gertrud Samuel",y:"1926",img:["img/1926-lederer-samuel-marriage.jpg"],lang:"German handwriting",
+ src:"Chomutov Jewish marriages 1896–1949, NA Prague HBMa inv. 599, page 35, entry 130 (scan 37)",b:[11,26,91,56.6],
+ tr:[["Groom","Ernst Lederer of Warnsdorf, tailor (Schneider) in Warnsdorf, born 20 May 1901; son of Wilhelm Lederer, merchant in Warnsdorf, and Paulina née Klein"],["Bride","Gertrud Samuel of Komotau, born 26 July 1903; daughter of Heinrich Samuel, merchant in Komotau, and Rosa née Freund"],["Banns","June and July 1926, Komotau and Warnsdorf"],["Wedding","25 July 1926, Komotau, by rabbi Prof. Dr Emil Krakauer"],["Witnesses","Heinrich Samuel and Wilhelm Lederer, the two fathers"],["Home","Warnsdorf"]]},
+p1932:{t:"Gertrud's Czechoslovak passport",y:"1932",img:["img/1932-gertrud-passport.jpg"],lang:"Czech, German and French",
+ src:"National Archives of Australia, PP9/4, LEDERER ERNST (barcode 1332374)",
+ tr:[["Issued","11 May 1932, district office Rumburk, passport no. 6/155"],["Name","Gertrud Lederer"],["Born","26 August 1903, Chomutov (Komotau)"],["Occupation","merchant's wife"],["Home","Rumburk, later Prague; domicile Warnsdorf"],["Child","Eva, born 1927, entered on her mother's passport"]]},
+p1939:{t:"Eva's Czech passport and photograph",y:"1939",img:["img/1939-eva-passport.jpg"],lang:"Czech and German",
+ src:"National Archives of Australia, PP9/4, LEDERER ERNST (barcode 1332374)",
+ tr:[["Issued","8 May 1939, Prague, two months after the German occupation"],["Name","Eva Lederer, schoolgirl"],["Born","18 February 1927, Varnsdorf"],["Journey","Australian visa Prague 14 July 1939; left the Protectorate at Kaplice 27 August 1939; sailed Genoa 21 October on the Esquilino; Fremantle 30 November 1939"]]},
+otto:{t:"Otto Samuel's Prague police file",y:"1938–39",img:["img/c1938-otto-samuel-portrait.jpg","img/1939-otto-samuel-police-form.jpg"],lang:"Czech",
+ src:"National Archives Prague, Police Directorate 1931–1940, S 451/22; images on holocaust.cz (documents 387780–387784)",b2:[0,86,100,100],
+ note:"Trudy's younger brother. The portrait was attached to his 1938 passport application. The form is his request for a good-conduct certificate, which names his parents.",
+ tr:[["Name","Otto (Ota) Samuel, merchant"],["Born","7 November 1907, Chomutov; legal home Nový Bydžov"],["Father","Jindřich (Heinrich) Samuel"],["Mother","Růžena (Rosa) Samuelová, née Freundová"],["Request","27 June 1939, a good-conduct certificate \"for emigration\", stamped very urgent"],["Address","Prague VII, Šimáčkova 2"],["Fate","Deported with his mother from Prague to Terezín on 22 December 1942, then to Auschwitz on 23 January 1943, and murdered"]]}
+};
+// Which records to show for each person, with a short note on how the record relates to them.
+const PR={
+bern:[["fam1760","His entry as the first licence holder"],["m1789","Possibly a witness at his son's wedding"]],
+mos:[["fam1760","He inherited the family licence"],["m1789","His wedding"],["b1793","Birth of his son Emanuel"]],
+reb:[["m1789","Her wedding"],["b1793","Birth of her son Emanuel"],["fam1760","Named as Moses's wife"]],
+pet:[["fam1760","Listed as one of Moses's sons"],["b1841","Birth of his son Moritz"]],
+sar:[["b1841","Birth of her son Moritz"]],
+jpol:[["b1841","Named as grandfather and godfather"]],ros:[["b1841","Named as Sara's mother"]],
+spol:[["m1841","Named as Nathan's father"]],jud:[["m1841","Named as Nathan's mother"]],
+jsch:[["m1841","Named as Franziska's father"],["b1846","Named as grandfather"]],mar:[["m1841","Named as Franziska's mother"],["b1846","Named as grandmother"]],
+nat:[["m1841","His wedding"],["b1846","Birth of his daughter Charlotte"]],fsch:[["m1841","Her wedding"],["b1846","Birth of her daughter Charlotte"]],
+jos:[["m1853","Named as Juda's father"]],jmar:[["m1853","Named as Juda's mother"]],
+abl:[["m1853","Named as Franziska's father"],["b1863","Named as grandfather"]],bko:[["m1853","Named as Franziska's mother"]],
+juda:[["m1853","His second wedding"],["b1863","Birth of his son Wilhelm"],["b1901","Named as grandfather"]],
+fbl:[["m1853","Her wedding"],["b1863","Birth of her son Wilhelm"],["b1901","Named as grandmother (as Anna)"]],
+mkl:[["m1894","Named as father of the groom, Gustav"],["b1901","Named as grandfather"]],fwi:[["m1894","Named as mother of the groom, Gustav"],["b1901","Named as grandmother"]],
+ssa:[["m1895","Named as Heinrich's father"]],flo:[["m1895","Named as Heinrich's mother"]],
+mor:[["b1841","His birth"],["b1874","Birth of his daughter Rosa"],["b1903","Named as grandfather"]],
+cha:[["b1846","Her birth"],["b1874","Birth of her daughter Rosa"],["b1903","Named as grandmother"]],
+wil:[["b1863","His birth"],["b1901","Birth of his son Ernst"],["m1926","Witness at Ernst's wedding"]],
+pau:[["b1901","Birth of her son Ernst"],["m1926","Named as Ernst's mother"],["m1894","Her brother Gustav's wedding"]],
+hei:[["m1895","His wedding"],["b1903","Birth of his daughter Gertrud"],["m1926","Witness at Gertrud's wedding"],["otto","His son Otto's police file"]],
+rosa:[["b1874","Her birth"],["m1895","Her wedding"],["b1903","Birth of her daughter Gertrud"],["otto","Her son Otto, deported with her"]],
+ern:[["b1901","His birth"],["m1926","His wedding"]],
+ger:[["b1903","Her birth"],["m1926","Her wedding"],["p1932","Her passport"],["otto","Her brother Otto"]],
+eve:[["p1939","Her passport"],["p1932","Entered on her mother's passport"]]
+};
+
+const C={
+bern:{h:"bern",w:"bernw",m:"licence 1760",up:[]},
+mos:{h:"mos",w:"reb",m:"m. 1789 Nový Bydžov",up:["bern"]},
+jpol:{h:"jpol",w:"ros",m:"Nový Bydžov",up:[]},
+spol:{h:"spol",w:"jud",m:"Nový Bydžov",up:[]},
+jsch:{h:"jsch",w:"mar",m:"Nový Bydžov",up:[]},
+pet:{h:"pet",w:"sar",m:"m. 12 Jul 1829 Nový Bydžov",up:["mos","jpol"]},
+nat:{h:"nat",w:"fsch",m:"m. 29 Aug 1841 Nový Bydžov",up:["spol","jsch"]},
+jos:{h:"jos",w:"jmar",m:"",up:[]},
+abl:{h:"abl",w:"bko",m:"",up:[]},
+juda:{h:"juda",w:"fbl",m:"m. 17 Apr 1853, Wallisgrün",up:["jos","abl"]},
+mkl:{h:"mkl",w:"fwi",m:"Jičín",up:[]},
+ssa:{h:"ssa",w:"flo",m:"Komotau",up:[]},
+mor:{h:"mor",w:"cha",m:"m. 1 Nov 1865",up:["pet","nat"]},
+wil:{h:"wil",w:"pau",m:"m. 13 Jan 1888 Gablonz",up:["juda","mkl"]},
+hei:{h:"hei",w:"rosa",m:"m. Aug 1895 Nový Bydžov",up:["ssa","mor"]},
+ern:{h:"ern",w:"ger",m:"m. 25 Jul 1926 Komotau",up:["wil","hei"]},
+eve:{h:"eve",w:"ral",m:"m. 26 May 1948 Perth",up:["ern"]}
+};
+const GEN=[
+["6× great-grandparents","born 1730s"],
+["5× great-grandparents","born 1760s"],
+["4× great-grandparents","born c.1800–1812"],
+["3× great-grandparents","born c.1803–1846"],
+["2× great-grandparents","born 1863–1874"],
+["Great-grandparents","born 1901–1903"],
+["Grandparents","Eve born 1927"]];
+const LV={bern:6,bernw:6,mos:5,reb:5,jpol:5,ros:5,spol:5,jud:5,jsch:5,mar:5,pet:4,sar:4,nat:4,fsch:4,jos:4,jmar:4,abl:4,bko:4,juda:3,fbl:3,mkl:3,fwi:3,ssa:3,flo:3,mor:3,cha:3,wil:2,pau:2,hei:2,rosa:2,ern:1,ger:1,eve:0,ral:0,pete:-1,paul:-1,juan:-2,ari:-2,joel:-2,jay:-2,romy:-2};
+const STN={r:"Found in a record",u:"Uncertain reading or identity",f:"Family knowledge"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=s=>`var(--${s})`;
+const per=id=>{const p=P[id];return `<button class="p${p.st==="u"?" uu":""}" style="--c:${col(p.s)}" data-id="${id}" type="button" title="${esc(p.n)}"><span class="nm"><span class="dot ${p.st==="r"?"":p.st}" style="--c:${col(p.s)}"></span><span>${esc(p.n)}</span>${(PR[id]||[]).length?`<span class="rcn" title="${(PR[id]||[]).length} record images">${(PR[id]||[]).length}</span>`:""}</span><span class="dt">${esc(p.d)}</span></button>`};
+const SB={
+ern:[{d:"L",y:22,t:"Ernst's siblings († Holocaust)",s:"l",n:2,li:[["Fritz","1888–1942 †"],["Josef","1889"],["Paul","1891"],["Hildegard","1892–1943 †"],["Otto","1894–1942 †"],["Elsa","1895"],["Karl","1896–1914"],["Hans","1898"],["Emil","1905–1991"]],x:""},{d:"R",y:62,t:"Gertrud's brother",s:"f",n:1,li:[["Otto (Ota) Samuel","b. 7 Nov 1907 Chomutov"],["Terezín 22 Dec 1942","with Rosa"],["Auschwitz 23 Jan 1943","murdered"]],x:"Prague police file, holocaust.cz"}],
+eve:[{d:"R",y:62,t:"Ralph's brother and sisters",s:"x",n:1,li:[["Lionel","1923–1985"],["Beatrice","1921–2001"],["Lilly","d. 2016"]],x:"Children of Bill and Jean"}],
+hei:[{d:"R",y:62,t:"Rosa's brothers and sisters",s:"f",n:2,li:[["Otto","1866"],["Peter","1867"],["Siegfried","1869"],["Friedrich","1871"],["Karl","1872"],["Richard","1876"],["Marta","1879"]],x:""}],
+wil:[{d:"R",y:62,t:"Pauline's brother",s:"k",n:1,li:[["Gustav Klein","b. c. Dec 1860, Jičín"],["m. Hermine Abeles","28 Oct 1894, Jičín"]],x:"Jičín marriages inv. 684, no. 261"}],
+pet:[{d:"L",y:22,t:"Peter's brothers and sister",s:"f",n:2,li:[["Emanuel","1793"],["Salomon",""],["Bernard",""],["Katharina","1798"]],x:"Children of Moses and Rebeka"}],
+mos:[{d:"L",y:22,t:"Moses's sisters",s:"f",n:1,li:[["Polexina","m. Samuel Pollak 1799"],["Franziska","m. Moses W. Schick 1801"],["Sara","in the 1793 household"]],x:""}]
+};
+const sb=id=>(SB[id]||[]).map(b=>`<div class="sb ${b.d}" style="--c:${col(b.s)};--y:${b.y}px;--n:${b.n}"><b>${esc(b.t)}</b><ul>${b.li.map(l=>`<li>${esc(l[0])}${l[1]?` <i>${esc(l[1])}</i>`:""}</li>`).join("")}</ul>${b.x?`<small>${esc(b.x)}</small>`:""}</div>`).join("");
+const card=(c,id)=>`<div class="cw"><div class="c">${per(c.h)}${per(c.w)}${c.m?`<div class="m">${esc(c.m)}</div>`:""}</div>${sb(id)}</div>`;
+const node=id=>{const c=C[id];return `<div class="n">${c.up.length?`<div class="par">${c.up.map(node).join("")}</div>`:""}${card(c,id)}</div>`};
+const one=id=>`<div class="c one">${per(id)}</div>`;
+const tw=document.getElementById("tw");
+tw.innerHTML=
+`<div class="rul a">${GEN.map(g=>`<div class="rg"><b>${esc(g[0])}</b>${esc(g[1])}</div>`).join("")}</div>`+
+`<div>${node("eve")}</div>`+
+`<div class="rul d"><div class="rg"><b>Parent</b>born 1950s</div><div class="rg"><b>Jay, Romy and cousins</b></div></div>`+
+`<div class="desc"><div class="stem"></div><div class="kids"><div class="k">${one("pete")}<div class="kids"><div class="k">${one("juan")}</div><div class="k">${one("ari")}</div><div class="k">${one("joel")}</div></div></div><div class="k">${one("paul")}<div class="kids"><div class="k">${one("jay")}</div><div class="k">${one("romy")}</div></div></div></div></div>`;
+
+const ORDER=[6,5,4,3,2,1,0,-1,-2];
+const GL={"-1":"Ralph and Eve's sons","-2":"Jay, Romy and their cousins"};
+const rows=ORDER.map(l=>{const ids=Object.keys(LV).filter(k=>LV[k]===l);const g=l>=0?GEN[6-l][0]:GL[l];
+return `<tr class="gen"><td colspan="4">${esc(g)}</td></tr>`+ids.map(id=>{const p=P[id];return `<tr id="r-${id}"><td class="who"><span class="dot ${p.st==="r"?"":p.st}" style="--c:${col(p.s)}"></span>${esc(p.n)}</td><td>${esc(p.life)}</td><td class="st">${esc(STN[p.st])}</td><td class="sr">${esc(p.src)}</td></tr>`}).join("")}).join("");
+document.querySelector("#reg tbody").innerHTML=rows;
+
+const SIB=[
+{t:"Ernst's brothers and sisters",s:"l",p:"Children of Wilhelm and Pauline: eight sons and two daughters found so far. Born in Česká Lípa 1888–95 (Česká Lípa registers inv. 239 and 245, via JewishGen), then Rumburk congregation (inv. 1831).",li:["Friedrich (Fritz, Bedřich), born 13 Oct 1888 at Lobendava; married Valerie Frank at Gablonz 1 Feb 1920 (son Kurt, later Ze'ev, in Israel), later Gertruda Kostomlatská. Eve's 'Uncle Fritz', who lived near them (family video). Deported Prague to Ujazdów 10 Jun 1942 and murdered; Valerie was deported via Terezín to Maly Trostinec in July 1942 and murdered (holocaust.cz, Yad Vashem)","Josef, born 7 Dec 1889","Paul, born 30 Jan 1891","Hildegard (Hilda), born 8 Mar 1892; 'Hilde', alive in April 1939 when Emil named her in a letter. Married Jakob (Jakub) Spitzkopf, born 3 Mar 1887 (Terezín) or 1882 at Otice near Opava (1921 census); in the 1921 census the couple were at Bosemühlgasse 162, Varnsdorf, she keeping house, he in the textile trade (manufaktura), and her birth is given as 8 Mar 1893, at 'Lipová' (probably Česká Lípa). They lived in Varnsdorf and had sons Paul (b. 1921), Karl (b. 1923) and almost certainly Erich (b. 29 Mar 1926, murdered with them), Eve's first cousins. Jakub and Hildegarda were deported together from Tábor to Terezín on 12 Nov 1942 (transport Bz, nos. 1 and 2), then to Auschwitz on 20 Jan 1943 (transport Cq, nos. 203 and 204), and murdered (Yad Vashem, Terezín Memorial Book; her birth date matches exactly)","Otto, born 9 Apr 1894 (Dólní Poustevna), merchant of Rumburk, at Bahnhofstrasse 1144/15 in the 1921 census (the 'Otto Lederer, Rumburg, Bahnhofstr.' pencilled on Paula's plays); married Elsa König in Prague 1925. Eve's 'Uncle Otto', who lived near them (family video). Deported with Elsa 10 Jun 1942; died at Majdanek 24 Jul 1942","Elsa, born 17 Jun 1895","Karl, born 9 Sep 1896, Nieder-Einsiedel No. 161; died 6 May 1914, Rumburk, aged 17","Hans, born 29 May 1898, same house; a 1987 family letter says he went to Palestine about 1929 and had three children. Emil's letters from Nova Scotia say Hans, his wife and two children joined Emil's farm in mid-July (probably 1939)","Ernst, born 20 May 1901, Warnsdorf","Emil, born 4 Nov 1905, Warnsdorf. With his wife Edith and daughter Doris he sailed from Antwerp via Liverpool to Montreal in Nov 1938 with a Canadian Pacific Railway group of refugee farmers; by April 1939 they had bought a 134-acre apple farm between Paradise and Lawrencetown, Nova Scotia (his letters, Leo Baeck AR 25911 folder 1). Probably the Emil Lederer who died 15 May 1991 in Hamilton, Ontario. In the family video Eve places him, his wife and daughter at the Prague station in Aug 1939, which cannot be right if they left in 1938"]},
+{t:"Eve's cousins: Paul, Karl and Erich Spitzkopf",s:"l",p:"Sons of Ernst's sister Hildegard and Jakob Spitzkopf. Karl's Karrakatta burial record names his parents as Jacob and Hilda née Lederer, which proves the link. In his own interview, recorded in May 1992, Karl speaks of a big brother (Paul) and a little brother still at school in 1938. Paul and Karl got out to England; the little brother did not.",li:["Karl's memories (interview, May 1992): the family lived just above the poverty line through the Depression, in a house over a hundred years old in Varnsdorf, with thick stone walls and big stoves and an old prison underneath. His father was a commercial traveller; his mother worked part-time in her father's shop (Wilhelm Lederer's clothing business). As Jews the boys met a lot of discrimination, and from 1933 they watched SA and SS men drilling across the border","Autumn 1938, when the Sudetenland was handed to Germany, Karl and his older brother broke through the new frontier on their bicycles, before it was properly guarded. They stayed in a refugee camp inside Czechoslovakia until the British Labour Party, which got out as many young people as it could, found them visas (Karl says his father was a prominent Labour man, meaning the Social Democrats). They left on 9 Mar 1939, through Poland and by boat to London, days before the Germans took the rest of the country","In England: about six months at a refugee camp at Margate, work on the Isle of Wight, then forestry at Culloden House near Inverness. Merchant Navy at 17, RAF at 18, flying as aircrew; he called those years the best of his life, 'every time you came back from a mission you celebrate that you are still here'. Posted to the Bahamas in 1945","Erich Spitzkopf, born 29 Mar 1926, almost certainly the little brother: deported from Prague to Terezín on 10 Aug 1942 (transport Ba, no. 464), and from Terezín to Auschwitz on 20 Jan 1943 as no. 202 of transport Cq, next to Jakub (203) and Hildegarda (204). Murdered (Yad Vashem 4881245, Terezín Memorial Book). Not proven by a record naming his parents","Karl (Karel), born 9 Jan 1923 at Zittau, just over the border from Varnsdorf; domicile Varnsdorf; fitter. Left Czechoslovakia 9 Mar 1939, six days before the German occupation. Joined the Czechoslovak forces in Britain and served in the RAF from Dec 1941, from 1943 as a wireless operator/air gunner, probably with 311 (Czechoslovak) Squadron; Good Conduct Badge Dec 1944 (Czech military archive VÚA card, ev. no. 788236)","His fiancée in Britain was Hella (Mella) Waga, born about 1925, daughter of Max Waga and Gitla. Karl met her in 1943 at his brother's, where she was a friend of the brother's girlfriend, and 'fell in love with her as soon as I saw her'. He proposed in 1945; she said to wait until he came back from overseas. They married and took the name Stevens; the Czech refugee index lists Karl and Mella Spitzkopf as (Spitzkopf) Stevens","Karl's rheumatism and Mella's bronchitis made them want a warm country. Under the free-passage scheme for ex-servicemen, and sponsored by his uncle Ernie Lederer, they reached Perth on 17 Jan 1949, on a 106-degree day, and stayed first with Ernie and Trudy (Karl's interview). Eve put it six months after her wedding in the family video, where the names were transcribed as 'Carla Mellor'; Eve called him 'cousin Carl Stevens'","In Perth Karl was a metal polisher and builder's labourer, a cook at Royal Perth and Lemnos hospitals, a fitter's assistant at a tannery, and then 30 years with the Commonwealth Post Office. He never drove and cycled everywhere. They belonged to the Liberal congregation. One daughter, Wendy","Mella died 15 Sep 1987, aged 62; Karl (Karl Charles Stevens) died 14 Apr 1995, aged 72. Both buried at Karrakatta (AJHS burial records)","Paul Spitzkopf, born 1921, Karl's brother, was living at 65 Parliament Hill, Hampstead, London, during the war (Karl's VÚA card). The refugee index lists a Paul Spitzkopf b. 1921 with Gertrud Spitzkopf née Enoch b. 1924, probably his wife (not proven)"]},
+{t:"Gertrud's brother: Otto Samuel",s:"f",p:"Eve said in 2006 that Trudy's brother perished in the Holocaust, as her mother Rosa did. He is Otto (Czech: Ota) Samuel. His Prague police file (National Archives Prague, Police Directorate 1931-40, sign. S 451/22; images on holocaust.cz) names his parents as Jindřich (Heinrich) Samuel and Růžena (Rosa) née Freund, and has his photograph.",li:["Born 7 Nov 1907, Chomutov (Komotau); domicile Nový Bydžov; merchant (obchodník)","Prague from Oct 1938: Praha VII, Šimáčkova 2 (No. 1378)","Dec 1938: asked for a passport to emigrate to South America or Palestine; passport issued 5 Jan 1939","May 1939: sat a lorry driving test in Prague (failed, could retry after two months)","27 Jun 1939: asked for a good-conduct certificate 'for emigration', stamped VERY URGENT. He did not get out","Last address Praha I, Rybná 12, the same flat as his mother","Eve, in the family video: about 30, 'the most generous and beautiful guy'; worked for the underground getting people out to Palestine on the illegal boats; could have gone himself but would not leave his mother; had severe diabetes","Deported with Rosa, Prague to Terezín, 22 Dec 1942, transport Ck, no. 839 (Rosa no. 840)","Terezín to Auschwitz 23 Jan 1943, transport Cr, no. 288; murdered (holocaust.cz victim 120271; Yad Vashem Terezín list)"]},
+{t:"Rosa Freund's brothers and sisters",s:"f",p:"Children of Moritz and Charlotte, Nový Bydžov births inv. 1407.",li:["Otto, 18 Apr 1866","Peter, 25 Nov 1867","Siegfried, 2 May 1869","Friedrich, 30 Mar 1871 (date unclear)","Karl, 17 Dec 1872","Rosa, 14 Nov 1874","Richard, 25 Jul 1876","Marta, 12 May 1879"]},
+{t:"Moses Freund's children",s:"f",p:"From the Familiant book and Nový Bydžov births.",li:["Emanuel, born 24 Mar 1793, house 11","Salomon (own Familiant licence, no. 2409)","Peter, Jay's line","Bernard","Katharina, born 1798, house 19"]},
+{t:"Bernard Freund's other children",s:"f",p:"Moses's sisters, from Nový Bydžov marriages.",li:["Polexina, married Samuel Pollak 1799","Franziska, married Moses Wolf Schick, April 1801","Sara (in the 1793 household)"]},
+{t:"Juda and Franziska's other children",s:"l",p:"Wilhelm's brothers and sisters, born 1854 to 1866, are in the Čistá register but have not been listed yet. The Julius Lederer of Rumburk who stood godfather in 1898 and 1901 may be one of them.",li:[]}
+];
+document.getElementById("sibs").innerHTML=SIB.map(f=>`<div class="fam"><h3><span class="dot" style="--c:${col(f.s)};margin-right:8px"></span>${esc(f.t)}</h3><p>${esc(f.p)}</p>${f.li.length?`<ul>${f.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`).join("");
+
+const CONF=[
+["Wilhelm's mother: Franziska or Anna?","Franziska in 1853, 1863, 1896 and 1905; Anna in 1898 and 1901. The 1853 marriage and 1863 birth are the primary records, so Franziska stands."],
+["Ernst's father: Wilhelm or Otto?","Every register entry says Wilhelm. The Leo Baeck Institute's label on a photo in Emil's papers reads 'Paula Lederer & her husband Otto'. Nothing in the papers themselves names Paula's husband as Otto. Otto was one of her sons (b. 1894), and his Rumburg address is pencilled on her play scripts, which may explain the archive's slip."],
+["Gertrud's birthday","26 Jul 1903 in the birth register and marriage; 26 Aug 1903 on her 1932 passport."],
+["Rosa's birthday","14 Nov 1874 in the birth register; 15 Nov 1874 in her Prague police file."],
+["Heinrich Samuel's home town","Údlice (Eidlitz) in the 1895 marriage; read as Vintířov (Winteritz) in the 1903 birth entry."],
+["Rebeka's maiden name and age","Spitz in the JewishGen index, Geitz in the first reading. Aged 24 in 1789 suggests about 1765; aged 56 at death in 1826 suggests about 1770."],
+["Who saw them off in Prague","In the family video Eve names her uncle Emil, his wife and daughter at the station in August 1939. Emil's own letters show his family wrote from Antwerp on 31 Oct 1938 and reached Nova Scotia in mid-November 1938, so it was probably another relative."],
+["Hildegard and Jakob Spitzkopf's birth years","The Terezín Memorial Book gives Hildegarda 8 Mar 1892, matching the Česká Lípa birth index, and Jakub 3 Mar 1887. The 1921 Varnsdorf census (as tabulated in a 2026 thesis) gives Hilde 8 Mar 1893 and Jakob 3 Mar 1882, born at Otice near Opava. Same day and month, different years. For Hildegard the birth index wins (1892); for Jakob it is one source against another until his birth register is found."],
+["Nine sons","Eve remembered nine sons. Eight sons and two daughters are now found (1888–1905), so she was very nearly right."]
+];
+document.querySelector("#conf tbody").innerHTML=CONF.map(r=>`<tr><td class="who">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");
+
+const LEADS=[
+"What became of Josef, Paul and Elsa, when Wilhelm and Pauline died (Pauline probably before late 1938), and whether there was a ninth son (gaps 1898–1901 and 1901–05).",
+"Pauline Klein's birth and the Klein–Winternitz marriage in the Jičín registers (births only from 1849).",
+"Juda and Franziska's other children, 1854–1866, in the Čistá register inv. 257.",
+"Juda Lederer's first wife (1849 marriage, fol. 108) and any children of that marriage.",
+"Lederer and Bleier graves at the Kožlany Jewish cemetery, and house No. 28 on the 1840s cadastral map.",
+"Heinrich Samuel's 1867 birth in Komotau, and the Samuel family at Údlice.",
+"Otto Samuel's 1907 birth entry (Chomutov births inv. 597, 1907) and any other children of Heinrich and Rosa born 1896–1910.",
+"Peter Freund's own birth (Nový Bydžov births 1798–1835, inv. 1404).",
+"Wilhelm's and Paula's deaths: a Geni tree says Wilhelm died in 1940 (an online summary says 14 Apr 1940) and Paula in 1935, with no sources shown. The 1921 census originals are online at SOA Litoměřice (digi.soalitomerice.cz) and would show the full households, including whether Paul Spitzkopf (b. 1921) was yet born.",
+"Jakob Spitzkopf's birth at Otice (Ottendorf) near Opava, 1882 or 1887, in the Opava-region Jewish registers.",
+"Hildegard Lederer and Jakob Spitzkopf's marriage (probably about 1920, Rumburk marriages inv. 1834), Karl's arrival in Australia (NAA), and why Jakub and Hildegarda were in Tábor in 1942."
+];
+document.getElementById("leads").innerHTML=LEADS.map(x=>`<li>${esc(x)}</li>`).join("");
+
+const box=document.getElementById("box"),fitb=document.getElementById("fitb"),hint=document.getElementById("hint");
+let mode="fit";
+const centre=()=>{const e=tw.querySelector('[data-id="eve"]');if(e){const r=e.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollLeft+=r.left+r.width/2-(b.left+b.width/2)}};
+const apply=()=>{tw.style.zoom=1;const w=tw.offsetWidth,a=box.clientWidth-4;let z=Math.min(1,a/w);
+if(mode==="fit"&&z>=0.55){tw.style.zoom=z;fitb.textContent=z<1?"Show at full size":"";fitb.hidden=z>=1;hint.textContent="Earliest generation at the top. Tap any name for its original records. Dashed boxes are brothers and sisters."}
+else{tw.style.zoom=1;fitb.hidden=z>=1;fitb.textContent=z>=0.55?"Fit to width":"";if(z<0.55)fitb.hidden=true;hint.textContent="Earliest generation at the top. Scroll sideways to see every branch; tap any name for its original records. Dashed boxes are brothers and sisters.";centre()}};
+fitb.addEventListener("click",()=>{mode=mode==="fit"?"full":"fit";apply()});
+let lw=0;const ro=new ResizeObserver(()=>{if(box.clientWidth!==lw){lw=box.clientWidth;apply()}});ro.observe(box);
+
+const dr=document.getElementById("dr"),drb=document.getElementById("drb"),lb=document.getElementById("lb");
+const hbox=(b)=>b?`<div class="hb" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]-b[0]}%;height:${b[3]-b[1]}%"></div>`:"";
+const recBox=(r,i,id)=>i===0?((r.hb&&r.hb[id])||r.b):r.b2;
+const openP=id=>{const p=P[id];if(!p)return;document.getElementById("drt").textContent=p.n;document.getElementById("drd").textContent=p.d;
+ const list=PR[id]||[];
+ drb.innerHTML=`<p class="lf">${esc(p.life)}</p><p class="sr">${esc(STN[p.st])}. ${esc(p.src)}</p>`+(list.length?list.map(([k,rel])=>{const r=R[k];return `<section class="rc" style="--c:${col(p.s)}"><h3>${esc(r.t)}, ${esc(r.y)}</h3><span class="rel">${esc(rel)}</span>${r.note?`<p class="nt">${esc(r.note)}</p>`:""}${r.img.map((src,i)=>{const b=recBox(r,i,id);return `<div class="fig" role="button" tabindex="0" data-src="${src}" data-b="${b?b.join(","):""}" aria-label="Zoom into ${esc(r.t)}${r.img.length>1?`, page ${i+1}`:""}"><img src="${src}" alt="${esc(r.t)}${r.img.length>1?`, page ${i+1} of ${r.img.length}`:""}" loading="lazy">${hbox(b)}<span class="zm">Tap to zoom</span></div>`}).join("")}<table class="tr"><caption>In English</caption>${r.tr.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table><p class="mt">Original in ${esc(r.lang)}. ${r.img.some((_,i)=>recBox(r,i,id))?"The yellow box marks the part about this family. ":""}Source: ${esc(r.src)}.</p></section>`}).join(""):`<div class="none">No record image for ${esc(p.n.split(" ")[0])} yet. The facts above come from the source named; the image will be added when it is found.</div>`);
+ drb.scrollTop=0;dr.scrollTop=0;if(!dr.open)dr.showModal();};
+document.getElementById("drx").onclick=()=>dr.close();
+dr.addEventListener("click",e=>{if(e.target===dr)dr.close()});
+let zoomed=true;
+const lbimg=document.getElementById("lbimg"),lbhb=document.getElementById("lbhb"),lbw=document.getElementById("lbw"),lbz=document.getElementById("lbz");
+let curB=null;
+const fitLB=()=>{const W=lbw.clientWidth,H=lbw.clientHeight,nw=lbimg.naturalWidth,nh=lbimg.naturalHeight;if(!nw)return;
+ const fit=Math.min(W/nw,H/nh);const sc=zoomed?Math.max(fit,Math.min(1.4,Math.max(W/nw,1))):fit;lbimg.style.width=nw*sc+"px";
+ lbz.textContent=zoomed?"Zoom out":"Zoom in";
+ if(curB){Object.assign(lbhb.style,{display:"block",left:curB[0]+"%",top:curB[1]+"%",width:(curB[2]-curB[0])+"%",height:(curB[3]-curB[1])+"%"});
+  requestAnimationFrame(()=>{const iw=nw*sc,ih=nh*sc;lbw.scrollLeft=Math.max(0,(curB[0]+curB[2])/200*iw-W/2);lbw.scrollTop=Math.max(0,(curB[1]+curB[3])/200*ih-H/2)})}
+ else lbhb.style.display="none";};
+const openLB=f=>{curB=f.dataset.b?f.dataset.b.split(",").map(Number):null;zoomed=true;lbimg.onload=fitLB;lbimg.alt=f.querySelector("img").alt;lbimg.src=f.dataset.src;lb.showModal();if(lbimg.complete)fitLB();};
+drb.addEventListener("click",e=>{const f=e.target.closest(".fig");if(f)openLB(f)});
+drb.addEventListener("keydown",e=>{const f=e.target.closest(".fig");if(f&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openLB(f)}});
+lbz.onclick=()=>{zoomed=!zoomed;fitLB()};
+document.getElementById("lbc").onclick=()=>lb.close();
+addEventListener("resize",()=>{if(lb.open)fitLB()});
+tw.addEventListener("click",e=>{const b=e.target.closest(".p");if(b)openP(b.dataset.id)});
+document.querySelector("#reg tbody").addEventListener("click",e=>{const r=e.target.closest("tr[id^=r-]");if(r)openP(r.id.slice(2))});
+}
+</script>
+</body>
+</html>
