@@ -83,8 +83,8 @@ pre,.scroll{overflow-x:auto}
     <p class="note">Updated 9 December 2026 from the project's research. Selecting a map marker highlights its row.</p>
   </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/dist/echarts.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+<script src="lib/echarts.min.js"></script>
+<script src="lib/world.js"></script>
 <script>
 {
 const P=[
@@ -122,7 +122,7 @@ const LABEL={rec:'Confirmed',fam:'Family papers',lead:'Possible lead'};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const tb=document.querySelector('#tbl tbody');
 tb.innerHTML=P.map(p=>`<tr id="row-${p.id}"><td>${esc(p.n)}</td><td>${esc(p.now)}</td><td>${esc(p.who)}</td><td>${esc(p.src)}</td><td><span class="st"><i class="dot d-${p.s}"></i>${LABEL[p.s]}</span></td></tr>`).join('');
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const css=n=>{const e=document.createElement('i');e.style.color='var('+n+')';e.style.display='none';document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c;};
 const byId=Object.fromEntries(P.map(p=>[p.id,p.c]));
 const land=[byId.kam,byId.ana,byId.ode];
 const sea1=[byId.ode,[29.05,41.15],[26.4,40.1],[26.0,37.5],[29.5,34.2],[34.6,31.95],byId.kas];
