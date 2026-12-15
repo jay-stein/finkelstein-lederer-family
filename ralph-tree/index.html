@@ -235,6 +235,7 @@ jea:{n:"Jean Lachberg",d:"1897–1988 · \"Bubba\"",s:"lb",st:"r",life:"Jane in 
 ral:{c:"Ralph",n:"Ralph Finkelstein",d:"1920–1999 · boxer, commando",s:"fk",st:"r",life:"Born 2 Jun 1920 at home in Bulwer St, Perth. Cabinet-maker. WA amateur middleweight champion 1938; boxed in the east in 1940 as Ralph Stein. Army 1941–46: CMF 30 Sep 1941 (W13537), PT, unarmed combat and small-arms instructor in Western Command 1942; AIF 14 Sep 1942 (WX32713), sergeant 3 Dec 1942; to New Guinea May 1944, gave up his stripes on 8 Jul 1944 to join the 2/2nd Commando as a trooper at Bululo; New Britain 1945 with 7 Section, C Troop, boxing for the unit; 29/46th Battalion Dec 1945; discharged 20 Feb 1946. Married Eve Lederer 26 May 1948. Furniture factories at Tuart Hill and Bassendean. President, WA 2/2 Commando Association. Died 8 Aug 1999; buried Karrakatta.",src:"NAA B883 WX32713. WA birth 1920 reg. 101511. Trove clippings. 2/2 Commando Courier, Sept 1999."},
 eve:{n:"Eve Lederer",d:"1927–2017 · Lederer side",s:"x",st:"r",life:"Born 18 Feb 1927, Varnsdorf, Czechoslovakia. Came to Fremantle in 1939 on the Esquilino. Married Ralph 26 May 1948, Perth synagogue. Died 24 Aug 2017, aged 90.",src:"Her own ancestry is on Eve Lederer's family tree page."},
 pete:{n:"Peter Stein",d:"1950–2019 · songwriter",s:"x",st:"r",life:"Peter William, born October 1950, Perth. Singer-songwriter and guitarist: Perth bands The Cahoots (supported Roy Orbison) and the Pete Stein Band in the 1970s; won the Melbourne Songwriting Competition; Warner/Chappell writer in Sydney from about 1980; songs recorded by Col Joye, Barry Crocker and the Blind Boys of Alabama; 2004 International Songwriting Competition blues winner. Married Linda. Moved to England; died suddenly in early 2019. His last recordings came out in 2023 as the album There Is A Light, finished by his family.",src:"Birth: Trove family notices. Career and death: music press interviews and reviews, 2023; family knowledge (Jay)."},
+lind:{n:"Linda Stein",d:"Peter's wife",s:"x",st:"f",life:"Peter's wife, and mother of Juanita, Ari and Joel.",src:"Family knowledge (Jay)."},
 juan:{n:"Juanita Stein",d:"Peter's daughter",s:"x",st:"r",life:"Peter and Linda's daughter.",src:"Family knowledge (Jay)."},
 ari:{n:"Ari Stein",d:"twin of Joel",s:"x",st:"r",life:"Peter and Linda's son, twin of Joel.",src:"Family knowledge (Jay)."},
 joel:{n:"Joel Stein",d:"twin of Ari",s:"x",st:"r",life:"Peter and Linda's son, twin of Ari.",src:"Family knowledge (Jay)."},
@@ -343,7 +344,7 @@ const GEN=[
 ["2× great-grandparents","born c.1869–1876"],
 ["Great-grandparents","born 1897–1898"],
 ["Grandparents","Ralph born 1920"]];
-const LV={isr:4,isrw:4,wul:4,hin:4,bb:3,eti:3,zel:3,zelw:3,plb:3,pmar:3,isa:3,isaw:3,geo:2,ste:2,rap:2,sar:2,bil:1,jea:1,ral:0,eve:0,pete:-1,paul:-1,juan:-2,ari:-2,joel:-2,jay:-2,romy:-2};
+const LV={isr:4,isrw:4,wul:4,hin:4,bb:3,eti:3,zel:3,zelw:3,plb:3,pmar:3,isa:3,isaw:3,geo:2,ste:2,rap:2,sar:2,bil:1,jea:1,ral:0,eve:0,pete:-1,lind:-1,paul:-1,juan:-2,ari:-2,joel:-2,jay:-2,romy:-2};
 const TOP=4;
 const STN={r:"Found in a record",u:"Uncertain reading or identity",f:"Family knowledge"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -364,7 +365,7 @@ tw.innerHTML=
 `<div class="rul a">${GEN.map(g=>`<div class="rg"><b>${esc(g[0])}</b>${esc(g[1])}</div>`).join("")}</div>`+
 `<div class="tree">${node("ral")}</div>`+
 `<div class="rul d"><div class="rg"><b>Parent</b>born 1950s</div><div class="rg"><b>Jay, Romy and cousins</b></div></div>`+
-`<div class="desc"><div class="stem"></div><div class="kids"><div class="k">${one("pete")}<div class="kids"><div class="k">${one("juan")}</div><div class="k">${one("ari")}</div><div class="k">${one("joel")}</div></div></div><div class="k">${one("paul")}<div class="kids"><div class="k">${one("jay")}</div><div class="k">${one("romy")}</div></div></div></div></div>`;
+`<div class="desc"><div class="stem"></div><div class="kids"><div class="k"><div class="c">${per("pete")}${per("lind")}</div><div class="kids"><div class="k">${one("juan")}</div><div class="k">${one("ari")}</div><div class="k">${one("joel")}</div></div></div><div class="k">${one("paul")}<div class="kids"><div class="k">${one("jay")}</div><div class="k">${one("romy")}</div></div></div></div></div>`;
 
 const ORDER=[4,3,2,1,0,-1,-2];
 const GL={"-1":"Ralph and Eve's sons","-2":"Jay, Romy and their cousins"};
