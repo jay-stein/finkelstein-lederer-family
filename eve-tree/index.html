@@ -7,6 +7,7 @@
 <meta name="description" content="A pedigree chart of Eve Lederer's Bohemian Jewish ancestry, with the earliest generations at the top and descent down to her grandson, with brothers and sisters beside each line. Four colour-coded sides (Lederer, Bleier, Klein/Winternitz, Samuel/Freund) show which people are proven from registers and which readings are uncertain. Below the tree sit a source register for every person, known brothers and sisters, conflicts between records and next leads. Also known as an ancestor chart or family tree.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css">
 <style>
 /* VOICE everyday family history, calm and exact, made to be studied and shared
    IDEA a genealogist's pedigree sheet drawn from the Bohemian Jewish registers: couples as entries, every name sourced
@@ -151,12 +152,14 @@ dialog.lb::backdrop{background:#111}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<nav id="sitenav" aria-label="Site"><a href="../home/">Family history home</a></nav>
+<script src="../nav.js"></script>
+
 <header class="band"><div class="wrap top">
   <div>
     <h1>Eve Lederer's family tree</h1>
     <p class="lede">All four sides of Eve's Bohemian ancestry, from Bernard Freund's 1760 marriage licence in Nový Bydžov down to Jay. Every person is drawn from a register entry unless marked otherwise; tap any name to see the original records, with the part about the family boxed in yellow and an English translation. The small number on a name is how many record images it has.</p>
     <div class="links">
-      <a href="../home/">Family history home</a>
       <a href="../freund-line/">Jay's Freund line, with record images</a>
       <a href="../timelines/">Family line timelines</a>
       <a href="../eve-life-story/">Eve's life story</a>

@@ -7,6 +7,7 @@
 <meta name="description" content="A family memorial to relatives murdered in the Holocaust, set like a wall of hand-lettered names with surnames and towns in red. Each person has a memorial card with portrait or document, names, family, last addresses, the deportation steps and the sources, marked as recorded, family memory or lead. A closing list shows relatives still being searched for.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css">
 <style>
 /* IDEA the Pinkas Synagogue wall in Prague: names hand-lettered on white plaster, surnames and towns in red, black for the rest */
 :root{color-scheme:light dark;
@@ -14,7 +15,7 @@
 --red:light-dark(#a3191c,#e2706b);--line:light-dark(#ddd6ca,#36302b);--card:light-dark(#ffffff,#1b1816);--soft:light-dark(#f6efe6,#241f1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:calc(var(--sitenav-h) + 72px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--red)}
@@ -32,7 +33,7 @@ h1{font-size:clamp(38px,5.4vw,56px)}
 .wallnames i{font-style:normal;color:var(--red)}
 .wallnames span{white-space:nowrap}
 .wallnames .g{opacity:.5}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:var(--sitenav-h);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px 20px;overflow-x:auto;padding:6px max(5vw,16px);white-space:nowrap;font-size:15.5px}
 nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;flex:none}
 nav a:hover,nav a:focus-visible{color:var(--red);text-decoration:underline}
@@ -86,9 +87,11 @@ footer p{max-width:80ch;margin:0 0 8px}
 </style>
 </head>
 <body>
+<nav id="sitenav" aria-label="Site"><a href="../home/">Family history home</a></nav>
+<script src="../nav.js"></script>
+
 <header class="band"><div class="wrap top">
 <div>
-<p style="margin:0 0 12px;font-size:15px"><a href="../home/">Family history home</a></p>
 <h1>Our family remembered</h1>
 <p class="heb" lang="he" dir="rtl">זיכרונם לברכה</p>
 <p class="lede">Eve Lederer escaped from Prague with her parents in August 1939. Many of the family she left behind did not survive. This page keeps their names, the places they lived, the trains they were put on and what became of them, as far as the records let us know.</p>

@@ -7,6 +7,7 @@
 <meta name="description" content="A chronological family scrapbook of newspaper clippings from 1899 to 1999, from the London East End to the Western Australian wheatbelt and Perth. Each clipping card shows the date, paper, people, a transcript or quote, a line of context and a link to the free source. Looks like a dark green photo-album page with newsprint clippings held by paper corners, filterable by family branch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css">
 <style>
 /* VOICE: tender family keepsake, quiet and exact; every clipping cited.
    IDEA: a family photo album with black-green board pages and newsprint clippings pinned with paper corners.
@@ -34,7 +35,7 @@ h1{font:700 clamp(32px,5vw,52px)/1.05 "Old Standard TT",Georgia,serif;margin:0 0
 .tl .yrs{display:flex;justify-content:space-between;font-size:13px;color:var(--chalk2);margin-top:6px}
 .keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--chalk2);margin-top:12px}
 .keys i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--board) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid #ffffff1a}
+.bar{position:sticky;top:var(--sitenav-h);z-index:5;background:color-mix(in srgb,var(--board) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid #ffffff1a}
 .bar .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
 .chip{flex:none;font:600 15px "Source Sans 3",sans-serif;color:var(--chalk);background:transparent;border:1px solid var(--chalk2);border-radius:22px;padding:0 16px;min-height:44px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
@@ -70,8 +71,10 @@ blockquote{margin:10px 0;padding:0 0 0 14px;border-left:3px solid var(--red);fon
 </style>
 </head>
 <body>
+<nav id="sitenav" aria-label="Site"><a href="../home/">Family history home</a></nav>
+<script src="../nav.js"></script>
+
 <header class="band"><div class="wrap">
-<p style="margin:0 0 14px;font-size:15px"><a href="../home/" style="color:var(--chalk)">Family history home</a></p>
 <h1>The Finkelsteins in the newspapers, 1841–2006</h1>
 <p class="lede">It opens in Bohemia, with the 1841 survey map of Neuwallisdorf, the village where Eve's grandfather Wilhelm Lederer was born in 1863. Then come every press clipping found so far in the family research, pasted in date order: the Lachbergs in London's East End, the brothers on the Shackleton and Kwolyin wheat farms, the deaths of Benjamin Baruch and Etti in Perth, George's bankruptcy, and Ralph from the boxing ring and New Guinea to president of his old unit's association. Photographs of the Embassy Ballroom, where Eve went dancing and, by family story, met Ralph, and Eve's own 2006 oral history close the book. Each one links to a free copy of the source.</p>
 <div class="tl" aria-label="Timeline of clippings"><div class="axis"></div><div class="dots" id="dots"></div>

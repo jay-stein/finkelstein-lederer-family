@@ -7,6 +7,7 @@
 <meta name="description" content="A pedigree chart of Ralph Finkelstein's ancestry, from great-great-grandparents in Russian Ukraine and the Baltic down to his grandson, with brothers and sisters beside each line. Four colour-coded sides (Finkelstein, Rockman, Lachberg, Stull) show which people are proven from records and which are uncertain or family knowledge. Tapping a name opens the original records, boxed and transcribed. Below sit a source register, siblings, conflicts between records and next leads. Also known as an ancestor chart or family tree.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css">
 <style>
 /* Same design as Eve Lederer's family tree page: couple-card pedigree, four sides in four inks, record drill-down. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171b);--card:light-dark(#ffffff,#1d2026);--ink:light-dark(#1b1c20,#ebe8e2);--mut:light-dark(#5d5f66,#a4a6ad);--line:light-dark(#c9cbd1,#3b3f47);--wire:light-dark(#8c9098,#6c717b);--fk:light-dark(#1d4f91,#86b4ee);--rk:light-dark(#a8441f,#ef9a74);--lb:light-dark(#11726a,#6fd0c4);--st:light-dark(#76449a,#c39ae2);--x:light-dark(#55585f,#b5b7bd);--hl:light-dark(#fff3b0,#4a4220)}
@@ -141,12 +142,14 @@ dialog.lb::backdrop{background:#111}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<nav id="sitenav" aria-label="Site"><a href="../home/">Family history home</a></nav>
+<script src="../nav.js"></script>
+
 <header class="band"><div class="wrap top">
   <div>
     <h1>Ralph Finkelstein's family tree</h1>
     <p class="lede">All four sides of Ralph's ancestry: the Finkelsteins of Ananiev, Odessa and Kastina, the Rockmans, and his mother's Lachberg and Stull families from Riga and London's East End, down to Jay. Tap any name to see the original records, with the part about the family boxed in yellow and an English transcription. The small number on a name is how many records it has.</p>
     <div class="links">
-      <a href="../home/">Family history home</a>
       <a href="../eve-tree/">Eve Lederer's family tree</a>
       <a href="../timelines/">Family line timelines</a>
       <a href="../clippings/">Newspaper clippings</a>

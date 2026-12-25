@@ -7,13 +7,14 @@
 <meta name="description" content="Family history of Hildegard (née Lederer) and Jakob Spitzkopf of Varnsdorf and their sons Paul, Karl and Erich: the old house on an 1843 map, the parents and youngest son murdered in 1943, and Karl's escape by bicycle, RAF service with the Czechoslovak 311 Squadron and Liberator training in the Bahamas, and his life in Perth as Karl Stevens. Built from records and Karl's own 1992 interview.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css">
 <style>
 /* IDEA a family album page: chapters down the page, Karl's own words set large, records marked as recorded / family memory / lead, the same red-on-plaster palette as the memorial */
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfaf7,#151312);--wall:light-dark(#f3f0e9,#1d1a18);--ink:light-dark(#1b1917,#ece7e0);--mute:light-dark(#5f5952,#b3aba1);
 --red:light-dark(#a3191c,#e2706b);--line:light-dark(#ddd6ca,#36302b);--card:light-dark(#ffffff,#1b1816);--soft:light-dark(#f6efe6,#241f1c);--sky:light-dark(#2e4a62,#9cc0de)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
+html{scroll-padding-top:calc(var(--sitenav-h) + 64px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--red)}
@@ -31,7 +32,7 @@ h1{font-size:clamp(40px,6vw,64px)}
 .m.r{background:light-dark(#e9f0ea,#1f2d22);color:light-dark(#24522c,#9fd3a8)}
 .m.f{background:light-dark(#f6ead8,#33281a);color:light-dark(#7a4a0c,#e9be7d)}
 .m.l{background:light-dark(#ece9f4,#28243a);color:light-dark(#4b3f87,#bdb3f0)}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:var(--sitenav-h);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px 22px;overflow-x:auto;padding:4px max(5vw,16px);white-space:nowrap;font-size:15.5px}
 nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;flex:none}
 nav a:hover,nav a:focus-visible{color:var(--red);text-decoration:underline}
@@ -85,8 +86,11 @@ footer p{max-width:85ch}
 </style>
 </head>
 <body>
+<nav id="sitenav" aria-label="Site"><a href="../home/">Family history home</a></nav>
+<script src="../nav.js"></script>
+
 <header class="band"><div class="wrap">
-<p class="crumbs"><a href="../home/">Family history home</a><a href="../memorial/">Our family remembered</a><a href="../eve-tree/">Eve's family tree</a><a href="../varnsdorf/">Our family in Varnsdorf</a></p>
+<p class="crumbs"><a href="../memorial/">Our family remembered</a><a href="../eve-tree/">Eve's family tree</a><a href="../varnsdorf/">Our family in Varnsdorf</a></p>
 <h1>The Spitzkopfs of Varnsdorf</h1>
 <p class="sub">Hildegard and Jakob, and their boys Paul, Karl and Erich</p>
 <p class="lede">Hildegard Lederer was Eve's aunt, her father Ernie's elder sister. She married Jakob Spitzkopf, and they raised three sons in an old stone house in Varnsdorf, on the Saxon border. Two of the boys got out on bicycles in 1938 and lived. Their parents and their little brother did not.</p>
