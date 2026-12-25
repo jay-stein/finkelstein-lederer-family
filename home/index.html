@@ -7,6 +7,7 @@
 <meta name="description" content="The front page of a family history: a short story of two families who came to Perth, Western Australia, one from Podolia, Odessa and Kastina in Ottoman Palestine, the other from Bohemia in Czechoslovakia. It links every family tree, timeline, map, history, photo album, newspaper scrapbook and memorial page in reading order. Deep blue opening band with the two journeys drawn as routes meeting in Perth, then chapters with old photographs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171b);--card:light-dark(#f4f6f9,#1d2026);--ink:light-dark(#1b1c20,#ebe8e2);--mut:light-dark(#5d5f66,#a4a6ad);--line:light-dark(#d3d6dc,#3b3f47);--deep:#12305a;--fk:light-dark(#1d4f91,#86b4ee);--ld:light-dark(#b23a2a,#f08a74);--sky:#8fc3ff;--coral:#ff8f75}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -38,6 +39,12 @@ header a{color:#fff}
 .knot{width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--sky) 0 50%,var(--coral) 50% 100%);border:3px solid #fff}
 .meet b{color:#fff;font-family:"Source Serif 4",serif;font-size:19px;display:block}
 .meet span{color:#dfe8f5;font-size:15px}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 12px;align-items:center;padding-block:20px;border:0}
+.find b{font:700 20px/1.25 "Source Serif 4",Georgia,serif}
+.find a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:999px;color:#fff;font-weight:700;text-decoration:none}
+.find a:hover{text-decoration:underline}
+.find a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.find .fa{background:#1d4f91}.find .la{background:#a83525}
 nav.scroll{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:15px;padding-top:16px;border-top:1px solid var(--line)}
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .story h3{margin-bottom:8px}
@@ -68,11 +75,15 @@ ul.help{margin:0;padding-left:20px}ul.help li{margin-bottom:6px}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:var(--ink);margin-right:6px;vertical-align:-1px}
 .dot.u{background:transparent}.dot.fk{background:transparent;border-style:dashed}
 footer{color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:760px){.find{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.find b{grid-column:1/-1}.find a{padding:8px 10px}}
 @media(max-width:860px){.hero,.story,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){.routes{grid-template-columns:minmax(0,1fr)}.routes>div+div{margin-top:6px}}
 </style>
 </head>
 <body>
+<nav id="sitenav" aria-label="Site"><a href="../home/">Family history home</a></nav>
+<script src="../nav.js"></script>
+
 <header class="band"><div class="wrap hero">
   <div>
     <h1>Two roads to Perth</h1>
@@ -99,6 +110,11 @@ footer{color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
 </div></header>
 
 <main>
+<div class="band" id="trees" style="padding-block:0"><div class="wrap find">
+  <b>Looking for a particular person?</b>
+  <a class="fa" href="../ralph-tree/">Ralph's family tree</a>
+  <a class="la" href="../eve-tree/">Eve's family tree</a>
+</div></div>
 <div class="band" style="padding-block:0"><div class="wrap"><nav class="scroll" aria-label="Sections">
   <a href="#story">The story</a><a href="#chapters">The chapters, in order</a><a href="#glance">At a glance</a><a href="#help">How you can help</a>
 </nav></div></div>

@@ -7,14 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=UnifrakturMaguntia&family=Special+Elite&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../nav.css">
 <style>
 :root{--paper:#f5efe1;--paper2:#ece3cf;--ink:#2b241e;--mut:#6b5f52;--acc:#7d2f22;--gold:#a3823a;--line:#d6c9ae;--deep:#12305a}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--sitenav-h) + 64px)}
 body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.6 "EB Garamond",Georgia,serif;
   background-image:radial-gradient(ellipse at top,rgba(255,255,255,.55),transparent 60%),radial-gradient(ellipse at bottom,rgba(160,130,80,.10),transparent 70%)}
 a{color:var(--acc)}
-.site{background:var(--deep);color:#fff;padding:12px max(4vw,16px);font:600 15px "Source Sans 3",system-ui,sans-serif;display:flex;gap:18px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:20}
+.site{background:var(--deep);color:#fff;padding:12px max(4vw,16px);font:600 15px "Source Sans 3",system-ui,sans-serif;display:flex;gap:18px;flex-wrap:wrap;align-items:center;position:sticky;top:var(--sitenav-h);z-index:20}
 .site a{color:#fff;text-decoration:none}.site a:hover{text-decoration:underline}
 .site .sp{flex:1}
 .site button,.site .btn{font:600 14px "Source Sans 3",sans-serif;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none}
@@ -141,8 +142,10 @@ body.only-en .epi .de,body.only-de .epi .en{display:none}
 </style>
 </head>
 <body>
+<nav id="sitenav" aria-label="Site"><a href="../../home/">Family history home</a></nav>
+<script src="../../nav.js"></script>
+
 <nav class="site" aria-label="Site">
-  <a href="../../home/">Family history home</a>
   <a href="../">Paula Lederer's writings</a>
   <span class="sp"></span>
   <span class="lang" role="group" aria-label="Show which language"><span>Show:</span>

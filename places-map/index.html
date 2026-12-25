@@ -7,6 +7,7 @@
 <meta name="description" content="An interactive map of the places in one family's history, from villages in the old Russian Empire through Palestine to Western Australia. Markers show which places are confirmed by records, which come from family papers and which are still only leads, with a table of the records behind each place. It works like an atlas page or a migration route map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css">
 <style>
 /*
 VOICE: quiet, careful, a family atlas; every place states how sure we are.
@@ -46,8 +47,10 @@ pre,.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font:600 12px "Libre Franklin",sans-serif}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
+<nav id="sitenav" aria-label="Site"><a href="../home/">Family history home</a></nav>
+<script src="../nav.js"></script>
+
 <header class="band" style="padding-bottom:12px">
-  <p style="margin:0 0 12px;font-size:15px"><a href="../home/">Family history home</a></p>
   <h1>From Podolia to Perth</h1>
   <p class="lede">Where the Finkelsteins were born, lived and travelled, from the Russian Empire through Palestine to Western Australia, with Ralph's mother's family, the Lachbergs, from Riga by way of London, and Ralph's wife Eve's family, the Lederers, from Bohemia. Each place shows how sure we are, and the table below gives the record behind it. Drag or scroll to zoom the maps.</p>
   <div class="key" aria-label="Map key">

@@ -1,0 +1,31 @@
+/* The site bar pinned to the top of every page. nav.js fills it in.
+   The #sitenav id keeps each page's own nav/link styles from leaking in. */
+:root{--sitenav-h:52px}
+html{scroll-padding-top:calc(var(--sitenav-h) + 12px)}
+#sitenav,#sitenav *{box-sizing:border-box}
+#sitenav{display:block;position:sticky;top:0;z-index:2000;height:var(--sitenav-h);margin:0;padding:0;background:#0b1c37;border:0;border-bottom:3px solid #8fc3ff;border-image:linear-gradient(90deg,#8fc3ff 50%,#ff8f75 50%) 1;font:600 15px/1.2 "Source Sans 3",system-ui,sans-serif;letter-spacing:0;text-align:left;backdrop-filter:none}
+#sitenav a{color:#fff;text-decoration:none}
+#sitenav .sn-bar{display:flex;max-width:860px;height:49px;margin:0 auto}
+#sitenav .sn-bar>a,#sitenav summary{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;height:49px;min-height:0;padding:0 6px;color:#fff;text-align:center;white-space:nowrap;cursor:pointer;list-style:none;border-right:1px solid rgb(255 255 255/.15)}
+#sitenav summary::-webkit-details-marker{display:none}
+#sitenav details{flex:1 1 0;display:flex;margin:0;padding:0;border:0;background:none}
+#sitenav summary{border-right:0}
+#sitenav .sn-ic{width:16px;height:12px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+#sitenav .sn-bar>a:hover,#sitenav summary:hover{background:rgb(255 255 255/.1)}
+#sitenav .sn-f{box-shadow:inset 0 3px #8fc3ff}
+#sitenav .sn-l{box-shadow:inset 0 3px #ff8f75}
+#sitenav .sn-bar>a[aria-current=page],#sitenav details[open]>summary{background:#25508c}
+#sitenav .sn-l[aria-current=page]{background:#8d3a28}
+#sitenav a:focus-visible,#sitenav summary:focus-visible{outline:3px solid #ffd60a;outline-offset:-3px}
+#sitenav .sn-panel{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - var(--sitenav-h));max-height:calc(100dvh - var(--sitenav-h));overflow:auto;overscroll-behavior:contain;background:#0b1c37;box-shadow:0 14px 30px rgb(0 0 0/.4);padding:6px max(5vw,16px) 24px}
+#sitenav .sn-cols{max-width:1100px;margin:0 auto;columns:3 260px;column-gap:36px}
+#sitenav .sn-grp{break-inside:avoid;padding-top:14px}
+#sitenav .sn-h{margin:0 0 2px;color:#b9c8de;font-weight:700;font-size:14px}
+#sitenav .sn-grp.f .sn-h{color:#8fc3ff}
+#sitenav .sn-grp.l .sn-h{color:#ff9f88}
+#sitenav .sn-grp a{display:flex;align-items:center;min-height:44px;padding:8px 6px;border-bottom:1px solid rgb(255 255 255/.12);white-space:normal}
+#sitenav .sn-grp a:hover{background:rgb(255 255 255/.08)}
+#sitenav .sn-grp a[aria-current=page]{color:#ffd98a}
+#sitenav>a{display:flex;align-items:center;height:49px;padding:0 max(5vw,16px)}
+@media(max-width:480px){#sitenav{font-size:14px}#sitenav .sn-bar>a,#sitenav summary{padding:0 3px;gap:6px}#sitenav .sn-grp a{font-size:16px}}
+@media print{#sitenav{display:none}}

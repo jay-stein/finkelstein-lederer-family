@@ -7,6 +7,7 @@
 <meta name="description" content="A photo album of a Western Australian wheatbelt district in the pioneer years, from bush camps and horse-drawn harvesters to the township, school and hall. Each photograph sits on a dark album page with a caption, a date, what it shows about the family's life there and a link to the library record, alongside newspaper quotes from the same years.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css">
 <style>
 /* VOICE: a quiet family keepsake, exact about what is known and what is a guess.
    IDEA: the black-paged photo album from a wheatbelt farmhouse, prints held by paper corners.
@@ -34,7 +35,7 @@ h1{font:700 clamp(32px,5vw,52px)/1.05 "Old Standard TT",Georgia,serif;margin:0 0
 .print img{display:block;width:100%;height:auto;filter:sepia(.18) contrast(1.02)}
 .print figcaption{color:var(--ink);font-size:14px;padding:8px 2px 0}
 .hero .print{transform:rotate(.6deg)}
-.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--board) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid #ffffff1a}
+.toc{position:sticky;top:var(--sitenav-h);z-index:5;background:color-mix(in srgb,var(--board) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid #ffffff1a}
 .toc .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
 .toc a{flex:none;color:var(--chalk);text-decoration:none;border:1px solid var(--chalk2);border-radius:22px;padding:0 16px;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px}
 .toc a:focus-visible,.src a:focus-visible{outline:2px solid var(--wheat);outline-offset:2px}
@@ -68,9 +69,11 @@ section{scroll-margin-top:70px}
 </style>
 </head>
 <body>
+<nav id="sitenav" aria-label="Site"><a href="../home/">Family history home</a></nav>
+<script src="../nav.js"></script>
+
 <header class="band"><div class="wrap hero">
 <div>
-<p style="margin:0 0 12px;font-size:15px"><a href="../home/" style="color:var(--wheat)">Family history home</a></p>
 <h1>Shackleton and Kwolyin, 1907–1937</h1>
 <p class="lede">What the Finkelsteins' corner of the wheatbelt looked like: bush camps, horse teams, the first motor cars, the township, the school and the hall they raised money for. <b>No photograph of the family's own farms has turned up online yet</b>, so these are their neighbours, their district and their children's school, from the State Library of Western Australia.</p>
 <p class="lede">Each print says what it shows, how it ties to the family, and links to the library record, where you can open a larger copy for free.</p>
