@@ -71,6 +71,10 @@ nav.scroll{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:15px;padding-top:1
 .fact span{font-size:15px;color:var(--mut)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 ul.help{margin:0;padding-left:20px}ul.help li{margin-bottom:6px}
+.write{margin:18px 0 0}
+.write button{font:700 16px "Source Sans 3",system-ui,sans-serif;min-height:48px;padding:8px 20px;border:0;border-radius:999px;background:#1d4f91;color:#fff;cursor:pointer}
+.write button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.write a{font-size:19px;font-weight:700;overflow-wrap:anywhere}
 .key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut);margin-top:6px}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:var(--ink);margin-right:6px;vertical-align:-1px}
 .dot.u{background:transparent}.dot.fk{background:transparent;border-style:dashed}
@@ -228,7 +232,7 @@ footer{color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
 <section class="band ch" id="help"><div class="wrap cols">
   <div>
     <h2>How you can help</h2>
-    <p>Much is still unknown. If you have any of these, please send a photo or a note to Jay:</p>
+    <p>Much is still unknown. If you have any of these, please <a href="#write">write to Jay</a>:</p>
     <ul class="help">
       <li>Photographs of anyone on the trees, especially before 1950</li>
       <li>Hebrew names, headstone photos, ketubot (marriage contracts) or old letters</li>
@@ -236,6 +240,7 @@ footer{color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
       <li>Anything about Bill's own journey to Australia, which no record shows yet</li>
       <li>Corrections: if a name or date is wrong, say so</li>
     </ul>
+    <p class="write" id="write"><button type="button" id="show">Show Jay's email address</button><noscript>Turn on JavaScript to see Jay's email address.</noscript></p>
   </div>
   <div>
     <h2>Paula's writings</h2>
@@ -247,5 +252,16 @@ footer{color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
 </main>
 
 <footer class="band"><div class="wrap">Gathered by Jay Stein, December 2026. New finds are added to the chapter pages as the research continues.</div></footer>
+<script>
+// The address is only put together when someone presses the button, so it is not in the page for bots to collect.
+document.getElementById("show").addEventListener("click", function () {
+  var t = [72,73,68,6,69,67,74,65,74,110,65,76,67,83,91,67,4,71,69,76,67,74].map(function (n, i) { return String.fromCharCode(n ^ (37 + i % 11)); }).reverse().join("");
+  var a = document.createElement("a");
+  a.href = ["mai", "lto:", t].join("");
+  a.textContent = t;
+  this.replaceWith(a);
+  a.focus();
+});
+</script>
 </body>
 </html>
