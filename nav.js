@@ -4,6 +4,7 @@
   var MENU = [
     ["Start here", "", [
       ["home/", "Home page"],
+      ["journeys/", "Watch the journeys to Perth"],
       ["ralph-tree/", "Ralph Finkelstein's family tree"],
       ["eve-tree/", "Eve Lederer's family tree"],
       ["timelines/", "Family line timelines"],

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch the journeys: how two families came to Perth, 1846 to 1948</title>
+<meta name="description" content="An animated map of the Finkelstein, Lachberg and Lederer families, step by step from Podolia, Riga and Bohemia to a wedding in Perth in 1948.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../nav.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171b);--card:light-dark(#f4f6f9,#1d2026);--ink:light-dark(#1b1c20,#ebe8e2);--mut:light-dark(#5d5f66,#a4a6ad);--line:light-dark(#d3d6dc,#3b3f47);--fk:light-dark(#1d4f91,#86b4ee);--sea:light-dark(#dbe6f0,#1a2430);--land:light-dark(#f7f4ec,#353a42);--edge:light-dark(#c9c4b4,#4d535d);--F:#1d4f91;--L:#0e6b63;--D:#a83525}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.1;letter-spacing:-.015em}
+a{color:var(--fk)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,min(5vw,40px))}
+.top{padding-block:18px 14px}
+.top p{margin:6px 0 0;color:var(--mut);max-width:68ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:0 28px;align-items:start}
+.map{position:relative;height:clamp(380px,calc(100vh - 290px),640px);border-radius:10px;overflow:hidden;background:var(--sea);border:1px solid var(--line)}
+.map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.year{position:absolute;left:14px;bottom:8px;font:700 clamp(38px,6vw,60px)/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 0 8px var(--sea),0 0 8px var(--sea);pointer-events:none}
+.ctl{display:flex;gap:10px;align-items:center;padding:12px 0}
+.ctl button{font:700 16px "Source Sans 3",system-ui,sans-serif;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0 18px}
+.ctl .play{background:#1d4f91;border-color:#1d4f91;color:#fff;min-width:96px}
+.ctl button:disabled{opacity:.4;cursor:default}
+.ctl input{flex:1;height:44px;accent-color:#1d4f91}
+button:focus-visible,input:focus-visible{outline:3px solid var(--fk);outline-offset:2px}
+.card .d{margin:0 0 4px;color:var(--mut);font-size:15px}
+.card h2{font-size:26px;line-height:1.15}
+.card p{margin:10px 0 0}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--mut)}
+.st i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:var(--ink)}
+.st.fam i{background:none;border-style:dashed}.st.mix i{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.who{grid-column:1/-1;padding:14px 0 6px;border-top:1px solid var(--line);margin-top:6px}
+.who h2{font-size:20px;margin-bottom:8px}
+.who ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 18px}
+.who li{display:flex;gap:9px;align-items:center;min-height:32px;font-size:15.5px;line-height:1.25}
+.who li span:last-child{color:var(--mut)}
+.who li b{color:var(--ink)}
+.tk{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px "Source Sans 3",system-ui,sans-serif;color:#fff}
+.F{background:var(--F)}.L{background:var(--L)}.D{background:var(--D)}
+.gone{opacity:.62}
+.fams{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px;font-size:15px;color:var(--mut)}
+.fams i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.steps{padding-block:18px 8px}
+.steps h2,.about h2{font-size:24px;margin-bottom:10px}
+.steps ol{list-style:none;margin:0;padding:0;columns:3 270px;column-gap:28px}
+.steps button{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:4px;width:100%;min-height:44px;align-items:center;text-align:left;font:inherit;font-size:16px;line-height:1.25;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:7px 6px;cursor:pointer;break-inside:avoid}
+.steps button b{color:var(--fk);font-variant-numeric:tabular-nums}
+.steps button:hover{background:var(--card)}
+.steps [aria-current]{background:var(--card);font-weight:700}
+.about{padding-block:18px 48px}
+.about p{max-width:75ch;margin:0 0 12px}
+@media(max-width:860px){
+ .stage{grid-template-columns:minmax(0,1fr)}
+ .map{height:min(39vh,400px);min-height:260px}
+ .top{padding-block:12px 10px}.top p{font-size:16px}
+ .card{min-height:210px}
+ .who{margin-top:14px}
+}
+@media(max-width:480px){.ctl{gap:8px;flex-wrap:wrap}.ctl input{order:-1;flex:1 0 100%;height:32px}.ctl .play{flex:1}.card h2{font-size:23px}}
+</style>
+</head>
+<body>
+<nav id="sitenav" aria-label="Site"><a href="../home/">Family history home</a></nav>
+<script src="../nav.js"></script>
+<header class="wrap top">
+  <h1>Watch the journeys to Perth</h1>
+  <p>Three families, from Podolia, Riga and Bohemia, end up at one wedding in 1948. Press Play, or go one step at a time.</p>
+</header>
+<main>
+<div class="wrap stage">
+  <div>
+    <div class="map" id="map" role="img" aria-label="Map showing where each person is at this step. The text beside it says the same."><canvas id="cv"></canvas><div class="year" id="year" aria-hidden="true">1846</div></div>
+    <div class="ctl">
+      <button type="button" id="prev">Back</button>
+      <button type="button" class="play" id="play">Play</button>
+      <button type="button" id="next">Next</button>
+      <input type="range" id="sl" min="0" value="0" step="1" aria-label="Step in the story">
+    </div>
+  </div>
+  <div class="card" id="card" aria-live="polite"></div>
+  <section class="who" aria-labelledby="whoh"><h2 id="whoh">Where everyone is</h2>
+    <p class="fams"><span><i class="F"></i>Finkelstein</span><span><i class="L"></i>Lachberg</span><span><i class="D"></i>Lederer and Samuel</span></p>
+    <ul id="who"></ul></section>
+</div>
+<section class="wrap steps"><h2>Go to any step</h2><ol id="list"></ol></section>
+<section class="wrap about"><h2>How sure is this?</h2>
+  <p>A solid circle means a record puts that person there. A dashed ring means the place, date or journey is a family story or a best guess. Dashed lines are journeys whose route or date isn't recorded.</p>
+  <p>Only the people closest to Ralph and Eve are drawn. Wives, brothers, sisters and children who travelled with them are named on the <a href="../ralph-tree/">two</a> <a href="../eve-tree/">family trees</a>. Sea routes follow the usual shipping lanes and are not the ships' logs. The faint borders are today's, from Natural Earth. For the record behind each place, see the <a href="../places-map/">map of family places</a> and the <a href="../timelines/">timelines</a>.</p>
+</section>
+</main>
+<script src="land.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---- The people: name, initials, family (F, L or D) ---- */
+var P={
+ bar:["Benjamin Baruch","Bb","F"],ett:["Etti","Et","F"],shi:["Shimon","Sh","F"],geo:["George","Ge","F"],ben:["Benjamin junior","Bj","F"],har:["Harry","Ha","F"],ste:["Stella","St","F"],bil:["Bill","Bi","F"],
+ rap:["Raphael","Rp","L"],sar:["Sarah","Sa","L"],jea:["Jean","Je","L"],
+ ern:["Ernie","Er","D"],tru:["Trudy","Tr","D"],eve:["Eve","Ev","D"],
+ ral:["Ralph","Ra","F"]
+};
+/* ---- Places: name, longitude, latitude, region used when places are too close to tell apart ---- */
+var C={
+ pod:["Podolia",26.585,48.678,"Russian Empire"],ode:["Odessa",30.723,46.482,"Russian Empire"],ana:["Ananiev",29.969,47.722,"Russian Empire"],
+ rig:["Riga",24.105,56.949],lon:["London",-0.055,51.512],
+ kas:["Kastina",34.721,31.733,"Palestine"],met:["Metula",35.578,33.28,"Palestine"],
+ var:["Varnsdorf",14.618,50.911,"Bohemia"],cho:["Chomutov",13.418,50.461,"Bohemia"],pra:["Prague",14.421,50.088,"Bohemia"],gen:["Genoa",8.934,44.407],
+ mul:["Mulline",120.51,-29.8,"Western Australia"],law:["Lawlers",120.54,-28.09,"Western Australia"],sha:["Shackleton and Kwolyin",117.8,-31.9,"Western Australia"],per:["Perth",115.861,-31.952,"Western Australia"],
+ ngu:["New Guinea",146.65,-7.2]
+};
+/* ---- Routes: points between the two ends ---- */
+var suez=[[32.35,31.25],[32.55,29.95],[34.6,26.5],[43.4,12.6],[45.2,12],[79.85,6.93],[100,-12],[115.4,-32]];
+var R={
+ blacksea:[[29.05,41.15],[26.4,40.1],[26,37.5],[29.5,34.2],[34.5,32]],
+ suez:suez,
+ baltic:[[21,56.6],[17,55.2],[12.7,54.6],[11,55.8],[10.6,57.9],[7.5,57.4],[3,53],[1.4,51.5]],
+ cape:[[1.4,51.2],[-5,49.2],[-10,43.5],[-10,37],[-17.8,28],[-18,14],[-10,3],[8,-20],[17,-35],[30,-37],[70,-37],[112,-33]],
+ train:[[14.496,48.738],[14,47.8],[13.707,46.548],[12.3,45.6],[9.2,45.46]],
+ med:[[9.8,41.5],[12.2,38.6],[15.65,38.2],[20.5,35.5]].concat(suez),
+ north:[[112.5,-31],[112,-22],[122,-15],[131,-10.2],[142.3,-10.7],[145.5,-9.8]],
+ east:[[116.5,-31.6]]
+};
+/* ---- Views: west, south, east, north ---- */
+var V={
+ old:[23.5,45,34,50.2],odessa:[26.5,45.2,34,49],north:[-7,46,31,61],med:[19,29,41,50],pal:[32.6,30.7,37.2,34.1],lon:[-8,48,9,55],
+ boh:[10.8,48.3,18.4,52],lost:[10.8,48.3,18.4,52],escape:[4,42.5,19,51.6],world:[-24,-42,128,58],east:[24,-40,126,46],wa:[113.2,-34.2,123.6,-26.6],farm:[114.3,-33.6,119.4,-30.2],pacific:[110,-38,156,0]
+};
+/* Old names, to place the story in its own time */
+var CTX=[[27.5,49.75,"Russian Empire","old odessa"],[32,45.45,"Black Sea","old odessa"],
+ [31.5,48,"Russian Empire","med"],[34.5,43.3,"Black Sea","med"],[24.5,34.6,"Mediterranean Sea","med"],[36.3,31.2,"Ottoman Empire","pal"],[32.5,39,"Ottoman Empire","med"],[33.3,32.5,"Mediterranean","pal"],
+ [27,58.6,"Russian Empire","north"],[3.2,56.5,"North Sea","north"],[-2,53.3,"England","lon north"],
+ [12.4,51.6,"Germany","boh"],[14.6,50.75,"Fritz and Valerie Lederer","lost"],[14.6,50.45,"Otto and Elsa Lederer","lost"],[14.6,50.15,"Hildegard, Jakob and Erich Spitzkopf","lost"],[14.6,49.85,"Rosa Samuel","lost"],[14.6,49.55,"Otto Samuel","lost"],[64,-24,"Indian Ocean","world east"],[80,22,"India","world east"],[13,14,"Africa","world"],
+ [119.5,-28.9,"Goldfields","wa"],[117.4,-33.2,"Wheatbelt","wa farm"],[134,-25,"Australia","pacific"],[152,-15.5,"Coral Sea","pacific"],
+ [7,48.6,"France","escape"],[17.4,45,"Yugoslavia","escape"],[11.6,49.6,"Germany","escape"],[14.6,47.3,"Austria, annexed 1938","escape"]];
+
+/* ---- The story. y year, d date, t title, x text, s status (rec, fam, mix), v view, go moves, die, l link ----
+   go: person:[place, route, unsure] */
+var S=[
+{y:1846,d:"20 September 1846",t:"Benjamin Baruch is born in Podolia",x:"Ralph's great-grandfather is born in the Russian Empire's western borderlands. His 1916 police form spells the village \"Kovalsk\", and nobody has found it on a map yet.",s:"mix",v:"old",go:{bar:["pod",0,1]},l:["baruch-podolia/","Benjamin Baruch's Podolia"]},
+{y:1849,d:"1849, or a few years earlier",t:"Etti Burabash is born near Odessa",x:"Her 1916 form says Odessa, 1849. Her age at death makes it about 1846, and she very probably came from the Barabash family of Voynova, a Jewish farming colony north of the city.",s:"mix",v:"odessa",go:{ett:["ode",0,1]},l:["barabash/","The Barabash family"]},
+{y:1876,d:"10 August 1876",t:"George is born at Ananiev",x:"Benjamin Baruch and Etti have settled at Ananiev, north of Odessa. Their eldest son, Shimon, was born about 1874. George, Ralph's grandfather, follows.",s:"rec",v:"odessa",go:{bar:["ana",[],1],ett:["ana",[],1],shi:["ana",0,1],geo:["ana"]},l:["ananiev-findings/","The Ananiev findings"]},
+{y:1878,d:"10 May 1878",t:"The family moves to Odessa",x:"Benjamin junior is born in Odessa, so the family had probably moved to the big port by then. Harry is born there four years later.",s:"mix",v:"odessa",go:{bar:["ode",[],1],ett:["ode",[],1],shi:["ode",[],1],geo:["ode",[],1],ben:["ode"]},l:["podolia-to-perth/","From Podolia to Perth"]},
+{y:1882,d:"21 October 1882",t:"Harry is born, the youngest brother",x:"There are now four brothers: Shimon, George, Benjamin junior and Harry. The year before, attacks on Jews had swept the south of the Russian Empire.",s:"rec",v:"odessa",go:{har:["ode"]},l:["podolia-to-perth/","The history behind it"]},
+{y:1891,d:"By 1891",t:"The Lachbergs leave Riga for London",x:"Meanwhile Raphael and Sarah Lachberg, both born in Riga, have reached London's East End. Their eldest son is born in Whitechapel about 1891. They will be Ralph's other grandparents.",s:"mix",v:"north",go:{rap:["lon","baltic",1],sar:["lon","baltic",1]},from:{rap:"rig",sar:"rig"},l:["ralph-tree/","Ralph's family tree"]},
+{y:1896,d:"About 1896",t:"From Odessa to a farm in Palestine",x:"An Odessa society resettles Kastina, a struggling farm colony under Ottoman rule, and the Finkelsteins go to farm there. Shimon settles at Metula in the far north. No record gives the date they left Russia.",s:"fam",v:"med",go:{bar:["kas","blacksea",1],ett:["kas","blacksea",1],geo:["kas","blacksea",1],ben:["kas","blacksea",1],har:["kas","blacksea",1],shi:["met","blacksea",1]},l:["kastina/","The Kastina years"]},
+{y:1897,d:"14 February 1897",t:"Jean is born in Whitechapel",x:"Ralph's mother, known to everyone later as Bubba, is born in the East End to Raphael and Sarah. The 1901 census lists her as Jane, aged three.",s:"mix",v:"lon",go:{jea:["lon"]},l:["ralph-tree/","Ralph's family tree"]},
+{y:1898,d:"14 October 1898",t:"Bill is born at Kastina",x:"George and his wife Stella Rockman have a son, William George. Bill will be Ralph's father. At Metula, Shimon's son Saul was born the same year.",s:"rec",v:"pal",go:{geo:["kas"],ste:["kas"],bil:["kas"],shi:["met"]},l:["kastina/","The Kastina years"]},
+{y:1901,d:"20 May 1901",t:"Ernie Lederer is born in Varnsdorf",x:"On the northern edge of Bohemia, a clothing merchant's wife who writes poems, Paula Lederer, has a son, Ernst. He will be Eve's father.",s:"rec",v:"boh",go:{ern:["var"]},l:["varnsdorf/","Our family in Varnsdorf"]},
+{y:1901,d:"15 November 1901",t:"Benjamin junior is first to Australia",x:"He lands at Fremantle on the Neckar from Port Said, and heads inland to the Mulline goldfield.",s:"rec",v:"east",go:{ben:["mul","suez"]},l:["goldfields/","On the goldfields"]},
+{y:1902,d:"15 March 1902",t:"Harry follows four months later",x:"Aged 19, he arrives on the Koenigin Luise and joins his brother at Mulline. His shop there burns down in one night in 1905.",s:"rec",v:"east",go:{har:["mul","suez"]},l:["goldfields/","On the goldfields"]},
+{y:1903,d:"July 1903",t:"Trudy Samuel is born in Chomutov",x:"Eve's mother, Gertrud, is born to a merchant's family in another Bohemian town, about 100 kilometres from Varnsdorf.",s:"rec",v:"boh",go:{tru:["cho"]},l:["eve-tree/","Eve's family tree"]},
+{y:1905,d:"By October 1905",t:"Shimon is mining gold at Mulline",x:"The papers record five of his crushings: 71 tons of stone for about 70 ounces of gold. We haven't found the ship that brought him.",s:"mix",v:"east",go:{shi:["mul","suez",1]},l:["goldfields/","On the goldfields"]},
+{y:1907,d:"21 April 1907",t:"A piano falls in Commercial Road",x:"Raphael Lachberg is helping to lower a piano from a first-floor window when the rope breaks, and he is killed. Sarah is left with the children, and marries Myer Jacobs in 1909.",s:"rec",v:"lon",go:{},die:{rap:1907},l:["clippings/","Read the newspaper report"]},
+{y:1912,d:"January 1912",t:"From gold to wheat",x:"A reporter finds \"the brothers Finkelstein, Harry and Ben\" clearing new farmland at Shackleton. Shimon farms there too.",s:"rec",v:"wa",go:{ben:["sha",[]],har:["sha",[]],shi:["sha",[]]},l:["farming-years/","The farming years"]},
+{y:1912,d:"18 May 1912",t:"Jean sails from London",x:"Sarah, her new husband and the children land at Fremantle on the Australind. The family story is that Jean was meant to be on the Titanic, which sailed that April.",s:"rec",v:"world",go:{sar:["per","cape"],jea:["per","cape"]},l:["ralph-tree/","Ralph's family tree"]},
+{y:1913,d:"30 December 1913",t:"The rest of the family leaves Palestine",x:"George sells his Kastina farm for £250. He, Stella, their children and his parents board the Seydlitz at Port Said. Bill, 15, isn't on the passenger list, so how he came is still a puzzle.",s:"mix",v:"east",go:{bar:["per","suez"],ett:["per","suez"],geo:["per","suez"],ste:["per","suez"],bil:["per","suez",1]},l:["kastina/","The Kastina years"]},
+{y:1916,d:"1914 to 1917",t:"George takes up land at Kwolyin",x:"He farms light scrub country that others thought worthless. His parents live in Perth. His brother Benjamin junior, the first to come, dies in July 1916, aged about 38.",s:"rec",v:"farm",go:{geo:["sha",[]],ste:["sha",[]],bil:["sha",[],1]},die:{ben:1916},l:["farming-years/","The farming years"]},
+{y:1919,d:"1919",t:"Bill marries Jean in Perth",x:"The Finkelstein road from Kastina and the Lachberg road from Whitechapel meet here.",s:"rec",v:"farm",go:{bil:["per",[]]},l:["ralph-tree/","Ralph's family tree"]},
+{y:1920,d:"2 June 1920",t:"Ralph is born",x:"He is born in Bulwer Street, Perth, three months after his great-grandfather Benjamin Baruch dies at 74. A week later the family goes back to the farm near Shackleton: a three-room humpy of poles and whitewashed hessian.",s:"mix",v:"farm",go:{ral:["sha",[]],bil:["sha",[]],jea:["sha",[]]},from:{ral:"per"},die:{bar:1920},l:["farming-years/","The farming years"]},
+{y:1926,d:"25 July 1926",t:"Ernie marries Trudy in Chomutov",x:"He is a tailor. They make their home back on the Saxon border, in Varnsdorf.",s:"rec",v:"boh",go:{tru:["var",[]]},l:["eve-life-story/","Eve's life story"]},
+{y:1927,d:"18 February 1927",t:"Eve is born",x:"Eva Charlotte, their only child, is born in Varnsdorf. She grows up in Rumburk, the next town, in a flat above her parents' clothes shop.",s:"rec",v:"boh",go:{eve:["var"]},l:["eve-life-story/","Eve's life story"]},
+{y:1935,d:"1929 to 1936",t:"The wheat crash ends the farming years",x:"Harry leaves the district in 1929, the year Etti dies. George is bankrupt in 1931 and his machinery is sold in 1935. Bill tries dairying near Busselton, then walks off that farm too. Shimon dies in Perth in 1936.",s:"mix",v:"farm",go:{har:["per",[],1],geo:["per",[],1],ste:["per",[],1],bil:["per",[]],jea:["per",[]],ral:["per",[]],shi:["per",[]]},die:{ett:1929,shi:1936},l:["farming-years/","The farming years"]},
+{y:1938,d:"1938",t:"The Lederers flee to Prague",x:"As Hitler closes in on the borderlands, Ernie comes home and says they are leaving. They take a taxi to Prague with one suitcase. The next March, Eve watches the German army march in.",s:"fam",v:"boh",go:{ern:["pra",[]],tru:["pra",[]],eve:["pra",[]]},l:["eve-life-story/","Eve's life story"]},
+{y:1939,d:"27 August 1939",t:"The train to Genoa",x:"Their passports are stamped out at Kaplice and into Italy at Arnoldstein, five days before the war begins. Their ship is cancelled, and they wait at the seaside village of Nervi for weeks.",s:"rec",v:"escape",go:{ern:["gen","train"],tru:["gen","train"],eve:["gen","train"]},l:["eve-life-story/","Eve's life story"]},
+{y:1939,d:"21 October to 30 November 1939",t:"The Esquilino to Fremantle",x:"They sail third class, by way of Colombo. Their tickets are for Sydney, but over tea in Perth Ernie decides to go no further. Eve is 12.",s:"rec",v:"world",go:{ern:["per","med"],tru:["per","med"],eve:["per","med"]},l:["eve-life-story/","Eve's life story"]},
+{y:1943,d:"1942 to 1944",t:"Those who could not leave",x:"Ernie's brothers Fritz and Otto, their wives Valerie and Elsa, his sister Hildegard with her husband Jakob and son Erich, and Trudy's mother Rosa and brother Otto were murdered in the Holocaust. (Fritz and Valerie had divorced before the war.)",s:"rec",v:"lost",slow:1,go:{},l:["memorial/","Our family remembered"]},
+{y:1944,d:"May 1944",t:"Ralph goes to war",x:"An amateur boxing champion of Western Australia, he serves in New Guinea and joins the 2/2nd Commando Squadron there. In 1945 he goes on to New Britain.",s:"rec",v:"pacific",go:{ral:["ngu","north"]},l:["ralph-tree/","Ralph's family tree"]},
+{y:1946,d:"February 1946",t:"Home, and a dance at the Embassy",x:"Ralph is discharged. One Friday night, about a year later, he asks a young dressmaker to dance at the Embassy Ballroom. She is Eve.",s:"mix",v:"pacific",go:{ral:["per","north"]},l:["eve-life-story/","Eve's life story"]},
+{y:1948,d:"26 May 1948",t:"The roads meet",x:"Ralph and Eve marry at the Perth synagogue. Eve made her own gown. Ralph remembered about 150 Finkelsteins there, with his grandparents George, Stella and Sarah among them.",s:"mix",v:"farm",go:{geo:["per"],ste:["per"]},l:["home/","Read the whole story"]}
+];
+
+/* ---- Drawing ---- */
+var $=function(i){return document.getElementById(i)},cv=$("cv"),g=cv.getContext("2d"),map=$("map");
+var still=matchMedia("(prefers-reduced-motion: reduce)"),dark=matchMedia("(prefers-color-scheme: dark)");
+var RAD=Math.PI/180;
+function pr(lo,la){return [lo,-Math.log(Math.tan(Math.PI/4+la*RAD/2))/RAD]}
+/* each outline with its box, so only the ones in view are drawn */
+var land=LAND.map(function(a){var x=0,y=0,p=new Path2D(),b=[1e9,1e9,-1e9,-1e9];
+  for(var i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];var u=x/50,v=y/50;i?p.lineTo(u,v):p.moveTo(u,v);b=[Math.min(b[0],u),Math.min(b[1],v),Math.max(b[2],u),Math.max(b[3],v)]}
+  p.closePath();return {p:p,b:b}});
+var base=document.createElement("canvas"),bg=base.getContext("2d"),baseKey="";
+/* sea and land: kept as a picture while the camera is still */
+function ground(){
+  var key=[W,H,D,cam,col.land].join();if(key===baseKey)return;baseKey=key;
+  if(base.width!==cv.width||base.height!==cv.height){base.width=cv.width;base.height=cv.height}
+  bg.setTransform(D,0,0,D,0,0);bg.fillStyle=col.sea;bg.fillRect(0,0,W,H);
+  bg.translate(W/2,H/2);bg.scale(cam[2],cam[2]);bg.translate(-cam[0],-cam[1]);
+  bg.fillStyle=col.land;bg.strokeStyle=col.edge;bg.lineWidth=.8/cam[2];
+  var hw=W/2/cam[2],hh=H/2/cam[2];
+  land.forEach(function(l){var b=l.b;if(b[2]<cam[0]-hw||b[0]>cam[0]+hw||b[3]<cam[1]-hh||b[1]>cam[1]+hh)return;bg.fill(l.p);bg.stroke(l.p)})}
+var W=0,H=0,D=1,col={},cam=null;
+function colours(){["sea","land","edge","ink","mut","bg","F","L","D"].forEach(function(k){var e=document.createElement("i");e.style.color="var(--"+k+")";map.append(e);col[k]=getComputedStyle(e).color;e.remove()})}
+/* camera: centre x, centre y, pixels per degree */
+function fit(v){var a=pr(v[0],v[3]),b=pr(v[2],v[1]);return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.min(W/(b[0]-a[0]),H/(b[1]-a[1]))]}
+function scr(p){return [(p[0]-cam[0])*cam[2]+W/2,(p[1]-cam[1])*cam[2]+H/2]}
+function place(k){return pr(C[k][1],C[k][2])}
+
+/* where everyone is after step n */
+function state(n){var o={};for(var i=0;i<=n;i++){var s=S[i],k;for(k in s.go)o[k]={at:s.go[k][0],q:!!s.go[k][2]};for(k in s.die||{})o[k]={dead:s.die[k]}}return o}
+/* round off the corners of a route, passing through every point */
+function curve(p){if(p.length<4)return p;var o=[p[0]];
+  for(var i=0;i<p.length-1;i++){var a=p[i?i-1:0],b=p[i],c=p[i+1],d=p[Math.min(i+2,p.length-1)];
+    var L=Math.hypot(c[0]-b[0],c[1]-b[1]),l0=Math.hypot(c[0]-a[0],c[1]-a[1])||1,l1=Math.hypot(d[0]-b[0],d[1]-b[1])||1,h=.7*L;
+    for(var j=1;j<=8;j++){var t=j/8,t2=t*t,t3=t2*t,e=2*t3-3*t2+1,f=t3-2*t2+t,k=t3-t2,q=-2*t3+3*t2;
+      o.push([0,1].map(function(x){return e*b[x]+f*h*(c[x]-a[x])/l0+q*c[x]+k*h*(d[x]-b[x])/l1}))}}
+  return o}
+/* the moves made in step n: people who share a route travel together */
+function moves(n){
+  var was=n?state(n-1):{},out={},s=S[n];
+  for(var k in s.go){var m=s.go[k],a=(s.from&&s.from[k])||(was[k]&&was[k].at);
+    if(!a||a===m[0]||!m[1])continue;
+    var mid=Array.isArray(m[1])?m[1]:R[m[1]];
+    if(m[1]==="north"&&a==="ngu")mid=mid.slice().reverse();
+    var id=a+m[0];
+    if(!out[id]){var pts=[place(a)].concat(mid.map(function(p){return pr(p[0],p[1])}),[place(m[0])]),len=[0];
+      pts=curve(pts);
+      for(var i=1;i<pts.length;i++)len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+      out[id]={who:[],pts:pts,len:len,q:true,f:P[k][2],to:m[0]}}
+    /* the line is dashed only if nobody on it is certain */
+    out[id].who.push([k,!!m[2]]);if(!m[2])out[id].q=false}
+  return Object.keys(out).map(function(i){return out[i]})}
+var trails=S.map(function(_,i){return moves(i)});
+function along(m,t){var L=m.len[m.len.length-1]*t,i=1;while(i<m.len.length-1&&m.len[i]<L)i++;var u=(L-m.len[i-1])/((m.len[i]-m.len[i-1])||1),a=m.pts[i-1],b=m.pts[i];return {p:[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u],i:i}}
+function line(m,t,al,w){
+  var e=along(m,t);g.beginPath();
+  for(var i=0;i<e.i;i++){var p=scr(m.pts[i]);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}
+  var q=scr(e.p);g.lineTo(q[0],q[1]);
+  g.strokeStyle=lineCol(m.f);g.globalAlpha=al;g.lineWidth=w;g.setLineDash(m.q?[7,6]:[]);g.lineJoin="round";g.stroke();g.setLineDash([]);g.globalAlpha=1;return q}
+function lineCol(f){return dark.matches?{F:"#86b4ee",L:"#6fd0c4",D:"#f08a74"}[f]:col[f]}
+function text(s,x,y,font,fill,al){g.font=font;g.textAlign=al||"center";g.textBaseline="middle";g.lineJoin="round";g.lineWidth=4;g.strokeStyle=col.land;g.strokeText(s,x,y);g.fillStyle=fill;g.fillText(s,x,y)}
+var SANS='"Source Sans 3",system-ui,sans-serif',SERIF='"Source Serif 4",Georgia,serif';
+
+function token(k,x,y,r,q){
+  g.beginPath();g.arc(x,y,r,0,7);
+  if(q){g.fillStyle=col.bg;g.fill();g.setLineDash([4,3]);g.lineWidth=2.5;g.strokeStyle=lineCol(P[k][2]);g.stroke();g.setLineDash([])}
+  else{g.fillStyle=col[P[k][2]];g.fill();g.lineWidth=2;g.strokeStyle="#fff";g.stroke()}
+  g.font="700 "+Math.round(r*.92)+"px "+SANS;g.textAlign="center";g.textBaseline="middle";g.fillStyle=q?lineCol(P[k][2]):"#fff";g.fillText(P[k][1],x,y+1)}
+/* people standing at a point, in rows above it (or below, if there is no room) */
+function crowd(list,x,y,r){
+  var per=list.length>8?5:list.length>4?4:list.length,rows=Math.ceil(list.length/per),st=r*2+3;
+  var up=y-10-rows*st>4,hw=per*st/2;x=Math.max(hw+4,Math.min(W-hw-4,x));
+  list.forEach(function(e,i){var row=Math.floor(i/per),n=Math.min(per,list.length-row*per);
+    var cx=x+(i%per-(n-1)/2)*st,cy=up?y-10-r-row*st:y+24+r+row*st;token(e[0],cx,cy,r,e[1])})}
+
+function draw(n,t){  /* t: how far through step n's journeys, 0 to 1 */
+  if(!W)return;
+  var ts=trails[n],now=state(n),r=W<520?13:16,k,i;
+  ground();g.setTransform(1,0,0,1,0,0);g.drawImage(base,0,0);g.setTransform(D,0,0,D,0,0);
+  CTX.forEach(function(c){if(c[3].split(" ").indexOf(S[n].v)<0)return;var p=scr(pr(c[0],c[1]));if(p[0]<50||p[0]>W-50||p[1]<14||p[1]>H-14)return;
+    g.font="italic 500 "+(W<520?14:17)+"px "+SERIF;g.textAlign="center";g.textBaseline="middle";g.fillStyle=col.mut;g.fillText(c[2],p[0],p[1])});
+  /* earlier journeys stay as faint lines, on the wide views only */
+  if(/world|east/.test(S[n].v))for(i=0;i<n;i++)trails[i].forEach(function(m){line(m,1,.22,2)});
+  var moving={};
+  ts.forEach(function(m){line(m,1,.18,2);m.at=line(m,t,1,3.5);if(t<1)m.who.forEach(function(w){moving[w[0]]=1})});
+  /* gather people by place, then join places too close together to tell apart */
+  var by={};
+  for(k in P){var a=now[k];if(!a||a.dead||moving[k])continue;(by[a.at]=by[a.at]||[]).push([k,a.q])}
+  var gr=Object.keys(by).map(function(c){var p=scr(place(c));return {c:[c],x:p[0],y:p[1],l:by[c]}});
+  var gap=W<520?46:58,again=true;
+  while(again){again=false;outer:for(i=0;i<gr.length;i++)for(var j=i+1;j<gr.length;j++)
+    if(Math.hypot(gr[i].x-gr[j].x,gr[i].y-gr[j].y)<gap){
+      if(gr[j].l.length>gr[i].l.length){gr[i].x=gr[j].x;gr[i].y=gr[j].y}
+      gr[i].c=gr[i].c.concat(gr[j].c);gr[i].l=gr[i].l.concat(gr[j].l);gr.splice(j,1);again=true;break outer}}
+  gr=gr.filter(function(o){return o.x>-5&&o.x<W+5&&o.y>-5&&o.y<H+5});
+  gr.forEach(function(o){
+    g.beginPath();g.arc(o.x,o.y,5,0,7);g.fillStyle=col.ink;g.fill();g.lineWidth=2;g.strokeStyle=col.land;g.stroke();
+    var c=C[o.c[0]],same=o.c.every(function(x){return C[x][3]===c[3]}),nm=o.c.length===1?c[0]:same&&c[3]?c[3]:o.c.map(function(x){return C[x][0]}).join(", ");
+    var f="700 "+(W<520?15:17)+"px "+SANS;g.font=f;var hw=g.measureText(nm).width/2+6;
+    text(nm,Math.max(hw,Math.min(W-hw,o.x)),o.y+17,f,col.ink)});
+  /* where this step's travellers are heading, if nobody is there yet */
+  if(t<1)ts.forEach(function(m){if(by[m.to]||(m.to==="mul"||m.to==="law"||m.to==="sha")&&cam[2]<20)return;var p=scr(m.pts[m.pts.length-1]);g.beginPath();g.arc(p[0],p[1],5,0,7);g.fillStyle=col.ink;g.fill();text(C[m.to][0],Math.min(p[0],W-46),p[1]+17,"700 "+(W<520?15:17)+"px "+SANS,col.ink)});
+  gr.forEach(function(o){crowd(o.l,o.x,o.y,r)});
+  if(t<1)ts.forEach(function(m){crowd(m.who,m.at[0],m.at[1]+4,r)});
+}
+
+/* ---- Moving between steps ---- */
+var n=0,raf=0,timer=0,playing=false,prog=1;
+var ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+function show(){
+  var s=S[n],lab={rec:"Found in records",fam:"Family story",mix:"Part record, part family story or best guess"}[s.s];
+  $("card").innerHTML='<p class="d"></p><h2></h2><p class="x"></p><p><span class="st '+s.s+'"><i></i>'+lab+'</span></p><p><a></a></p>';
+  var c=$("card");c.querySelector(".d").textContent=s.d;c.querySelector("h2").textContent=s.t;c.querySelector(".x").textContent=s.x;
+  var a=c.querySelector("a");a.href="../"+s.l[0];a.textContent=s.l[1];
+  var now=state(n),h="";
+  for(var k in P){var w=now[k];if(!w)continue;h+='<li'+(w.dead?' class="gone"':'')+'><span class="tk '+P[k][2]+'" aria-hidden="true">'+P[k][1]+'</span><span><b>'+P[k][0]+'</b> '+(w.dead?"died "+w.dead:C[w.at][0]+(w.q?" (not certain)":""))+'</span></li>'}
+  $("who").innerHTML=h;
+  $("sl").value=n;$("sl").setAttribute("aria-valuetext",s.y+", "+s.t);
+  $("prev").disabled=n===0;$("next").disabled=n===S.length-1;
+  [].forEach.call($("list").querySelectorAll("button"),function(b,i){i===n?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current")});
+}
+function go(to,travel){
+  cancelAnimationFrame(raf);clearTimeout(timer);
+  var y0=S[n].y,from=cam;n=Math.max(0,Math.min(S.length-1,to));show();
+  var target=fit(V[S[n].v]),y1=S[n].y,has=travel&&trails[n].length;
+  if(still.matches||!from){cam=target;prog=1;$("year").textContent=y1;draw(n,1);wait();return}
+  var CAM=1100,TR=has?(S[n].v==="world"||S[n].v==="east"||S[n].v==="pacific"?4200:2400):0,t0=0;
+  prog=has?0:1;
+  raf=requestAnimationFrame(function step(ms){
+    if(!t0)t0=ms;var e=ms-t0,u=ease(Math.min(1,e/CAM));
+    /* pull back between far-apart places so the move can be followed */
+    var far=Math.min(1,Math.hypot(target[0]-from[0],target[1]-from[1])*Math.min(from[2],target[2])/W/2),dip=1-.6*far*Math.sin(Math.PI*u);
+    cam=[from[0]+(target[0]-from[0])*u,from[1]+(target[1]-from[1])*u,Math.exp(Math.log(from[2])+(Math.log(target[2])-Math.log(from[2]))*u)*dip];
+    $("year").textContent=Math.round(y0+(y1-y0)*u);
+    if(has)prog=ease(Math.max(0,Math.min(1,(e-CAM*.8)/TR)));
+    draw(n,prog);
+    if(e<CAM||prog<1)raf=requestAnimationFrame(step);else wait()});
+}
+function wait(){if(!playing)return;if(n===S.length-1){stop();return}
+  var words=(S[n].t+" "+S[n].x).split(" ").length;
+  timer=setTimeout(function(){go(n+1,true)},Math.max(3500,words*210)*(S[n].slow?1.3:1))}
+function stop(){playing=false;clearTimeout(timer);$("play").textContent=n===S.length-1?"Play again":"Play"}
+$("play").onclick=function(){if(playing){stop();return}playing=true;this.textContent="Pause";if(n===S.length-1)go(0,true);else if(prog<1)return;else go(n+1,true)};
+$("next").onclick=function(){stop();go(n+1,true);stop()};
+$("prev").onclick=function(){go(n-1,false);stop()};
+$("sl").max=S.length-1;
+$("sl").oninput=function(){var v=+this.value;go(v,v===n+1);stop()};
+S.forEach(function(s,i){var li=document.createElement("li"),b=document.createElement("button"),y=document.createElement("b");b.type="button";y.textContent=s.y;b.append(y,s.t);
+  b.onclick=function(){go(i,true);stop();$("map").scrollIntoView({behavior:still.matches?"auto":"smooth",block:"nearest"})};li.append(b);$("list").append(li)});
+function size(){D=Math.min(2,devicePixelRatio||1);W=map.clientWidth;H=map.clientHeight;cv.width=W*D;cv.height=H*D;cam=fit(V[S[n].v]);draw(n,prog)}
+colours();show();
+new ResizeObserver(size).observe(map);
+dark.addEventListener("change",function(){colours();draw(n,prog)});
+if(document.fonts)document.fonts.ready.then(function(){draw(n,prog)});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&playing)stop()});
+})();
+</script>
+</body>
+</html>
