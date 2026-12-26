@@ -71,6 +71,13 @@ nav.scroll{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:15px;padding-top:1
 .fact span{font-size:15px;color:var(--mut)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 ul.help{margin:0;padding-left:20px}ul.help li{margin-bottom:6px}
+.watch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding:22px 24px;border-radius:12px;background:var(--deep);color:#fff;text-decoration:none}
+.watch>span{flex:1 1 300px}
+.watch b{display:block;font:700 24px/1.2 "Source Serif 4",Georgia,serif}
+.watch span span{display:block;margin-top:6px;color:#dfe8f5;max-width:60ch}
+.watch u{padding:12px 24px;border-radius:999px;background:#fff;color:#0d2140;font-weight:700;text-decoration:none}
+.watch:hover u{text-decoration:underline}
+.watch:focus-visible{outline:3px solid var(--fk);outline-offset:3px}
 .write{margin:18px 0 0}
 .write button{font:700 16px "Source Sans 3",system-ui,sans-serif;min-height:48px;padding:8px 20px;border:0;border-radius:999px;background:#1d4f91;color:#fff;cursor:pointer}
 .write button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -120,7 +127,7 @@ footer{color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
   <a class="la" href="../eve-tree/">Eve's family tree</a>
 </div></div>
 <div class="band" style="padding-block:0"><div class="wrap"><nav class="scroll" aria-label="Sections">
-  <a href="#story">The story</a><a href="#chapters">The chapters, in order</a><a href="#glance">At a glance</a><a href="#help">How you can help</a>
+  <a href="#story">The story</a><a href="#watch">Watch the journeys</a><a href="#chapters">The chapters, in order</a><a href="#glance">At a glance</a><a href="#help">How you can help</a>
 </nav></div></div>
 
 <section class="band" id="story"><div class="wrap">
@@ -145,6 +152,10 @@ footer{color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
     <h3>Where the roads meet</h3>
     <p style="margin:8px 0 0">Eve worked as a dressmaker and was running a dress factory at eighteen. She loved dancing at the Embassy Ballroom, and family story says that is where she met Ralph. They married on 26 May 1948 and had two sons, Peter (1950–2019) and Paul. Ralph died in 1999 and Eve in 2017. Their grandchildren include Jay, Romy, Juanita, Ari and Joel.</p>
   </div>
+</div></section>
+
+<section class="band" id="watch" style="padding-top:0"><div class="wrap">
+  <a class="watch" href="../journeys/"><span><b>Watch the journeys to Perth</b><span>Press Play and follow both families on a map, step by step, from Podolia in 1846 to the wedding in 1948.</span></span><u>Open the map</u></a>
 </div></section>
 
 <section class="band ch" id="chapters"><div class="wrap">
